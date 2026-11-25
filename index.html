@@ -1,0 +1,1559 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e6f7f7">
+  <title>7irafi • Presentation</title>
+  <link rel="icon" href="assets/7irafi.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="slides.css">
+  <script src="slides.js" defer></script>
+</head>
+<body>
+  <div class="deck-viewport">
+  <main class="deck-stage" aria-label="7irafi presentation">
+    <section class="slide opening active" aria-labelledby="title">
+      <div class="opening__content">
+        <h1 id="title" class="opening__title">
+          <img class="opening__logo" src="assets/7irafi.svg" width="2008" height="724" alt="7irafi" fetchpriority="high">
+        </h1>
+        <p class="opening__tagline">Find local professionals in Morocco.</p>
+      </div>
+    </section>
+    <section class="slide problem" aria-labelledby="problem-title" inert aria-hidden="true">
+      <div class="problem__copy">
+        <h2 id="problem-title">You need an electrician.</h2>
+        <p>Where do you start?</p>
+      </div>
+      <img class="problem__photo" src="assets/electrician.png" alt="An electrician checking a wall switch in an apartment">
+    </section>
+    <section class="slide product" aria-labelledby="posting-title" inert aria-hidden="true">
+      <div class="product__copy">
+        <h2 id="posting-title">Post a job.</h2>
+        <p>Tell local professionals what you need.</p>
+      </div>
+      <img class="product__capture" src="assets/product/post-job.webp" width="1476" height="1308"
+           alt="A 7irafi job form for an apartment power cut, with Electrician, 350 MAD, and Casablanca selected.">
+    </section>
+    <section class="slide applicants" aria-labelledby="applicants-title" inert aria-hidden="true">
+      <header class="applicants__intro">
+        <h2 id="applicants-title">Choose a professional.</h2>
+        <p>Local electricians apply. You decide who to work with.</p>
+      </header>
+      <figure class="applicants__preview product__capture" tabindex="-1">
+        <img id="applicants-capture" src="assets/product/applicants.webp" width="1680" height="902"
+             alt="Youssef Amrani and Omar Bennani have applied for the electrician job.">
+        <button class="applicants__choice" type="button" style="--choice-top: 15.3%"
+                data-professional="youssef" data-name="Youssef Amrani" aria-label="Accept Youssef Amrani"></button>
+        <button class="applicants__choice" type="button" style="--choice-top: 65.19%"
+                data-professional="omar" data-name="Omar Bennani" aria-label="Accept Omar Bennani"></button>
+      </figure>
+      <p class="applicants__status" role="status"></p>
+    </section>
+    <section class="slide product" aria-labelledby="conversation-title" inert aria-hidden="true">
+      <div class="product__copy">
+        <h2 id="conversation-title">Talk it through.</h2>
+        <p>Agree on the details in real time.</p>
+      </div>
+      <img class="product__capture" src="assets/product/chat-youssef.webp" width="904" height="664"
+           data-omar-src="assets/product/chat-omar.webp"
+           data-omar-alt="In 7irafi Messages, Omar Bennani agrees to come at 10 and bring a tester."
+           alt="In 7irafi Messages, Youssef Amrani agrees to come at 10 and bring a tester.">
+    </section>
+    <section class="slide product" aria-labelledby="completion-title" inert aria-hidden="true">
+      <div class="product__copy">
+        <h2 id="completion-title">Job complete.</h2>
+        <p>Both sides can leave a review.</p>
+      </div>
+      <div class="product__reviews">
+        <img class="product__capture" src="assets/product/completed-job.webp" width="1052" height="146"
+             alt="The apartment power-cut job is marked Completed.">
+        <figure class="product__review">
+          <figcaption>Client’s review</figcaption>
+          <img src="assets/product/client-review-youssef.webp" width="1052" height="200"
+               data-omar-src="assets/product/client-review-omar.webp"
+               data-omar-alt="Five stars for Omar Bennani. Arrived on time and fixed the issue."
+               alt="Five stars for Youssef Amrani. Arrived on time and fixed the issue.">
+        </figure>
+        <figure class="product__review">
+          <figcaption>Professional’s review</figcaption>
+          <img src="assets/product/professional-review.webp" width="1052" height="200"
+               alt="Five stars for Nadia El Mansouri. Clear instructions and easy to coordinate with.">
+        </figure>
+      </div>
+    </section>
+    <section class="slide team" data-reveal-count="5" data-reveal-step="0" aria-labelledby="team-title" inert aria-hidden="true">
+      <div class="team__content">
+        <h2 id="team-title">The team</h2>
+        <ul class="team__members" role="list">
+          <li class="team__member" data-team-reveal="0" style="--portrait-offset: -15px">
+            <div class="team__portrait">
+              <img src="assets/team/yrachidi.jpeg" width="1280" height="1280" alt="">
+            </div>
+            <div class="team__caption">
+              <h3>Youssef Rachidi</h3>
+              <p>Product Owner &amp; Developer</p>
+            </div>
+          </li>
+          <li class="team__member" data-team-reveal="1" style="--portrait-offset: -3px">
+            <div class="team__portrait">
+              <img src="assets/team/aelfadl.jpg" width="1280" height="1280" alt="">
+            </div>
+            <div class="team__caption">
+              <h3>Ayman Elfadl</h3>
+              <p>Developer</p>
+            </div>
+          </li>
+          <li class="team__member" data-team-reveal="2" style="--portrait-offset: -8px">
+            <div class="team__portrait">
+              <img src="assets/team/hboutale.jpg" width="800" height="800" alt="">
+            </div>
+            <div class="team__caption">
+              <h3>Hamza Boutaleb</h3>
+              <p>Tech Lead &amp; Developer</p>
+            </div>
+          </li>
+          <li class="team__member" data-team-reveal="3" style="--portrait-offset: -15px">
+            <div class="team__portrait">
+              <img src="assets/team/ykhoussi.jpg" width="1280" height="1280" alt="">
+            </div>
+            <div class="team__caption">
+              <h3>Yasser Khoussi</h3>
+              <p>Developer</p>
+            </div>
+          </li>
+          <li class="team__member" data-team-reveal="4" style="--portrait-offset: -18px">
+            <div class="team__portrait">
+              <img src="assets/team/isallali.jpg" width="1280" height="1280" alt="">
+            </div>
+            <div class="team__caption">
+              <h3>Ismail Taha</h3>
+              <p>Project Manager &amp; Developer</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+    <section class="slide technology" data-reveal-step="0" aria-labelledby="technology-title" inert aria-hidden="true">
+      <!-- Start each chapter with its mark alone. The next press raises it and reveals the first
+           feature. Reveal the remaining features one at a time, then place the mark into the grid.
+           Angular: tie reactive forms back to the job form from the demo.
+           Spring Boot: follow the submission through Gateway to the services.
+           Data & events: trace job records, lifecycle events, and attached photos.
+           Run & monitor: explain how the team starts and observes the stack.
+           On the completed grid: "Now let's see how these pieces connect." -->
+      <div class="technology__content">
+        <h2 class="technology__title" id="technology-title">Technology stack</h2>
+        <section class="technology__chapter" aria-label="Angular">
+          <div class="technology__logo">
+            <img src="assets/technology/angular.svg" width="272" height="272" alt="Angular">
+          </div>
+          <div class="technology__focus">
+            <h3>Angular</h3>
+            <ul class="technology__features" role="list">
+              <li><strong>Reactive forms</strong><span>Validate job posts before submission</span></li>
+              <li><strong>Routing &amp; guards</strong><span>Take signed-in users to the right page</span></li>
+              <li><strong>Signals &amp; components</strong><span>Update the interface as state changes</span></li>
+              <li><strong>Tailwind CSS &amp; Chart.js</strong><span>Style pages and render analytics charts</span></li>
+            </ul>
+          </div>
+          <div class="technology__tile">
+            <h3>Angular</h3>
+            <p>TypeScript · Tailwind CSS · Chart.js</p>
+          </div>
+        </section>
+        <section class="technology__chapter" aria-label="Spring Boot">
+          <div class="technology__logo">
+            <svg class="technology__spring-mark" viewBox="0 0 96 96" role="img" aria-label="Spring Boot">
+              <path d="M48 8 83 28v40L48 88 13 68V28Z"/>
+              <path d="M48 29v19m-13-10a19 19 0 1 0 26 0"/>
+            </svg>
+          </div>
+          <div class="technology__focus">
+            <h3>Spring Boot</h3>
+            <ul class="technology__features" role="list">
+              <li><strong>REST APIs</strong><span>Validate requests and run service logic</span></li>
+              <li><strong>Spring Security &amp; JWT</strong><span>Authenticate and protect API access</span></li>
+              <li><strong>Gateway &amp; Eureka</strong><span>Route requests to registered services</span></li>
+              <li><strong>STOMP over WebSocket</strong><span>Deliver live chat messages</span></li>
+            </ul>
+          </div>
+          <div class="technology__tile">
+            <h3>Spring Boot</h3>
+            <p>Java 21 · Spring Cloud Gateway · Eureka</p>
+          </div>
+        </section>
+        <section class="technology__chapter" aria-label="Data and events">
+          <div class="technology__logo">
+            <svg class="technology__data-mark" viewBox="0 0 96 96" role="img" aria-label="Data and events">
+              <path d="M15 28v34c0 7 10 13 22 13 5 0 10-1 14-3M15 45c0 7 10 13 22 13 5 0 10-1 14-3M59 28v9"/>
+              <ellipse cx="37" cy="28" rx="22" ry="13"/>
+              <path class="technology__event-mark" d="m61 58 15-12m-15 12 15 14"/>
+              <circle class="technology__event-mark" cx="59" cy="59" r="7"/>
+              <circle class="technology__event-mark" cx="80" cy="43" r="6"/>
+              <circle class="technology__event-mark" cx="80" cy="75" r="6"/>
+            </svg>
+          </div>
+          <div class="technology__focus">
+            <h3>Data &amp; events</h3>
+            <ul class="technology__features" role="list">
+              <li><strong>PostgreSQL</strong><span>Each service owns its database</span></li>
+              <li><strong>Flyway</strong><span>Apply versioned database migrations</span></li>
+              <li><strong>Kafka</strong><span>Publish job and application events</span></li>
+              <li><strong>MinIO</strong><span>Store job photos and profile avatars</span></li>
+            </ul>
+          </div>
+          <div class="technology__tile">
+            <h3>Data &amp; events</h3>
+            <p>PostgreSQL · Flyway · Kafka · MinIO</p>
+          </div>
+        </section>
+        <section class="technology__chapter" aria-label="Run and monitor">
+          <div class="technology__logo">
+            <img class="technology__docker-mark" src="assets/technology/docker.svg" width="272" height="272" alt="Docker">
+          </div>
+          <div class="technology__focus">
+            <h3>Run &amp; monitor</h3>
+            <ul class="technology__features" role="list">
+              <li><strong>Docker Compose</strong><span>Start the stack with one command</span></li>
+              <li><strong>Nginx</strong><span>Serve Angular and proxy API and WebSocket traffic</span></li>
+              <li><strong>Prometheus &amp; Grafana</strong><span>Collect and visualize service metrics</span></li>
+              <li><strong>Elastic Stack</strong><span>Search logs across services</span></li>
+            </ul>
+          </div>
+          <div class="technology__tile">
+            <h3>Run &amp; monitor</h3>
+            <p>Docker Compose · Nginx<br>Prometheus · Grafana · Elastic Stack</p>
+          </div>
+        </section>
+      </div>
+    </section>
+    <section class="slide architecture" data-reveal-count="4" data-reveal-step="0" aria-labelledby="architecture-title" inert aria-hidden="true">
+      <div class="architecture__content">
+        <h2 id="architecture-title">Application architecture</h2>
+        <div class="architecture__diagram">
+          <svg class="architecture-graph" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 710" preserveAspectRatio="xMinYMid meet" role="img" aria-labelledby="diagram-title diagram-desc" aria-describedby="architecture-description">
+            <title id="diagram-title">7irafi application architecture</title>
+            <desc id="diagram-desc">Angular connects through Nginx and the API Gateway. Eight Spring Boot services own separate PostgreSQL databases. The MinIO logos inside User and Jobs represent the same storage service.</desc>
+            <defs>
+              <marker id="arrow-rest" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#007f7b"/></marker>
+              <marker id="arrow-event" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#a63e3e"/></marker>
+              <symbol id="angular-mark" viewBox="0 0 24 24">
+                <path d="M20.0304 5.96958L19.4164 15.6118L13.5456 2.96857L20.0304 5.96958ZM15.9641 18.4374L11.528 20.9686L7.09193 18.4374L7.99417 16.2508H15.0618L15.9641 18.4374ZM11.528 7.76772L13.8525 13.419H9.20348L11.528 7.76772ZM3.63333 15.6118L3.02557 5.96958L9.51045 2.96857L3.63333 15.6118Z" fill="#c62354"/>
+              </symbol>
+              <symbol id="nginx-mark" viewBox="0 0 24 24">
+                <path d="M12 0 22.4 6v12L12 24 1.6 18V6Z" fill="#008951"/>
+                <path d="M7.5 17V7l9 10V7" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </symbol>
+              <symbol id="kafka-mark" viewBox="0 0 24 24">
+                <path d="M8 4v16m0-8 8-5.5M8 12l8 5.5" fill="none" stroke="#004c4a" stroke-width="1.6"/>
+                <path d="M11 4a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm0 8a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm0 8a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM20 6.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm0 11a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" fill="#f1fbfb" stroke="#004c4a" stroke-width="1.5"/>
+              </symbol>
+            </defs>
+            <style>
+              .architecture-graph text { font-family: var(--deck-font, "SF Pro Display", -apple-system, BlinkMacSystemFont, Inter, "Helvetica Neue", sans-serif); fill: #004c4a; }
+              .architecture-graph .heading { font-size: 24px; font-weight: 650; }
+              .architecture-graph .name { font-size: 26px; font-weight: 600; }
+              .architecture-graph .detail { font-size: 15px; }
+              .architecture-graph .label { font-size: 18px; fill: #006663; }
+              .architecture-graph .mono { font: 18px var(--deck-mono, ui-monospace, Consolas, monospace); }
+              .architecture-graph .box { fill: #fff; stroke: #b5d9d8; stroke-width: 1.5; }
+              .architecture-graph .panel { fill: #edf7f7; stroke: #b5d9d8; stroke-width: 1.5; }
+              .architecture-graph .topic { fill: #fff0f0; stroke: #e59090; stroke-width: 1.5; }
+              .architecture-graph .rest, .architecture-graph .event { fill: none; stroke-width: 2; }
+              .architecture-graph .rest { stroke: #007f7b; marker-end: url(#arrow-rest); }
+              .architecture-graph .event { stroke: #a63e3e; stroke-dasharray: 5 4; marker-end: url(#arrow-event); }
+              .architecture-graph .internal { fill: none; stroke: #007f7b; stroke-width: 2; stroke-dasharray: 2 4; marker-end: url(#arrow-rest); }
+              .architecture-graph .discovery { stroke-dasharray: 6 4; }
+            </style>
+            <rect width="1440" height="710" rx="16" fill="#f3fafa"/>
+            <g class="architecture-graph__ingress">
+              <rect x="40" y="20" width="248" height="64" rx="16" class="box"/>
+              <use href="#angular-mark" x="102" y="38" width="28" height="28" aria-hidden="true"/>
+              <text x="141" y="52" class="name" dominant-baseline="central">Angular</text>
+              <rect x="410" y="20" width="248" height="64" rx="16" class="box"/>
+              <use href="#nginx-mark" x="481" y="39" width="26" height="26" aria-hidden="true"/>
+              <text x="520" y="52" class="name" dominant-baseline="central">Nginx</text>
+              <path d="M288 56H407" class="rest"/>
+              <text x="349" y="43" class="label" text-anchor="middle">HTTPS</text>
+              <rect x="780" y="20" width="280" height="64" rx="16" class="box"/>
+              <text x="920" y="52" class="name" text-anchor="middle" dominant-baseline="central">API Gateway</text>
+              <path d="M658 56H777" class="rest"/>
+              <text x="719" y="43" class="label" text-anchor="middle">/api/</text>
+              <path d="M1060 56H1187" class="rest discovery"/>
+              <text x="1125" y="43" class="label" text-anchor="middle">Discovery</text>
+              <rect x="1190" y="20" width="210" height="64" rx="16" class="box"/>
+              <text x="1295" y="52" class="name" text-anchor="middle" dominant-baseline="central">Eureka</text>
+            </g>
+            <path data-architecture-reveal="1" d="M920 84V116" class="rest"/>
+            <rect data-architecture-reveal="1" x="20" y="117" width="1400" height="578" rx="16" class="panel"/>
+            <text data-architecture-reveal="1" x="36" y="148" text-anchor="start" class="heading">Spring Boot services</text>
+            <g data-architecture-reveal="3" class="kafka-heading">
+              <use href="#kafka-mark" x="673" y="133" width="24" height="24" aria-hidden="true"/>
+              <text x="705" y="145" class="name" dominant-baseline="central">Kafka</text>
+            </g>
+            <path data-architecture-reveal="3" d="M354 222H596" class="event"><title>Auth publishes users.registered</title></path>
+            <path data-architecture-reveal="3" d="M844 222H1086" class="event"><title>Users consumes users.registered</title></path>
+            <path data-architecture-reveal="3" d="M354 340H596" class="event"><title>Jobs publishes jobs.lifecycle</title></path>
+            <path data-architecture-reveal="3" d="M844 340H1086" class="event"><title>Applications consumes jobs.lifecycle</title></path>
+            <path data-architecture-reveal="3" d="M354 366H455V454H596" class="event"><title>Jobs publishes analytics.events</title></path>
+            <path data-architecture-reveal="3" d="M1086 364H937V479H844" class="event"><title>Applications publishes analytics.events</title></path>
+            <path data-architecture-reveal="3" d="M844 449H1086" class="event"><title>Analytics consumes analytics.events</title></path>
+            <path data-architecture-reveal="3" d="M354 479H416V566H596" class="event"><title>Chat publishes notification.request</title></path>
+            <path data-architecture-reveal="3" d="M354 586H596" class="event"><title>Ratings publishes notification.request</title></path>
+            <path data-architecture-reveal="3" d="M1086 241H1035V612H844" class="event"><title>Users publishes notification.request</title></path>
+            <path data-architecture-reveal="3" d="M1086 385H978V599H844" class="event"><title>Applications publishes notification.request</title></path>
+            <path data-architecture-reveal="3" d="M844 572H1086" class="event"><title>Notifications consumes notification.request</title></path>
+            <path data-architecture-reveal="2" d="M1086 318H1060V201H1086" class="internal"><title>Applications calls Users for worker eligibility</title></path>
+            <path data-architecture-reveal="2" d="M354 447H379V412H1108V389" class="internal"><title>Chat calls Applications for conversation context</title></path>
+            <text data-architecture-reveal="2" x="720" y="405" text-anchor="middle" class="label">REST · conversation context</text>
+            <g data-architecture-reveal="1" class="service-node">
+              <rect x="80" y="193" width="274" height="78" rx="16" class="box" />
+              <text x="217" y="232" text-anchor="middle" dominant-baseline="central" class="name">Auth</text>
+            </g>
+            <g data-architecture-reveal="1" class="service-node">
+              <rect x="80" y="311" width="274" height="78" rx="16" class="box" />
+              <title>Jobs uses MinIO</title>
+              <text x="217" y="340" text-anchor="middle" dominant-baseline="central" class="name">Jobs</text>
+              <image href="https://raw.githubusercontent.com/minio/minio/master/.github/logo.svg" x="178" y="355" width="78" height="20" preserveAspectRatio="xMidYMid meet"/>
+            </g>
+            <g data-architecture-reveal="1" class="service-node">
+              <rect x="80" y="429" width="274" height="78" rx="16" class="box" />
+              <text x="217" y="468" text-anchor="middle" dominant-baseline="central" class="name">Chat</text>
+            </g>
+            <g data-architecture-reveal="1" class="service-node">
+              <rect x="80" y="547" width="274" height="78" rx="16" class="box" />
+              <text x="217" y="586" text-anchor="middle" dominant-baseline="central" class="name">Ratings</text>
+            </g>
+            <g data-architecture-reveal="1" class="service-node">
+              <rect x="1086" y="193" width="274" height="78" rx="16" class="box" />
+              <title>User uses MinIO</title>
+              <text x="1223" y="222" text-anchor="middle" dominant-baseline="central" class="name">User</text>
+              <image href="https://raw.githubusercontent.com/minio/minio/master/.github/logo.svg" x="1184" y="237" width="78" height="20" preserveAspectRatio="xMidYMid meet"/>
+            </g>
+            <g data-architecture-reveal="1" class="service-node">
+              <rect x="1086" y="311" width="274" height="78" rx="16" class="box" />
+              <text x="1223" y="350" text-anchor="middle" dominant-baseline="central" class="name">Applications</text>
+            </g>
+            <g data-architecture-reveal="1" class="service-node">
+              <rect x="1086" y="429" width="274" height="78" rx="16" class="box" />
+              <text x="1223" y="468" text-anchor="middle" dominant-baseline="central" class="name">Analytics</text>
+            </g>
+            <g data-architecture-reveal="1" class="service-node">
+              <rect x="1086" y="547" width="274" height="78" rx="16" class="box" />
+              <text x="1223" y="586" text-anchor="middle" dominant-baseline="central" class="name">Notifications</text>
+            </g>
+            <g data-architecture-reveal="3" class="topic-node">
+            <rect x="596" y="202" width="248" height="61" rx="10" class="topic"/>
+            <text x="720" y="232" text-anchor="middle" dominant-baseline="central" class="mono">users.registered</text>
+            </g>
+            <g data-architecture-reveal="3" class="topic-node">
+            <rect x="596" y="320" width="248" height="61" rx="10" class="topic"/>
+            <text x="720" y="350" text-anchor="middle" dominant-baseline="central" class="mono">jobs.lifecycle</text>
+            </g>
+            <g data-architecture-reveal="3" class="topic-node">
+            <rect x="596" y="429" width="248" height="61" rx="10" class="topic"/>
+            <text x="720" y="459" text-anchor="middle" dominant-baseline="central" class="mono">analytics.events</text>
+            </g>
+            <g data-architecture-reveal="3" class="topic-node">
+            <rect x="596" y="547" width="248" height="78" rx="10" class="topic"/>
+            <text x="720" y="586" text-anchor="middle" dominant-baseline="central" class="mono">notification.request</text>
+            </g>
+            <path data-architecture-reveal="1" d="M46 663H87" class="rest"></path>
+            <text data-architecture-reveal="1" x="96" y="668" text-anchor="start" class="label">Gateway</text>
+            <path data-architecture-reveal="2" d="M255 663H296" class="internal"></path>
+            <text data-architecture-reveal="2" x="305" y="668" text-anchor="start" class="label">Internal REST</text>
+            <path data-architecture-reveal="3" d="M446 663H487" class="event"></path>
+            <text data-architecture-reveal="3" x="496" y="668" text-anchor="start" class="label">Kafka</text>
+            <text data-architecture-reveal="2" x="1400" y="668" text-anchor="end" class="label">Applications → User · worker eligibility</text>
+          </svg>
+        </div>
+        <p id="architecture-description" class="architecture__sr-only">
+          Angular connects through Nginx. The API Gateway validates JWTs on protected REST routes
+          and uses Eureka to find Auth, Users, Jobs, Applications, Chat, Notifications, Ratings, and Analytics.
+          Each service owns a separate PostgreSQL database. Auth publishes users.registered to Users.
+          Jobs publishes jobs.lifecycle to Applications. Jobs and Applications publish analytics.events
+          to Analytics. Users, Applications, Chat, and Ratings publish notification.request to Notifications.
+          Applications calls Users to check worker eligibility. Chat calls Applications for conversation context.
+          Users and Jobs use MinIO for avatars and job photos.
+        </p>
+      </div>
+    </section>
+    <section class="slide gateway-slide" data-reveal-count="5" data-reveal-step="0" aria-labelledby="gateway-title" inert aria-hidden="true">
+      <h2 id="gateway-title">How a request finds its service</h2>
+      <svg class="gateway-story" viewBox="0 0 1680 728" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="gateway-story-title gateway-story-desc">
+        <title id="gateway-story-title">Service discovery and request routing in 7irafi</title>
+        <desc id="gateway-story-desc">This example shows two Jobs instances and one Users instance. Every instance registers with Eureka. The API Gateway fetches and caches that registry separately from browser traffic. Nginx changes /api/jobs to /jobs. The gateway matches the Jobs service and selects one of its two instances.</desc>
+        <defs>
+          <marker id="story-request-arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto" markerUnits="userSpaceOnUse">
+            <path d="M0 0 12 6 0 12z" fill="#007f7b"/>
+          </marker>
+          <marker id="story-discovery-arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto" markerUnits="userSpaceOnUse">
+            <path d="M0 0 12 6 0 12z" fill="#a63e3e"/>
+          </marker>
+          <symbol id="story-server" viewBox="0 0 48 48">
+            <rect x="6" y="7" width="36" height="14" rx="4"/>
+            <rect x="6" y="27" width="36" height="14" rx="4"/>
+            <path d="M12 14h4m-4 20h4m7-20h12m-12 20h12"/>
+          </symbol>
+          <symbol id="story-browser" viewBox="0 0 48 48">
+            <rect x="4" y="7" width="40" height="34" rx="5"/>
+            <path d="M4 17h40M11 12h2m4 0h2m4 0h2"/>
+          </symbol>
+          <symbol id="story-proxy" viewBox="0 0 48 48">
+            <path d="M24 4 42 14v20L24 44 6 34V14L24 4Z"/>
+            <path d="M16 33V15l16 18V15"/>
+          </symbol>
+          <symbol id="story-router" viewBox="0 0 48 48">
+            <path d="M5 24h14m0 0L37 8M19 24l18 16M30 8h7v7m-7 25h7v-7"/>
+          </symbol>
+          <symbol id="story-directory" viewBox="0 0 48 48">
+            <rect x="7" y="5" width="34" height="38" rx="5"/>
+            <path d="M15 15h3m6 0h9m-18 9h3m6 0h9m-18 9h3m6 0h9"/>
+          </symbol>
+        </defs>
+
+        <rect x="1070" y="314" width="573" height="244" rx="16" class="gateway-story__service"/>
+        <rect x="1070" y="576" width="573" height="118" rx="16" class="gateway-story__service"/>
+
+        <g data-reveal="1">
+          <path d="M1230 365V125H955" class="gateway-story__discovery"/>
+          <path d="M1480 365V96H955" class="gateway-story__discovery"/>
+          <path d="M1545 635H1660V67H955" class="gateway-story__discovery"/>
+          <rect x="615" y="30" width="335" height="135" rx="16" class="gateway-story__registry"/>
+          <use href="#story-directory" x="647" y="66" width="65" height="65" class="gateway-story__icon gateway-story__coral-icon"/>
+          <text x="741" y="106" class="gateway-story__name">Eureka</text>
+          <circle r="8" class="gateway-story__pulse gateway-story__register-pulse"
+            style="offset-path: path('M1230 365V125H955')"/>
+          <circle r="8" class="gateway-story__pulse gateway-story__register-pulse"
+            style="offset-path: path('M1480 365V96H955'); --pulse-delay: 190ms"/>
+          <circle r="8" class="gateway-story__pulse gateway-story__register-pulse"
+            style="offset-path: path('M1545 635H1660V67H955'); --pulse-delay: 380ms"/>
+        </g>
+
+        <g data-reveal="2">
+          <path d="M766 341V171" class="gateway-story__discovery"/>
+          <path d="M812 169V338" class="gateway-story__discovery"/>
+          <circle r="8" class="gateway-story__pulse gateway-story__refresh-pulse"
+            style="offset-path: path('M766 341V171')"/>
+          <rect x="-9" y="-12" width="18" height="24" rx="4" class="gateway-story__pulse gateway-story__cache-pulse"
+            style="offset-path: path('M812 169V338')"/>
+          <rect x="636" y="342" width="306" height="196" rx="16" class="gateway-story__gateway"/>
+          <use href="#story-router" x="751" y="365" width="76" height="76" class="gateway-story__icon gateway-story__inverse-icon"/>
+          <text x="789" y="479" text-anchor="middle" class="gateway-story__name gateway-story__inverse-text">API Gateway</text>
+          <use href="#story-directory" x="775" y="493" width="28" height="28" class="gateway-story__icon gateway-story__inverse-icon gateway-story__cached"/>
+        </g>
+
+        <g data-reveal="3">
+          <path d="M214 440H337" class="gateway-story__request"/>
+          <path d="M493 440H629" class="gateway-story__request"/>
+          <circle cx="137" cy="440" r="71" class="gateway-story__node"/>
+          <use href="#story-browser" x="99" y="402" width="76" height="76" class="gateway-story__icon"/>
+          <text x="137" y="551" text-anchor="middle" class="gateway-story__name">Browser</text>
+
+          <circle cx="415" cy="440" r="71" class="gateway-story__node"/>
+          <use href="#story-proxy" x="377" y="402" width="76" height="76" class="gateway-story__icon"/>
+          <text x="415" y="551" text-anchor="middle" class="gateway-story__name">Nginx</text>
+
+          <text x="275" y="417" text-anchor="middle" class="gateway-story__path"><tspan class="gateway-story__prefix">/api</tspan>/jobs</text>
+          <text x="560" y="417" text-anchor="middle" class="gateway-story__path gateway-story__path--rewritten">/jobs</text>
+          <circle r="8" class="gateway-story__runner gateway-story__incoming-runner"
+            style="offset-path: path('M214 440H337')"/>
+          <circle r="8" class="gateway-story__runner gateway-story__rewritten-runner"
+            style="offset-path: path('M493 440H629')"/>
+        </g>
+
+        <g class="gateway-story__service-set">
+          <text x="1104" y="359" class="gateway-story__name">Jobs</text>
+          <g class="gateway-story__replica">
+            <circle cx="1230" cy="440" r="67" class="gateway-story__node"/>
+            <use href="#story-server" x="1193" y="403" width="74" height="74" class="gateway-story__icon"/>
+          </g>
+          <g class="gateway-story__replica">
+            <circle cx="1480" cy="440" r="67" class="gateway-story__node"/>
+            <use href="#story-server" x="1443" y="403" width="74" height="74" class="gateway-story__icon"/>
+          </g>
+
+          <text x="1104" y="644" class="gateway-story__name">Users</text>
+          <circle cx="1498" cy="635" r="41" class="gateway-story__node"/>
+          <use href="#story-server" x="1474" y="611" width="48" height="48" class="gateway-story__icon"/>
+        </g>
+
+        <g data-reveal="4">
+          <rect x="1070" y="314" width="573" height="244" rx="16" class="gateway-story__jobs-match"/>
+          <circle cx="1230" cy="440" r="67" class="gateway-story__instance-match"/>
+          <path d="M949 440H1156" class="gateway-story__request gateway-story__forward"/>
+          <circle r="8" class="gateway-story__runner gateway-story__forward-runner"
+            style="offset-path: path('M949 440H1156')"/>
+        </g>
+      </svg>
+    </section>
+    <section class="slide auth-slide" data-reveal-count="4" data-reveal-step="0" aria-labelledby="auth-title" inert aria-hidden="true">
+      <h2 id="auth-title">From sign-in to a protected request</h2>
+      <svg class="auth-story" viewBox="0 0 1680 700" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="auth-diagram-title auth-diagram-desc">
+        <title id="auth-diagram-title">How 7irafi signs in and refreshes a session</title>
+        <desc id="auth-diagram-desc">Auth verifies the password against its BCrypt hash and issues an access token and a refresh token. Angular sends the access token with protected API requests. The gateway validates the JWT. After a 401, Angular refreshes through Auth, replacing both tokens, then retries the request once.</desc>
+        <defs>
+          <marker id="auth-request-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto" markerUnits="userSpaceOnUse">
+            <path d="M0 0 10 5 0 10z" fill="#007f7b"/>
+          </marker>
+          <marker id="auth-refresh-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto" markerUnits="userSpaceOnUse">
+            <path d="M0 0 10 5 0 10z" fill="#a63e3e"/>
+          </marker>
+          <g id="auth-access-token">
+            <rect width="120" height="46" rx="12" fill="#b3e8e7"/>
+            <text x="60" y="31" text-anchor="middle">Access</text>
+          </g>
+          <g id="auth-refresh-token">
+            <rect width="120" height="46" rx="12" fill="#ffdada"/>
+            <text x="60" y="31" text-anchor="middle">Refresh</text>
+          </g>
+          <g id="auth-check">
+            <circle r="23" fill="#b3e8e7"/>
+            <path d="m-9 0 6 6 12-13" fill="none" stroke="#006663" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+        </defs>
+
+        <rect x="40" y="262" width="330" height="232" rx="24" class="auth-story__panel"/>
+        <path d="M41 311H369" class="auth-story__divider"/>
+        <circle cx="65" cy="287" r="4" fill="#007f7b"/>
+        <circle cx="80" cy="287" r="4" fill="#80d9d8"/>
+        <circle cx="95" cy="287" r="4" fill="#80d9d8"/>
+        <text x="205" y="551" text-anchor="middle" class="auth-story__name">Browser</text>
+
+        <rect x="600" y="299" width="278" height="155" rx="16" fill="#004c4a"/>
+        <path d="M714 356h21m0 0 22-18m-22 18 22 18m-10-36h10v10m-10 26h10v-10" fill="none" stroke="#b3e8e7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="739" y="422" text-anchor="middle" class="auth-story__name auth-story__inverse">API Gateway</text>
+
+        <rect x="1075" y="118" width="300" height="158" rx="16" class="auth-story__panel"/>
+        <path d="M1211 182v-8a14 14 0 0 1 28 0v8m-32 0h36v26h-36z" class="auth-story__icon"/>
+        <text x="1225" y="249" text-anchor="middle" class="auth-story__name">Auth</text>
+
+        <g data-auth-stage="0">
+          <rect x="69" y="338" width="272" height="44" rx="8" class="auth-story__field"/>
+          <text x="87" y="367">Email</text>
+          <rect x="69" y="391" width="272" height="44" rx="8" class="auth-story__field"/>
+          <text x="87" y="420">••••••••</text>
+          <text x="205" y="471" text-anchor="middle" class="auth-story__accent">Sign in</text>
+          <path d="M375 376H594" class="auth-story__request"/>
+          <path d="M883 376H965V197H1069" class="auth-story__request"/>
+          <path d="M1381 197H1465" class="auth-story__request"/>
+          <g class="auth-story__confirm">
+            <use href="#auth-check" x="1422" y="159"/>
+          </g>
+          <ellipse cx="1540" cy="164" rx="54" ry="20" class="auth-story__panel"/>
+          <path d="M1486 164v63c0 26 108 26 108 0v-63m-108 29c0 26 108 26 108 0" class="auth-story__icon"/>
+          <text x="1540" y="291" text-anchor="middle">BCrypt hash</text>
+          <circle r="9" class="auth-story__runner" style="offset-path:path('M375 376H965V197H1069')"/>
+        </g>
+
+        <g data-auth-stage="1">
+          <path d="M1069 197H965V376H883" class="auth-story__request"/>
+          <path d="M594 376H375" class="auth-story__request"/>
+          <g class="auth-story__issued">
+            <use href="#auth-access-token" x="76" y="373"/>
+            <use href="#auth-refresh-token" x="212" y="373"/>
+          </g>
+          <circle r="9" class="auth-story__runner" style="offset-path:path('M1069 187H955V367H375')"/>
+          <circle r="9" class="auth-story__runner auth-story__runner--coral" style="offset-path:path('M1069 207H975V385H375');--auth-delay:140ms"/>
+        </g>
+
+        <g data-auth-stage="2">
+          <use href="#auth-access-token" x="426" y="293"/>
+          <use href="#auth-refresh-token" x="145" y="373"/>
+          <path d="M375 376H594" class="auth-story__request"/>
+          <path d="M883 376H965V526H1069" class="auth-story__request"/>
+          <g class="auth-story__confirm">
+            <use href="#auth-check" x="739" y="277"/>
+          </g>
+          <circle r="9" class="auth-story__runner" style="offset-path:path('M375 376H965V526H1069')"/>
+        </g>
+
+        <g data-auth-stage="3">
+          <g class="auth-story__expired">
+            <use href="#auth-access-token" x="79" y="353"/>
+            <use href="#auth-refresh-token" x="210" y="353"/>
+          </g>
+          <g class="auth-story__renewed">
+            <use href="#auth-access-token" x="79" y="353"/>
+            <use href="#auth-refresh-token" x="210" y="353"/>
+            <text x="205" y="443" text-anchor="middle" class="auth-story__accent">New pair</text>
+          </g>
+          <text x="487" y="305" text-anchor="middle" class="auth-story__reject">401</text>
+          <path d="M594 321H375" class="auth-story__refresh-route"/>
+          <path d="M375 360H595" class="auth-story__refresh-route"/>
+          <path d="M883 359H952V186H1069" class="auth-story__refresh-route"/>
+          <path d="M1069 208H975V389H883" class="auth-story__refresh-route"/>
+          <path d="M594 391H375" class="auth-story__refresh-route"/>
+          <g class="auth-story__retry">
+            <path d="M375 423H594" class="auth-story__request"/>
+            <path d="M883 422H941V526H1069" class="auth-story__request"/>
+            <text x="487" y="458" text-anchor="middle" class="auth-story__accent">Retry</text>
+          </g>
+          <circle r="9" class="auth-story__runner auth-story__runner--coral" style="offset-path:path('M594 321H375')"/>
+          <circle r="9" class="auth-story__runner auth-story__runner--coral" style="offset-path:path('M375 360H952V186H1069');--auth-delay:590ms"/>
+          <circle r="9" class="auth-story__runner auth-story__runner--coral" style="offset-path:path('M1069 208H975V391H375');--auth-delay:1190ms"/>
+          <circle r="9" class="auth-story__runner" style="offset-path:path('M375 423H941V526H1069');--auth-delay:1890ms"/>
+        </g>
+
+        <g class="auth-story__protected">
+          <rect x="1075" y="458" width="300" height="145" rx="16" class="auth-story__panel"/>
+          <path d="M1205 480h40v19h-40z m0 24h40v19h-40z m7-34h9 m-9 24h9" class="auth-story__icon"/>
+          <text x="1225" y="576" text-anchor="middle" class="auth-story__name">Protected service</text>
+        </g>
+      </svg>
+    </section>
+    <section class="slide ownership-slide" data-reveal-count="3" data-reveal-step="0" aria-labelledby="account-title" inert aria-hidden="true">
+      <h2 id="account-title">From account to profile</h2>
+      <svg class="ownership-story" viewBox="0 0 1680 710" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="account-diagram-title account-diagram-desc">
+        <title id="account-diagram-title">From account to profile</title>
+        <desc id="account-diagram-desc">Auth saves the credentials and registration event in one transaction. An outbox relay publishes users.registered to Kafka. User creates the profile if absent, using the same user ID.</desc>
+        <defs>
+          <marker id="account-solid-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 10 5 0 10z" fill="#007f7b"/></marker>
+          <marker id="account-event-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 10 5 0 10z" fill="#a63e3e"/></marker>
+        </defs>
+        <rect x="183" y="113" width="133" height="41" rx="10" class="ownership-story__badge--teal"/>
+        <text x="249.5" y="140" class="ownership-story__small" text-anchor="middle">Sign up</text>
+        <path d="M250 162V221" class="ownership-story__edge ownership-story__edge--solid" marker-end="url(#account-solid-arrow)"/>
+        <rect x="30" y="230" width="440" height="266" rx="16" class="ownership-story__panel"/>
+        <text x="62" y="283" class="ownership-story__name" text-anchor="start">Auth</text>
+        <text x="62" y="318" class="ownership-story__mono" text-anchor="start">auth_db</text>
+        <rect x="62" y="342" width="199" height="77" rx="12" fill="#def4f3"/>
+        <text x="83" y="389" class="ownership-story__label" text-anchor="start">Credentials</text>
+        <rect x="275" y="342" width="162" height="77" rx="12" fill="#fff0f0" stroke="#e9b1b1"/>
+        <path d="M293 366h35v23h-35z m1-20 16 9 17-9" fill="none" stroke="#a63e3e" stroke-width="2.3" stroke-linejoin="round"/>
+        <text x="342" y="389" class="ownership-story__label" text-anchor="start">Outbox</text>
+        <path d="M62 436v7a8 8 0 0 0 8 8h359a8 8 0 0 0 8-8v-7" class="ownership-story__bracket"/>
+        <text x="250" y="478" class="ownership-story__small" text-anchor="middle">Same transaction</text>
+        <g data-ownership-reveal="1">
+          <path d="M447 380H701" class="ownership-story__edge ownership-story__edge--event" marker-end="url(#account-event-arrow)"/>
+          <text x="584" y="359" class="ownership-story__mono" text-anchor="middle">users.registered</text>
+          <rect x="710" y="297" width="230" height="168" rx="16" class="ownership-story__dark"/>
+          <g fill="#004c4a" stroke="#b3e8e7" stroke-width="2.4"><path d="M808 324v57m0-27 32-18m-32 18 32 17"/><circle cx="808" cy="324" r="6"/><circle cx="808" cy="354" r="6"/><circle cx="808" cy="381" r="6"/><circle cx="840" cy="336" r="6"/><circle cx="840" cy="371" r="6"/></g>
+          <text x="825" y="436" class="ownership-story__inverse" text-anchor="middle">Kafka</text>
+          <circle r="8" class="ownership-story__pulse ownership-story__pulse--event" data-ownership-motion="1" style="offset-path:path('M447 380H701')"/>
+        </g>
+        <g data-ownership-reveal="2">
+          <path d="M949 380H1198" class="ownership-story__edge ownership-story__edge--event" marker-end="url(#account-event-arrow)"/>
+          <rect x="1207" y="230" width="442" height="266" rx="16" class="ownership-story__panel"/>
+          <text x="1239" y="283" class="ownership-story__name" text-anchor="start">User</text>
+          <text x="1239" y="318" class="ownership-story__mono" text-anchor="start">user_db</text>
+          <rect x="1239" y="342" width="378" height="116" rx="13" fill="#def4f3"/>
+          <circle cx="1291" cy="400" r="28" fill="#e6f7f7" stroke="#80d9d8" stroke-width="2"/>
+          <circle cx="1291" cy="393" r="6.5" fill="none" stroke="#007f7b" stroke-width="2.5"/><path d="M1278 414c0-10 26-10 26 0" fill="none" stroke="#007f7b" stroke-width="2.5"/>
+          <text x="1340" y="394" class="ownership-story__label" text-anchor="start">Profile</text>
+          <text x="1340" y="425" class="ownership-story__small" text-anchor="start">Same user ID</text>
+          <circle r="8" class="ownership-story__pulse ownership-story__pulse--event" data-ownership-motion="2" style="offset-path:path('M949 380H1198')"/>
+        </g>
+      </svg>
+    </section>
+    <section class="slide ownership-slide" data-reveal-count="3" data-reveal-step="0" aria-labelledby="directory-title" inert aria-hidden="true">
+      <h2 id="directory-title">Professional profiles &amp; directory</h2>
+      <svg class="ownership-story" viewBox="0 0 1680 710" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="directory-diagram-title directory-diagram-desc">
+        <title id="directory-diagram-title">Professional profiles &amp; directory</title>
+        <desc id="directory-diagram-desc">A personal profile can have one professional profile. A biography, valid service categories and cities are needed to make it active. The User service directory queries active profiles with optional category and city filters.</desc>
+        <defs>
+          <marker id="directory-solid-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 10 5 0 10z" fill="#007f7b"/></marker>
+        </defs>
+        <rect x="30" y="236" width="350" height="220" rx="16" class="ownership-story__panel"/>
+        <text x="62" y="284" class="ownership-story__name" text-anchor="start">User profile</text>
+        <circle cx="205" cy="347" r="33" fill="#def4f3" stroke="#80d9d8" stroke-width="2"/><circle cx="205" cy="338" r="8" fill="none" stroke="#007f7b" stroke-width="2.5"/><path d="M188 365c0-13 34-13 34 0" fill="none" stroke="#007f7b" stroke-width="2.5"/>
+        <text id="directory-professional" x="205" y="423" class="ownership-story__label" text-anchor="middle">Youssef Amrani</text>
+        <g data-ownership-reveal="1">
+          <path d="M389 346H557" class="ownership-story__edge ownership-story__edge--solid" marker-end="url(#directory-solid-arrow)"/>
+          <text x="473" y="326" class="ownership-story__small" text-anchor="middle">Same account</text>
+          <rect x="566" y="217" width="468" height="258" rx="16" class="ownership-story__dark"/>
+          <text x="599" y="271" class="ownership-story__inverse" text-anchor="start">Professional profile</text>
+          <rect x="600" y="302" width="89" height="41" rx="10" class="ownership-story__badge--teal"/>
+          <text x="644.5" y="329" class="ownership-story__small" text-anchor="middle">Bio</text>
+          <rect x="705" y="302" width="129" height="41" rx="10" class="ownership-story__badge--teal"/>
+          <text x="769.5" y="329" class="ownership-story__small" text-anchor="middle">Electrician</text>
+          <rect x="850" y="302" width="149" height="41" rx="10" class="ownership-story__badge--teal"/>
+          <text x="924.5" y="329" class="ownership-story__small" text-anchor="middle">Casablanca</text>
+          <path d="M600 373H999" stroke="#80d9d8" stroke-width="1.5"/>
+          <circle cx="623" cy="419" r="15" fill="#b3e8e7"/><path d="m617 419 4 4 8-9" fill="none" stroke="#006663" stroke-width="2.5" stroke-linecap="round"/>
+          <text x="649" y="428" class="ownership-story__inverse" text-anchor="start">Active</text>
+          <circle r="8" class="ownership-story__pulse " data-ownership-motion="1" style="offset-path:path('M389 346H557')"/>
+        </g>
+        <g data-ownership-reveal="2">
+          <path d="M1043 346H1196" class="ownership-story__edge ownership-story__edge--solid" marker-end="url(#directory-solid-arrow)"/>
+          <text x="1119" y="326" class="ownership-story__small" text-anchor="middle">Active only</text>
+          <rect x="1205" y="203" width="443" height="286" rx="16" class="ownership-story__panel"/>
+          <text x="1235" y="255" class="ownership-story__name" text-anchor="start">Directory</text>
+          <rect x="1235" y="280" width="139" height="41" rx="10" class="ownership-story__badge--teal"/>
+          <text x="1304.5" y="307" class="ownership-story__small" text-anchor="middle">Electrician</text>
+          <rect x="1390" y="280" width="145" height="41" rx="10" class="ownership-story__badge--teal"/>
+          <text x="1462.5" y="307" class="ownership-story__small" text-anchor="middle">Casablanca</text>
+          <rect x="1235" y="351" width="385" height="99" rx="13" fill="#def4f3"/>
+          <circle cx="1277" cy="401" r="22" fill="#e6f7f7" stroke="#80d9d8" stroke-width="2"/><circle cx="1277" cy="395" r="5.5" fill="none" stroke="#007f7b" stroke-width="2"/><path d="M1267 411c0-8 20-8 20 0" fill="none" stroke="#007f7b" stroke-width="2"/>
+          <text id="directory-result-professional" x="1318" y="410" class="ownership-story__label">Youssef Amrani</text>
+          <circle r="8" class="ownership-story__pulse " data-ownership-motion="2" style="offset-path:path('M1043 346H1196')"/>
+        </g>
+      </svg>
+    </section>
+    <section class="slide i18n-slide" data-reveal-count="4" data-reveal-step="0" aria-labelledby="i18n-title" inert aria-hidden="true">
+      <h2 id="i18n-title">One app, three languages</h2>
+      <div class="i18n-slide__story">
+        <figure class="i18n-browser" aria-label="Illustration of the 7irafi Jobs page changing language">
+          <div class="i18n-browser__chrome" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="i18n-browser__page" lang="en" dir="ltr">
+            <header class="i18n-browser__nav">
+              <strong class="i18n-browser__brand" dir="ltr">7irafi</strong>
+              <div class="i18n-browser__links">
+                <strong>
+                  <span data-i18n-lang="en" lang="en">Jobs</span>
+                  <span data-i18n-lang="fr" lang="fr">Missions</span>
+                  <span data-i18n-lang="ar" lang="ar" dir="rtl">الأعمال</span>
+                </strong>
+                <span>
+                  <span data-i18n-lang="en" lang="en">Profile</span>
+                  <span data-i18n-lang="fr" lang="fr">Profil</span>
+                  <span data-i18n-lang="ar" lang="ar" dir="rtl">الملف الشخصي</span>
+                </span>
+              </div>
+              <span class="i18n-browser__locale" aria-label="Selected language">
+                <span data-i18n-lang="en" aria-label="English">EN</span>
+                <span data-i18n-lang="fr" aria-label="French">FR</span>
+                <span data-i18n-lang="ar" aria-label="Arabic">AR</span>
+              </span>
+            </header>
+            <div class="i18n-browser__body">
+              <h3>
+                <span data-i18n-lang="en" lang="en">Jobs</span>
+                <span data-i18n-lang="fr" lang="fr">Missions</span>
+                <span data-i18n-lang="ar" lang="ar" dir="rtl">الأعمال</span>
+              </h3>
+              <ul class="i18n-browser__jobs">
+                <li>
+                  <span class="i18n-browser__job-mark" aria-hidden="true"></span>
+                  <div>
+                    <bdi lang="en" dir="ltr">Power keeps cutting out in my apartment</bdi>
+                    <small><bdi dir="ltr">Casablanca</bdi></small>
+                  </div>
+                </li>
+                <li>
+                  <span class="i18n-browser__job-mark" aria-hidden="true"></span>
+                  <div>
+                    <bdi lang="en" dir="ltr">Replace a light switch</bdi>
+                    <small><bdi dir="ltr">Casablanca</bdi></small>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </figure>
+        <div class="i18n-flow" role="group" aria-label="The Angular language signal updates both the translation dictionary and the document direction">
+          <div class="i18n-flow__signal">Language signal</div>
+          <div class="i18n-flow__outputs">
+            <div>Translation dictionary</div>
+            <div>Page direction <code>dir="rtl"</code></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="slide ownership-slide" data-reveal-count="3" data-reveal-step="0" aria-labelledby="migration-title" inert aria-hidden="true">
+      <h2 id="migration-title">Database migrations</h2>
+      <svg class="ownership-story" viewBox="0 0 1680 710" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="migration-diagram-title migration-diagram-desc">
+        <title id="migration-diagram-title">Database migrations</title>
+        <desc id="migration-diagram-desc">User owns its PostgreSQL schema. At startup Flyway applies pending versioned SQL, including V7 which adds nullable avatar fields to user_profiles. Hibernate validates that the resulting schema matches the User service mappings.</desc>
+        <defs>
+          <marker id="migration-solid-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 10 5 0 10z" fill="#007f7b"/></marker>
+        </defs>
+        <rect x="30" y="230" width="404" height="227" rx="16" class="ownership-story__panel"/>
+        <text x="62" y="281" class="ownership-story__name" text-anchor="start">Flyway</text>
+        <text x="62" y="317" class="ownership-story__small" text-anchor="start">User service · Startup</text>
+        <rect x="62" y="344" width="338" height="74" rx="11" fill="#def4f3"/>
+        <text x="85" y="390" class="ownership-story__label" text-anchor="start">V7 · Add avatar fields</text>
+        <rect x="623" y="205" width="479" height="277" rx="16" class="ownership-story__dark"/>
+        <text x="659" y="257" class="ownership-story__inverse" text-anchor="start">PostgreSQL</text>
+        <text x="659" y="293" class="ownership-story__inverse-small" text-anchor="start">user_db · user_profiles</text>
+        <path d="M657 317H1067" stroke="#80d9d8" stroke-width="1.5"/>
+        <text x="661" y="358" class="ownership-story__inverse-label" text-anchor="start">Existing profiles</text>
+        <g data-ownership-reveal="1">
+          <path d="M443 346H614" class="ownership-story__edge ownership-story__edge--solid" marker-end="url(#migration-solid-arrow)"/>
+          <text x="528" y="324" class="ownership-story__small" text-anchor="middle">Apply SQL</text>
+          <rect x="656" y="382" width="411" height="62" rx="11" fill="#e6f7f7"/>
+          <text x="676" y="408" class="ownership-story__mono" text-anchor="start">+ avatar_key</text>
+          <text x="676" y="431" class="ownership-story__mono" text-anchor="start">+ avatar_updated_at</text>
+          <circle r="8" class="ownership-story__pulse " data-ownership-motion="1" style="offset-path:path('M443 346H614')"/>
+        </g>
+        <g data-ownership-reveal="2">
+          <path d="M1280 346H1111" class="ownership-story__edge ownership-story__edge--solid" marker-end="url(#migration-solid-arrow)"/>
+          <text x="1195" y="325" class="ownership-story__small" text-anchor="middle">Validate</text>
+          <rect x="1289" y="230" width="361" height="227" rx="16" class="ownership-story__panel"/>
+          <text x="1320" y="281" class="ownership-story__name" text-anchor="start">Hibernate</text>
+          <text x="1320" y="318" class="ownership-story__mono" text-anchor="start">ddl-auto=validate</text>
+          <circle cx="1347" cy="379" r="20" fill="#b3e8e7"/><path d="m1338 379 6 6 12-13" fill="none" stroke="#006663" stroke-width="3" stroke-linecap="round"/>
+          <text x="1381" y="386" class="ownership-story__label" text-anchor="start">Schema matches</text>
+          <circle r="8" class="ownership-story__pulse " data-ownership-motion="2" style="offset-path:path('M1280 346H1111')"/>
+        </g>
+      </svg>
+    </section>
+    <section class="slide photo-slide" data-reveal-count="4" data-reveal-step="0" aria-labelledby="photo-title" inert aria-hidden="true">
+      <h2 id="photo-title">Where does a job photo go?</h2>
+      <svg class="photo-story" viewBox="0 0 1680 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="photo-story-title photo-story-desc">
+        <title id="photo-story-title">Saving a job and its photo in 7irafi</title>
+        <desc id="photo-story-desc">The browser creates a listing first and receives a job ID. Jobs validates the photo upload for that ID and writes the photo to MinIO. PostgreSQL stores the object's key. When someone opens the listing, the Jobs service supplies a signed URL, and the browser downloads the photo directly from MinIO.</desc>
+        <defs>
+          <marker id="photo-data-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto" markerUnits="userSpaceOnUse">
+            <path d="M0 0 10 5 0 10z" fill="#007f7b"/>
+          </marker>
+          <marker id="photo-media-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto" markerUnits="userSpaceOnUse">
+            <path d="M0 0 10 5 0 10z" fill="#a63e3e"/>
+          </marker>
+          <g id="photo-thumbnail">
+            <rect width="108" height="74" rx="10" fill="#ffe1e1" stroke="#cd787a" stroke-width="2"/>
+            <circle cx="77" cy="22" r="8" fill="#cd787a"/>
+            <path d="M10 61l27-29 20 19 12-11 28 21z" fill="#b35055"/>
+          </g>
+          <g id="photo-record">
+            <rect width="45" height="54" rx="6" fill="#e6f7f7" stroke="#007f7b" stroke-width="2"/>
+            <path d="M10 16h25m-25 11h25m-25 11h17" fill="none" stroke="#007f7b" stroke-width="2" stroke-linecap="round"/>
+          </g>
+        </defs>
+
+        <rect x="38" y="199" width="368" height="302" rx="24" class="photo-story__panel"/>
+        <path d="M39 251H405" class="photo-story__rule"/>
+        <circle cx="62" cy="224" r="4.5" fill="#007f7b"/>
+        <circle cx="79" cy="224" r="4.5" fill="#80d9d8"/>
+        <circle cx="96" cy="224" r="4.5" fill="#80d9d8"/>
+        <text x="68" y="291" class="photo-story__name">Post a job</text>
+        <text x="68" y="331">Power keeps cutting out</text>
+        <text x="68" y="360" class="photo-story__secondary">Casablanca</text>
+        <rect x="68" y="397" width="87" height="40" rx="9" fill="#e6f7f7"/>
+        <text x="112" y="423" text-anchor="middle" class="photo-story__label">Job ID</text>
+
+        <rect x="636" y="260" width="294" height="180" rx="16" fill="#004c4a"/>
+        <g fill="none" stroke="#b3e8e7" stroke-width="3" stroke-linecap="round">
+          <rect x="763" y="293" width="40" height="53" rx="6"/>
+          <path d="M773 307h20m-20 11h20m-20 11h14"/>
+        </g>
+        <text x="783" y="393" text-anchor="middle" class="photo-story__name photo-story__inverse">Jobs service</text>
+
+        <rect x="1220" y="44" width="390" height="227" rx="16" class="photo-story__panel"/>
+        <ellipse cx="1268" cy="106" rx="22" ry="8" fill="#def4f3" stroke="#007f7b" stroke-width="2"/>
+        <path d="M1246 106v24c0 11 44 11 44 0v-24m-44 12c0 11 44 11 44 0" fill="none" stroke="#007f7b" stroke-width="2"/>
+        <text x="1306" y="128" class="photo-story__name">PostgreSQL</text>
+        <use href="#photo-record" x="1250" y="173"/>
+        <text x="1310" y="207">Job record</text>
+
+        <path d="M413 306H629" class="photo-story__data"/>
+        <path d="M937 306H1083V200H1213" class="photo-story__data"/>
+        <use href="#photo-record" x="497" y="240"/>
+        <use href="#photo-thumbnail" x="260" y="395" class="photo-story__preview"/>
+
+        <g data-photo-reveal="1">
+          <path d="M413 390H629" class="photo-story__media"/>
+          <path d="M937 390H1083V470H1213" class="photo-story__media"/>
+          <circle cx="783" cy="453" r="19" fill="#b3e8e7"/>
+          <path d="m775 453 5 5 10-11" fill="none" stroke="#006663" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+          <rect x="1220" y="387" width="390" height="176" rx="16" class="photo-story__panel"/>
+          <text x="1250" y="453" class="photo-story__name">MinIO</text>
+          <use href="#photo-thumbnail" x="1468" y="433"/>
+        </g>
+
+        <g data-photo-reveal="2">
+          <rect x="1450" y="180" width="138" height="40" rx="9" fill="#ffe1e1"/>
+          <text x="1519" y="206" text-anchor="middle" class="photo-story__label">Object key</text>
+          <path d="M1540 270V387" class="photo-story__reference"/>
+        </g>
+
+        <g data-photo-reveal="3">
+          <path d="M629 346H413" class="photo-story__data photo-story__reference"/>
+          <text x="521" y="331" text-anchor="middle" class="photo-story__label">Signed URL</text>
+          <path d="M1405 570V635H224V509" class="photo-story__media"/>
+          <circle cx="843" cy="635" r="21" fill="#ffe1e1" stroke="#cd787a" stroke-width="2"/>
+          <path d="m834 637 7-8 6 5 5-4 5 7z" fill="#b35055"/>
+        </g>
+
+        <g class="photo-story__motions" aria-hidden="true">
+          <use href="#photo-record" x="-22" y="-27" class="photo-story__traveller photo-story__traveller--record" style="offset-path:path('M414 306H1083V200H1213')"/>
+          <use href="#photo-thumbnail" x="-54" y="-37" class="photo-story__traveller photo-story__traveller--upload" style="offset-path:path('M414 390H1083V470H1213')"/>
+          <use href="#photo-thumbnail" x="-54" y="-37" class="photo-story__traveller photo-story__traveller--download" style="offset-path:path('M1405 570V635H224V509')"/>
+        </g>
+      </svg>
+    </section>
+    <section class="slide assignment-slide" data-reveal-count="4" data-reveal-step="0" aria-labelledby="assignment-title" inert aria-hidden="true">
+      <h2 id="assignment-title">Who assigns the job?</h2>
+      <svg class="assignment-story" viewBox="0 0 1680 710" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="assignment-diagram-title assignment-diagram-desc">
+        <title id="assignment-diagram-title">Accepting an applicant and assigning a job</title>
+        <desc id="assignment-diagram-desc">The client accepts an application. Applications reads the job and checks that the client owns it, then asks Jobs to assign the applicant. Jobs changes the state from Open to Assigned, and the application is shown as Accepted.</desc>
+        <defs>
+          <marker id="assignment-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto" markerUnits="userSpaceOnUse">
+            <path d="M0 0 10 5 0 10z" fill="#007f7b"/>
+          </marker>
+          <marker id="assignment-read-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto" markerUnits="userSpaceOnUse">
+            <path d="M0 0 10 5 0 10z" fill="#a63e3e"/>
+          </marker>
+          <g id="assignment-person">
+            <circle cx="27" cy="27" r="26" fill="#e6f7f7" stroke="#80d9d8" stroke-width="2"/>
+            <circle cx="27" cy="20" r="7" fill="none" stroke="#007f7b" stroke-width="2.4"/>
+            <path d="M14 39c0-11 26-11 26 0" fill="none" stroke="#007f7b" stroke-width="2.4" stroke-linecap="round"/>
+          </g>
+        </defs>
+
+        <rect x="30" y="228" width="394" height="256" rx="16" class="assignment-story__panel"/>
+        <text x="62" y="282" class="assignment-story__title">Application</text>
+        <use href="#assignment-person" x="64" y="307"/>
+        <text id="assignment-electrician" x="138" y="341" class="assignment-story__name">Youssef Amrani</text>
+        <g class="assignment-story__accept">
+          <rect x="62" y="391" width="146" height="54" rx="12" fill="#004c4a"/>
+          <text x="135" y="426" text-anchor="middle" class="assignment-story__inverse">Accept</text>
+        </g>
+
+        <rect x="650" y="228" width="350" height="256" rx="16" fill="#004c4a"/>
+        <g fill="none" stroke="#b3e8e7" stroke-width="3" stroke-linecap="round">
+          <rect x="801" y="275" width="48" height="61" rx="8"/>
+          <path d="M813 293h24m-24 12h24m-24 12h15"/>
+        </g>
+        <text x="825" y="390" text-anchor="middle" class="assignment-story__title assignment-story__inverse">Applications</text>
+
+        <rect x="1226" y="228" width="422" height="256" rx="16" class="assignment-story__panel"/>
+        <text x="1258" y="282" class="assignment-story__title">Jobs</text>
+        <path d="M1258 302H1614" stroke="#b3e8e7" stroke-width="2"/>
+        <text x="1258" y="344" class="assignment-story__name">Power keeps cutting out</text>
+        <g class="assignment-story__open">
+          <rect x="1258" y="392" width="131" height="52" rx="12" fill="#ffe1e1"/>
+          <text x="1324" y="426" text-anchor="middle">Open</text>
+        </g>
+
+        <path d="M432 356H642" class="assignment-story__request"/>
+        <circle r="9" class="assignment-story__pulse assignment-story__pulse--accept" style="offset-path:path('M432 356H642')"/>
+
+        <g data-assignment-reveal="1">
+          <path d="M1008 321H1218" class="assignment-story__read"/>
+          <path d="M1218 354H1008" class="assignment-story__read"/>
+          <text x="1113" y="302" text-anchor="middle" class="assignment-story__annotation">Read job</text>
+          <g class="assignment-story__owner">
+            <circle cx="887" cy="312" r="17" fill="#b3e8e7"/>
+            <path d="m880 313 5 5 9-11" fill="none" stroke="#006663" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="825" y="433" text-anchor="middle" class="assignment-story__annotation assignment-story__inverse">Owner verified</text>
+          </g>
+          <circle r="8" class="assignment-story__pulse assignment-story__pulse--read" style="offset-path:path('M1008 321H1218')"/>
+          <circle r="8" class="assignment-story__pulse assignment-story__pulse--read assignment-story__pulse--return" style="offset-path:path('M1218 354H1008')"/>
+        </g>
+
+        <g data-assignment-reveal="2">
+          <path d="M1008 413H1218" class="assignment-story__request"/>
+          <text x="1113" y="395" text-anchor="middle" class="assignment-story__annotation">Assign worker</text>
+          <g class="assignment-story__assigned">
+            <rect x="1258" y="392" width="148" height="52" rx="12" fill="#b3e8e7"/>
+            <text x="1332" y="426" text-anchor="middle">Assigned</text>
+            <use href="#assignment-person" x="1432" y="391"/>
+          </g>
+          <circle r="9" class="assignment-story__pulse assignment-story__pulse--assign" style="offset-path:path('M1008 413H1218')"/>
+        </g>
+
+        <g data-assignment-reveal="3">
+          <path d="M1218 454H1008" class="assignment-story__request"/>
+          <path d="M642 415H432" class="assignment-story__request"/>
+          <g class="assignment-story__accepted">
+            <rect x="62" y="391" width="158" height="54" rx="12" fill="#b3e8e7"/>
+            <text x="141" y="426" text-anchor="middle">Accepted</text>
+          </g>
+          <circle r="9" class="assignment-story__pulse assignment-story__pulse--confirm" style="offset-path:path('M1218 454H1008')"/>
+          <circle r="9" class="assignment-story__pulse assignment-story__pulse--confirm assignment-story__pulse--return" style="offset-path:path('M642 415H432')"/>
+        </g>
+      </svg>
+    </section>
+    <section class="slide lifecycle-slide" data-reveal-count="3" data-reveal-step="0" aria-labelledby="lifecycle-title" inert aria-hidden="true">
+      <h2 id="lifecycle-title">How services stay in sync</h2>
+      <svg class="lifecycle-story" viewBox="0 0 1680 710" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="lifecycle-diagram-title lifecycle-diagram-desc">
+        <title id="lifecycle-diagram-title">How Jobs and Applications stay in sync</title>
+        <desc id="lifecycle-diagram-desc">Jobs commits the assignment and its outbox event together. A background publisher sends the event to jobs.lifecycle in Kafka, keeping the pending event for retry if publishing fails. Applications consumes the event and records the updated job lifecycle information.</desc>
+        <defs>
+          <marker id="lifecycle-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto" markerUnits="userSpaceOnUse">
+            <path d="M0 0 10 5 0 10z" fill="#a63e3e"/>
+          </marker>
+          <g id="lifecycle-envelope">
+            <rect width="52" height="36" rx="7" fill="#ffe1e1" stroke="#a63e3e" stroke-width="2.4"/>
+            <path d="m4 7 22 15L48 7" fill="none" stroke="#a63e3e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+        </defs>
+
+        <rect x="30" y="218" width="500" height="282" rx="16" class="lifecycle-story__panel"/>
+        <ellipse cx="88" cy="272" rx="22" ry="8" fill="#def4f3" stroke="#007f7b" stroke-width="2"/>
+        <path d="M66 272v24c0 11 44 11 44 0v-24m-44 12c0 11 44 11 44 0" fill="none" stroke="#007f7b" stroke-width="2"/>
+        <text x="128" y="283" class="lifecycle-story__title">Jobs database</text>
+
+        <g class="lifecycle-story__commit">
+          <rect x="62" y="321" width="203" height="89" rx="13" fill="#def4f3"/>
+          <text x="84" y="351" class="lifecycle-story__detail">Job record</text>
+          <text x="84" y="386" class="lifecycle-story__name">Assigned</text>
+
+          <rect x="277" y="321" width="221" height="89" rx="13" fill="#fff0f0" stroke="#e9b1b1" stroke-width="1.5"/>
+          <use href="#lifecycle-envelope" x="296" y="346"/>
+          <text x="364" y="374" class="lifecycle-story__name">Outbox</text>
+
+          <path d="M62 429v8q0 7 7 7h422q7 0 7-7v-8" class="lifecycle-story__bracket"/>
+          <text x="280" y="475" text-anchor="middle" class="lifecycle-story__detail">Same transaction</text>
+        </g>
+
+        <g data-lifecycle-reveal="1">
+          <path d="M500 366H726" class="lifecycle-story__edge"/>
+          <text x="613" y="343" text-anchor="middle" class="lifecycle-story__topic">jobs.lifecycle</text>
+
+          <rect x="734" y="249" width="262" height="221" rx="16" fill="#004c4a"/>
+          <g class="lifecycle-story__kafka-icon">
+            <path d="M850 285v78m0-40 42-26m-42 26 42 26"/>
+            <circle cx="850" cy="285" r="9"/>
+            <circle cx="850" cy="323" r="9"/>
+            <circle cx="850" cy="363" r="9"/>
+            <circle cx="892" cy="297" r="9"/>
+            <circle cx="892" cy="349" r="9"/>
+          </g>
+          <text x="865" y="421" text-anchor="middle" class="lifecycle-story__title lifecycle-story__inverse">Kafka</text>
+          <use href="#lifecycle-envelope" x="-26" y="-18" class="lifecycle-story__traveller lifecycle-story__traveller--publish" style="offset-path:path('M505 366H726')"/>
+        </g>
+
+        <g data-lifecycle-reveal="2">
+          <path d="M1004 366H1222" class="lifecycle-story__edge"/>
+          <rect x="1230" y="218" width="420" height="282" rx="16" class="lifecycle-story__panel"/>
+          <g fill="none" stroke="#007f7b" stroke-width="2.4" stroke-linecap="round">
+            <rect x="1263" y="251" width="38" height="46" rx="6"/>
+            <path d="M1273 264h18m-18 9h18m-18 9h13"/>
+          </g>
+          <text x="1320" y="283" class="lifecycle-story__title">Applications</text>
+
+          <rect x="1262" y="321" width="356" height="89" rx="13" fill="#def4f3"/>
+          <text x="1285" y="373" class="lifecycle-story__detail">Local job view</text>
+          <g class="lifecycle-story__applied">
+            <rect x="1468" y="343" width="131" height="44" rx="10" fill="#b3e8e7"/>
+            <text x="1534" y="372" text-anchor="middle">Assigned</text>
+          </g>
+          <use href="#lifecycle-envelope" x="-26" y="-18" class="lifecycle-story__traveller lifecycle-story__traveller--consume" style="offset-path:path('M1004 366H1222')"/>
+        </g>
+      </svg>
+    </section>
+    <section class="slide chat-slide" data-reveal-count="4" data-reveal-step="0" aria-labelledby="chat-title" inert aria-hidden="true">
+      <h2 id="chat-title">How a chat message gets delivered</h2>
+      <svg class="chat-story" viewBox="0 0 1680 710" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="chat-diagram-title chat-diagram-desc">
+        <title id="chat-diagram-title">WebSocket chat delivery in 7irafi</title>
+        <desc id="chat-diagram-desc">Both browsers connect to Chat through Nginx. Chat authenticates the STOMP session, checks the sender is a conversation participant, saves the message in PostgreSQL, and pushes the saved message to both participants.</desc>
+        <defs>
+          <marker id="chat-story-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto" markerUnits="userSpaceOnUse">
+            <path d="M0 0 10 5 0 10z" fill="#007f7b"/>
+          </marker>
+          <g id="chat-story-browser">
+            <rect width="422" height="213" rx="24" class="chat-story__panel"/>
+            <path d="M1 48H421" stroke="#b3e8e7" stroke-width="2"/>
+            <circle cx="26" cy="25" r="4.5" fill="#007f7b"/>
+            <circle cx="43" cy="25" r="4.5" fill="#80d9d8"/>
+            <circle cx="60" cy="25" r="4.5" fill="#80d9d8"/>
+          </g>
+          <g id="chat-story-check">
+            <circle r="17" fill="#b3e8e7"/>
+            <path d="m-7 0 4 5 10-10" fill="none" stroke="#006663" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          <g id="chat-story-bubble">
+            <rect width="334" height="92" rx="14" fill="#def4f3" stroke="#9ed8d6" stroke-width="1.5"/>
+            <text x="19" y="38">Can you come by</text>
+            <text x="19" y="66">tomorrow at 10?</text>
+          </g>
+          <g id="chat-story-packet">
+            <path d="M-15-9a5 5 0 0 1 5-5h20a5 5 0 0 1 5 5v14a5 5 0 0 1-5 5H-3l-8 6v-6a5 5 0 0 1-4-5z" fill="#b3e8e7" stroke="#007f7b" stroke-width="2"/>
+            <path d="M-8-4H8M-8 2H4" fill="none" stroke="#007f7b" stroke-width="2" stroke-linecap="round"/>
+          </g>
+        </defs>
+
+        <path d="M251 225V144H1429V225M840 144V240" class="chat-story__socket"/>
+        <text x="840" y="112" text-anchor="middle" class="chat-story__label">WebSockets via Nginx</text>
+        <g class="chat-story__connected">
+          <use href="#chat-story-check" x="251" y="181"/>
+          <use href="#chat-story-check" x="1429" y="181"/>
+        </g>
+
+        <use href="#chat-story-browser" x="40" y="232"/>
+        <text x="251" y="487" text-anchor="middle" class="chat-story__name">Client</text>
+        <use href="#chat-story-browser" x="1218" y="232"/>
+        <text x="1429" y="487" text-anchor="middle" class="chat-story__name">Electrician</text>
+
+        <rect x="674" y="248" width="332" height="181" rx="16" fill="#004c4a"/>
+        <path d="M805 295a8 8 0 0 1 8-8h54a8 8 0 0 1 8 8v31a8 8 0 0 1-8 8h-29l-20 14v-14h-5a8 8 0 0 1-8-8zM820 306h40m-40 11h29" fill="none" stroke="#b3e8e7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="840" y="389" text-anchor="middle" class="chat-story__name chat-story__inverse">Chat service</text>
+
+        <use href="#chat-story-bubble" x="84" y="306" class="chat-story__draft"/>
+
+        <g data-chat-reveal="1">
+          <path d="M470 320H667" class="chat-story__edge chat-story__send"/>
+          <g class="chat-story__received">
+            <use href="#chat-story-check" x="893" y="323"/>
+            <use href="#chat-story-packet" x="774" y="323" class="chat-story__held-packet"/>
+          </g>
+          <use href="#chat-story-packet" class="chat-story__traveller chat-story__traveller--send" style="offset-path:path('M470 320H667')"/>
+        </g>
+
+        <g data-chat-reveal="2">
+          <path d="M840 437V510" class="chat-story__edge"/>
+          <rect x="674" y="518" width="332" height="129" rx="16" class="chat-story__panel"/>
+          <ellipse cx="734" cy="564" rx="22" ry="8" fill="#def4f3" stroke="#007f7b" stroke-width="2"/>
+          <path d="M712 564v24c0 11 44 11 44 0v-24m-44 12c0 11 44 11 44 0" fill="none" stroke="#007f7b" stroke-width="2"/>
+          <text x="780" y="571" class="chat-story__name">PostgreSQL</text>
+          <text x="780" y="603" class="chat-story__label chat-story__saved">Saved message</text>
+          <use href="#chat-story-packet" class="chat-story__traveller chat-story__traveller--save" style="offset-path:path('M840 438V510')"/>
+        </g>
+
+        <g data-chat-reveal="3">
+          <path d="M667 379H470" class="chat-story__edge"/>
+          <path d="M1013 379H1211" class="chat-story__edge"/>
+          <g class="chat-story__delivered">
+            <use href="#chat-story-bubble" x="84" y="306"/>
+            <use href="#chat-story-bubble" x="1262" y="306"/>
+          </g>
+          <use href="#chat-story-packet" class="chat-story__traveller chat-story__traveller--deliver" style="offset-path:path('M667 379H470')"/>
+          <use href="#chat-story-packet" class="chat-story__traveller chat-story__traveller--deliver" style="offset-path:path('M1013 379H1211')"/>
+        </g>
+      </svg>
+    </section>
+    <section class="slide notification-slide" data-reveal-count="5" data-reveal-step="0" aria-labelledby="notification-title" inert aria-hidden="true">
+      <h2 id="notification-title">Notification delivery</h2>
+      <svg class="notification-story" viewBox="0 0 1680 710" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="notification-diagram-title notification-diagram-desc">
+        <title id="notification-diagram-title">Live and stored notification delivery in 7irafi</title>
+        <desc id="notification-diagram-desc">Chat, Applications, User, and Ratings publish notification requests through Kafka. Notifications deduplicates by event ID and commits the alert to PostgreSQL. A connected browser receives the live WebSocket push. If the push is missed, the saved alert remains available through the notifications API.</desc>
+        <defs>
+          <marker id="notification-kafka-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto" markerUnits="userSpaceOnUse">
+            <path d="M0 0 10 5 0 10z" fill="#a63e3e"/>
+          </marker>
+          <marker id="notification-delivery-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto" markerUnits="userSpaceOnUse">
+            <path d="M0 0 10 5 0 10z" fill="#007f7b"/>
+          </marker>
+          <g id="notification-envelope">
+            <rect x="-26" y="-18" width="52" height="36" rx="7" fill="#ffe1e1" stroke="#a63e3e" stroke-width="2.4"/>
+            <path d="m-22-11 22 15 22-15" fill="none" stroke="#a63e3e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          <g id="notification-bell">
+            <path d="M-15 6h30l-4-5v-7a11 11 0 0 0-22 0v7zM-4 12a4 4 0 0 0 8 0" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          <g id="notification-browser">
+            <rect width="332" height="164" rx="24" class="notification-story__panel"/>
+            <path d="M1 42H331" stroke="#b3e8e7" stroke-width="2"/>
+            <circle cx="24" cy="21" r="4.5" fill="#007f7b"/>
+            <circle cx="41" cy="21" r="4.5" fill="#80d9d8"/>
+            <circle cx="58" cy="21" r="4.5" fill="#80d9d8"/>
+          </g>
+          <g id="notification-alert">
+            <rect width="284" height="72" rx="12" fill="#def4f3"/>
+            <use href="#notification-bell" x="38" y="35" class="notification-story__bell"/>
+            <text x="72" y="44" class="notification-story__message">New message</text>
+          </g>
+        </defs>
+
+        <rect x="30" y="232" width="234" height="164" rx="16" class="notification-story__panel"/>
+        <text x="147" y="281" text-anchor="middle" class="notification-story__label">Chat · Applications</text>
+        <text x="147" y="313" text-anchor="middle" class="notification-story__label">User · Ratings</text>
+        <text x="147" y="368" text-anchor="middle" class="notification-story__name">Event sources</text>
+
+        <path d="M272 314H413" class="notification-story__kafka"/>
+        <rect x="421" y="232" width="234" height="164" rx="16" class="notification-story__panel"/>
+        <g fill="#f8fdfd" stroke="#007f7b" stroke-width="2.6">
+          <path d="M526 260v55m0-27 28-17m-28 17 28 16"/>
+          <circle cx="526" cy="260" r="5.5"/>
+          <circle cx="526" cy="288" r="5.5"/>
+          <circle cx="526" cy="315" r="5.5"/>
+          <circle cx="554" cy="271" r="5.5"/>
+          <circle cx="554" cy="304" r="5.5"/>
+        </g>
+        <text x="538" y="367" text-anchor="middle" class="notification-story__name">Kafka</text>
+
+        <path d="M663 314H871" class="notification-story__kafka"/>
+        <text x="767" y="291" text-anchor="middle" class="notification-story__topic">notification.request</text>
+
+        <rect x="879" y="232" width="266" height="164" rx="16" fill="#004c4a"/>
+        <use href="#notification-bell" x="1012" y="287" class="notification-story__bell notification-story__bell--inverse"/>
+        <text x="1012" y="367" text-anchor="middle" class="notification-story__name notification-story__inverse">Notifications</text>
+
+        <use href="#notification-envelope" class="notification-story__traveller notification-story__traveller--publish" style="offset-path:path('M272 314H413')"/>
+        <use href="#notification-envelope" class="notification-story__traveller notification-story__traveller--consume" style="offset-path:path('M663 314H871')"/>
+
+        <g data-notification-reveal="1">
+          <path d="M1012 404V488" class="notification-story__delivery"/>
+          <rect x="830" y="495" width="364" height="126" rx="16" class="notification-story__panel"/>
+          <ellipse cx="884" cy="546" rx="21" ry="8" fill="#def4f3" stroke="#007f7b" stroke-width="2"/>
+          <path d="M863 546v22c0 11 42 11 42 0v-22m-42 10c0 11 42 11 42 0" fill="none" stroke="#007f7b" stroke-width="2"/>
+          <text x="930" y="549" class="notification-story__name">PostgreSQL</text>
+          <g class="notification-story__stored">
+            <text x="930" y="582" class="notification-story__label">Saved alert · Event ID</text>
+            <use href="#notification-bell" x="1153" y="558" class="notification-story__bell"/>
+          </g>
+          <use href="#notification-bell" class="notification-story__traveller notification-story__traveller--save notification-story__bell" style="offset-path:path('M1012 404V488')"/>
+        </g>
+
+        <g data-notification-reveal="2">
+          <path d="M1153 286H1184V204H1309" class="notification-story__delivery"/>
+          <text x="1235" y="180" text-anchor="middle" class="notification-story__label">Live WebSocket</text>
+          <text x="1484" y="100" text-anchor="middle" class="notification-story__label">Connected</text>
+          <use href="#notification-browser" x="1318" y="127"/>
+          <use href="#notification-alert" x="1342" y="191" class="notification-story__live-alert"/>
+          <use href="#notification-bell" class="notification-story__traveller notification-story__traveller--live notification-story__bell" style="offset-path:path('M1153 286H1184V204H1309')"/>
+        </g>
+
+        <g data-notification-reveal="3" class="notification-story__offline">
+          <path d="M1153 334H1184V424H1268" class="notification-story__socket"/>
+          <text x="1228" y="402" text-anchor="middle" class="notification-story__label">WebSocket</text>
+          <circle cx="1287" cy="424" r="16" fill="#ffe1e1"/>
+          <path d="m1282 419 10 10m0-10-10 10" stroke="#a63e3e" stroke-width="2.6" stroke-linecap="round"/>
+          <rect x="1318" y="374" width="332" height="164" rx="24" class="notification-story__closed"/>
+          <path d="M1460 411h47v33h-47z m-7 38h61m-54-28h47" class="notification-story__offline-icon"/>
+          <text x="1484" y="509" text-anchor="middle" class="notification-story__name">Offline</text>
+          <use href="#notification-bell" class="notification-story__traveller notification-story__traveller--attempt notification-story__bell" style="offset-path:path('M1153 334H1184V424H1268')"/>
+        </g>
+
+        <g data-notification-reveal="4">
+          <path d="M1309 421H1235V321H1153" class="notification-story__delivery"/>
+          <path d="M1153 357H1211V484H1309" class="notification-story__delivery"/>
+          <text x="1484" y="347" text-anchor="middle" class="notification-story__label">Back online · Fetch alerts</text>
+          <use href="#notification-browser" x="1318" y="374"/>
+          <use href="#notification-alert" x="1342" y="438" class="notification-story__inbox"/>
+          <circle r="8" class="notification-story__traveller notification-story__traveller--fetch" fill="#007f7b" style="offset-path:path('M1309 421H1235V321H1153')"/>
+          <use href="#notification-bell" class="notification-story__traveller notification-story__traveller--return notification-story__bell" style="offset-path:path('M1153 357H1211V484H1309')"/>
+        </g>
+      </svg>
+    </section>
+    <section class="slide rating-slide" data-reveal-count="4" data-reveal-step="0" aria-labelledby="rating-title" inert aria-hidden="true">
+      <h2 id="rating-title">Two-way ratings</h2>
+      <svg class="rating-story" viewBox="0 0 1680 710" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="rating-diagram-title rating-diagram-desc">
+        <title id="rating-diagram-title">Two-way ratings for a completed job</title>
+        <desc id="rating-diagram-desc">The client and electrician submit ratings for one another. Ratings checks the job's completion and both participants, then stores the two directions separately. A unique database index blocks duplicate ratings for the same job, reviewer, and recipient.</desc>
+        <defs>
+          <marker id="rating-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto" markerUnits="userSpaceOnUse">
+            <path d="M0 0 10 5 0 10z" fill="#007f7b"/>
+          </marker>
+          <g id="rating-person">
+            <circle r="27" fill="#def4f3" stroke="#80d9d8" stroke-width="2"/>
+            <circle cy="-6" r="6.5" fill="none" stroke="#007f7b" stroke-width="2.3"/>
+            <path d="M-13 13c0-11 26-11 26 0" fill="none" stroke="#007f7b" stroke-width="2.3" stroke-linecap="round"/>
+          </g>
+          <path id="rating-star" d="M0-17 5-6 17-5 8 3l3 13-11-7-11 7 3-13-9-8 12-1z"/>
+          <g id="rating-card">
+            <rect x="-38" y="-22" width="76" height="44" rx="9" fill="#def4f3" stroke="#80d9d8" stroke-width="1.8"/>
+            <use href="#rating-star" transform="translate(-16 0) scale(.41)" fill="#007f7b"/>
+            <path d="M-2-5h25M-2 4h16" fill="none" stroke="#007f7b" stroke-width="2" stroke-linecap="round"/>
+          </g>
+        </defs>
+
+        <rect x="574" y="49" width="532" height="118" rx="16" class="rating-story__panel"/>
+        <text x="605" y="94" class="rating-story__name">Jobs</text>
+        <text x="605" y="134" class="rating-story__label">Power keeps cutting out</text>
+        <rect x="916" y="86" width="157" height="44" rx="10" fill="#b3e8e7"/>
+        <text x="995" y="114" text-anchor="middle" class="rating-story__label">Completed</text>
+
+        <rect x="36" y="278" width="351" height="177" rx="16" class="rating-story__panel"/>
+        <use href="#rating-person" x="101" y="337"/>
+        <text x="146" y="346" class="rating-story__name">Client</text>
+        <use href="#rating-card" x="173" y="408"/>
+
+        <rect x="1293" y="278" width="351" height="177" rx="16" class="rating-story__panel"/>
+        <use href="#rating-person" x="1358" y="337"/>
+        <text x="1403" y="346" class="rating-story__name">Electrician</text>
+        <use href="#rating-card" x="1430" y="408"/>
+
+        <rect x="659" y="271" width="362" height="190" rx="16" fill="#004c4a"/>
+        <use href="#rating-star" x="840" y="325" fill="none" stroke="#b3e8e7" stroke-width="3" stroke-linejoin="round"/>
+        <text x="840" y="382" text-anchor="middle" class="rating-story__name rating-story__inverse">Ratings service</text>
+
+        <g data-rating-reveal="1">
+          <path d="M396 334H650" class="rating-story__edge"/>
+          <path d="M840 262V176" class="rating-story__edge"/>
+          <g class="rating-story__eligible">
+            <circle cx="753" cy="424" r="12" fill="#b3e8e7"/>
+            <path d="m748 423 4 4 7-8" fill="none" stroke="#006663" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="773" y="431" class="rating-story__label rating-story__inverse">Participants verified</text>
+          </g>
+          <use href="#rating-card" class="rating-story__traveller rating-story__traveller--submit" style="offset-path:path('M396 334H650')"/>
+          <circle r="8" fill="#007f7b" class="rating-story__traveller rating-story__traveller--check" style="offset-path:path('M840 262V176')"/>
+        </g>
+
+        <g data-rating-reveal="2">
+          <path d="M1284 334H1030" class="rating-story__edge"/>
+          <path d="M840 469V507" class="rating-story__edge"/>
+          <rect x="315" y="515" width="1050" height="161" rx="16" class="rating-story__panel"/>
+          <ellipse cx="370" cy="551" rx="19" ry="7" fill="#def4f3" stroke="#007f7b" stroke-width="2"/>
+          <path d="M351 551v19c0 9 38 9 38 0v-19m-38 9c0 9 38 9 38 0" fill="none" stroke="#007f7b" stroke-width="2"/>
+          <text x="408" y="567" class="rating-story__name">PostgreSQL</text>
+          <g class="rating-story__saved">
+            <rect x="346" y="598" width="478" height="51" rx="10" fill="#def4f3"/>
+            <text x="585" y="630" text-anchor="middle">Client → Electrician</text>
+            <rect x="856" y="598" width="478" height="51" rx="10" fill="#def4f3"/>
+            <text x="1095" y="630" text-anchor="middle">Electrician → Client</text>
+          </g>
+          <use href="#rating-card" class="rating-story__traveller rating-story__traveller--second" style="offset-path:path('M1284 334H1030')"/>
+          <use href="#rating-card" class="rating-story__traveller rating-story__traveller--save" style="offset-path:path('M840 469V507')"/>
+        </g>
+
+        <g data-rating-reveal="3">
+          <path d="M396 407H615" class="rating-story__duplicate"/>
+          <g class="rating-story__blocked">
+            <circle cx="633" cy="407" r="15" fill="#ffe1e1"/>
+            <path d="m628 402 10 10m0-10-10 10" fill="none" stroke="#a63e3e" stroke-width="2.8" stroke-linecap="round"/>
+            <text x="515" y="444" text-anchor="middle" class="rating-story__label rating-story__warning">Duplicate blocked</text>
+          </g>
+          <use href="#rating-card" class="rating-story__traveller rating-story__traveller--duplicate" style="offset-path:path('M396 407H615')"/>
+        </g>
+      </svg>
+    </section>
+    <section class="slide analytics-slide" data-reveal-count="4" data-reveal-step="0" aria-labelledby="analytics-title" inert aria-hidden="true">
+      <h2 id="analytics-title">Live analytics</h2>
+      <svg class="analytics-story" viewBox="0 0 1680 710" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="analytics-diagram-title analytics-diagram-desc">
+        <title id="analytics-diagram-title">How a job posting updates the analytics dashboard</title>
+        <desc id="analytics-diagram-desc">Jobs and Applications publish analytics events to Kafka. The animation follows one job posting. Analytics consumes the event, records its ID, and updates its PostgreSQL projection in one transaction. After that update commits, Analytics sends a WebSocket signal. The dashboard fetches updated data over HTTP using the same date filters. The chart's four and five job totals are illustrative.</desc>
+        <defs>
+          <marker id="analytics-event-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto" markerUnits="userSpaceOnUse">
+            <path d="M0 0 10 5 0 10z" fill="#a63e3e"/>
+          </marker>
+          <marker id="analytics-api-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto" markerUnits="userSpaceOnUse">
+            <path d="M0 0 10 5 0 10z" fill="#007f7b"/>
+          </marker>
+          <g id="analytics-envelope">
+            <rect x="-26" y="-18" width="52" height="36" rx="7" fill="#ffe1e1" stroke="#a63e3e" stroke-width="2.4"/>
+            <path d="m-22-11 22 15 22-15" fill="none" stroke="#a63e3e" stroke-width="2.4" stroke-linecap="round"/>
+          </g>
+        </defs>
+
+        <rect x="42" y="178" width="244" height="164" rx="16" class="analytics-story__panel"/>
+        <g fill="none" stroke="#007f7b" stroke-width="2.8" stroke-linecap="round">
+          <rect x="140" y="204" width="48" height="57" rx="8"/>
+          <path d="M152 220h24m-24 12h24m-24 12h16"/>
+        </g>
+        <text x="164" y="308" text-anchor="middle" class="analytics-story__name">Jobs</text>
+
+        <rect x="42" y="376" width="244" height="164" rx="16" class="analytics-story__panel"/>
+        <g fill="none" stroke="#007f7b" stroke-width="2.8" stroke-linecap="round">
+          <rect x="140" y="402" width="48" height="57" rx="8"/>
+          <path d="m151 422 5 5 10-10m-15 24h26"/>
+        </g>
+        <text x="164" y="506" text-anchor="middle" class="analytics-story__name">Applications</text>
+
+        <path d="M294 260H394V304H520" class="analytics-story__event"/>
+        <path d="M294 458H420V338H520" class="analytics-story__event"/>
+        <rect x="528" y="237" width="167" height="164" rx="16" class="analytics-story__panel"/>
+        <g fill="#f8fdfd" stroke="#007f7b" stroke-width="2.6">
+          <path d="M600 259v55m0-27 28-17m-28 17 28 16"/>
+          <circle cx="600" cy="259" r="5.5"/>
+          <circle cx="600" cy="287" r="5.5"/>
+          <circle cx="600" cy="314" r="5.5"/>
+          <circle cx="628" cy="270" r="5.5"/>
+          <circle cx="628" cy="303" r="5.5"/>
+        </g>
+        <text x="612" y="354" text-anchor="middle" class="analytics-story__name">Kafka</text>
+        <text x="612" y="382" text-anchor="middle" class="analytics-story__topic">analytics.events</text>
+
+        <rect x="807" y="237" width="260" height="164" rx="16" fill="#004c4a"/>
+        <g fill="#b3e8e7">
+          <rect x="899" y="292" width="17" height="30" rx="3"/>
+          <rect x="929" y="268" width="17" height="54" rx="3"/>
+          <rect x="959" y="281" width="17" height="41" rx="3"/>
+        </g>
+        <text x="937" y="367" text-anchor="middle" class="analytics-story__name analytics-story__inverse">Analytics</text>
+        <use href="#analytics-envelope" class="analytics-story__traveller analytics-story__traveller--publish" style="offset-path:path('M294 260H394V304H520')"/>
+
+        <rect x="1254" y="166" width="396" height="348" rx="24" class="analytics-story__panel"/>
+        <path d="M1255 208H1649" stroke="#b3e8e7" stroke-width="2"/>
+        <circle cx="1277" cy="188" r="4.5" fill="#007f7b"/>
+        <circle cx="1294" cy="188" r="4.5" fill="#80d9d8"/>
+        <circle cx="1311" cy="188" r="4.5" fill="#80d9d8"/>
+        <text x="1284" y="254" class="analytics-story__name">Dashboard</text>
+        <rect x="1518" y="228" width="103" height="33" rx="8" fill="#e6f7f7"/>
+        <text x="1569" y="250" text-anchor="middle" class="analytics-story__date">Nov 17–23</text>
+        <text x="1284" y="301" class="analytics-story__label">Jobs posted</text>
+        <text x="1284" y="355" class="analytics-story__count analytics-story__before">4</text>
+
+        <path d="M1303 468H1606" stroke="#9ed8d6" stroke-width="2"/>
+        <g fill="#80d9d8">
+          <rect x="1323" y="437" width="32" height="31" rx="4"/>
+          <rect x="1381" y="437" width="32" height="31" rx="4"/>
+          <rect x="1497" y="437" width="32" height="31" rx="4"/>
+        </g>
+        <rect x="1555" y="437" width="32" height="31" rx="4" fill="#007f7b" class="analytics-story__before"/>
+
+        <g data-analytics-reveal="1">
+          <path d="M703 319H799" class="analytics-story__event"/>
+          <path d="M937 409V486" class="analytics-story__api"/>
+          <rect x="752" y="495" width="370" height="122" rx="16" class="analytics-story__panel"/>
+          <ellipse cx="805" cy="545" rx="21" ry="8" fill="#def4f3" stroke="#007f7b" stroke-width="2"/>
+          <path d="M784 545v22c0 11 42 11 42 0v-22m-42 10c0 11 42 11 42 0" fill="none" stroke="#007f7b" stroke-width="2"/>
+          <text x="851" y="547" class="analytics-story__name">PostgreSQL</text>
+          <text x="851" y="580" class="analytics-story__label analytics-story__stored">Projections · Event ID</text>
+          <use href="#analytics-envelope" class="analytics-story__traveller analytics-story__traveller--consume" style="offset-path:path('M703 319H799')"/>
+          <circle r="9" fill="#007f7b" class="analytics-story__traveller analytics-story__traveller--write" style="offset-path:path('M937 409V486')"/>
+        </g>
+
+        <g data-analytics-reveal="2">
+          <path d="M1075 269H1246" class="analytics-story__socket"/>
+          <text x="1160" y="247" text-anchor="middle" class="analytics-story__label">WebSocket</text>
+          <circle r="9" fill="#a63e3e" class="analytics-story__traveller analytics-story__traveller--signal" style="offset-path:path('M1075 269H1246')"/>
+        </g>
+
+        <g data-analytics-reveal="3">
+          <path d="M1246 319H1075" class="analytics-story__api"/>
+          <text x="1160" y="304" text-anchor="middle" class="analytics-story__label">Fetch data</text>
+          <path d="M1075 367H1246" class="analytics-story__api"/>
+          <g class="analytics-story__after">
+            <text x="1284" y="355" class="analytics-story__count">5</text>
+            <rect x="1555" y="406" width="32" height="62" rx="4" fill="#007f7b" class="analytics-story__grown-bar"/>
+          </g>
+          <circle r="8" fill="#007f7b" class="analytics-story__traveller analytics-story__traveller--fetch" style="offset-path:path('M1246 319H1075')"/>
+          <circle r="8" fill="#007f7b" class="analytics-story__traveller analytics-story__traveller--response" style="offset-path:path('M1075 367H1246')"/>
+        </g>
+      </svg>
+    </section>
+    <section class="slide export-slide" data-reveal-count="3" data-reveal-step="0" aria-labelledby="export-title" inert aria-hidden="true">
+      <h2 id="export-title">From dashboard filters to CSV</h2>
+      <svg class="export-story" viewBox="0 0 1680 710" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="export-diagram-title export-diagram-desc">
+        <title id="export-diagram-title">Filtering and exporting 7irafi analytics</title>
+        <desc id="export-diagram-desc">The dashboard requests jobs and applications for the signed-in user, using the chosen dates and weekly grouping. It displays the results and builds a CSV directly from the same activity rows in the browser. The figures shown are illustrative.</desc>
+        <defs>
+          <marker id="export-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto" markerUnits="userSpaceOnUse">
+            <path d="M0 0 10 5 0 10z" fill="#007f7b"/>
+          </marker>
+        </defs>
+
+        <rect x="38" y="75" width="866" height="560" rx="24" class="export-story__panel"/>
+        <path d="M39 127H903" class="export-story__divider"/>
+        <circle cx="67" cy="100" r="5" fill="#007f7b"/>
+        <circle cx="86" cy="100" r="5" fill="#80d9d8"/>
+        <circle cx="105" cy="100" r="5" fill="#80d9d8"/>
+        <text x="72" y="186" class="export-story__title">Dashboard</text>
+
+        <g class="export-story__filters">
+          <rect x="72" y="217" width="247" height="48" rx="11" fill="#e6f7f7" stroke="#007f7b" stroke-width="2"/>
+          <text x="195" y="248" text-anchor="middle">Nov 9–22</text>
+
+          <rect x="638" y="217" width="232" height="48" rx="11" fill="#e6f7f7"/>
+          <rect x="707" y="217" width="85" height="48" rx="11" fill="#004c4a"/>
+          <text x="673" y="248" text-anchor="middle">Day</text>
+          <text x="750" y="248" text-anchor="middle" class="export-story__inverse">Week</text>
+          <text x="831" y="248" text-anchor="middle">Month</text>
+        </g>
+
+        <path d="M128 521H819M128 457H819M128 393H819M128 329H819" class="export-story__grid"/>
+        <text x="331" y="561" text-anchor="middle" class="export-story__label">Nov 9</text>
+        <text x="624" y="561" text-anchor="middle" class="export-story__label">Nov 16</text>
+        <circle cx="338" cy="595" r="7" fill="#007f7b"/>
+        <text x="354" y="601" class="export-story__label">Jobs</text>
+        <circle cx="462" cy="595" r="7" fill="#e58d90"/>
+        <text x="478" y="601" class="export-story__label">Applications</text>
+
+        <g data-export-reveal="1">
+          <path d="M912 266H1218" class="export-story__edge"/>
+          <text x="1065" y="245" text-anchor="middle" class="export-story__label">Dates + grouping</text>
+          <path d="M1218 318H912" class="export-story__edge"/>
+          <rect x="1226" y="207" width="410" height="170" rx="16" fill="#004c4a"/>
+          <g fill="#b3e8e7">
+            <rect x="1396" y="266" width="16" height="33" rx="3"/>
+            <rect x="1423" y="250" width="16" height="49" rx="3"/>
+            <rect x="1450" y="258" width="16" height="41" rx="3"/>
+          </g>
+          <text x="1431" y="340" text-anchor="middle" class="export-story__title export-story__inverse">Analytics</text>
+          <g class="export-story__bars">
+            <rect x="266" y="413" width="52" height="108" rx="5" fill="#007f7b"/>
+            <rect x="333" y="449" width="52" height="72" rx="5" fill="#e58d90"/>
+            <rect x="559" y="341" width="52" height="180" rx="5" fill="#007f7b"/>
+            <rect x="626" y="377" width="52" height="144" rx="5" fill="#e58d90"/>
+          </g>
+          <circle r="8" class="export-story__runner export-story__runner--query" style="offset-path:path('M912 266H1218')"/>
+          <circle r="8" class="export-story__runner export-story__runner--results" style="offset-path:path('M1218 318H912')"/>
+        </g>
+
+        <g data-export-reveal="2">
+          <path d="M912 507H1218" class="export-story__edge"/>
+          <text x="1065" y="486" text-anchor="middle" class="export-story__label">Download CSV</text>
+          <g class="export-story__file">
+            <path d="M1244 427h346l46 46v153a17 17 0 0 1-17 17h-375a18 18 0 0 1-18-18V445a18 18 0 0 1 18-18z" class="export-story__panel"/>
+            <path d="M1590 427v46h46" fill="#e6f7f7" stroke="#9ed8d6" stroke-width="1.8"/>
+            <text x="1254" y="477" class="export-story__title">CSV</text>
+            <text x="1254" y="510" class="export-story__label">Nov 9–22 · Week</text>
+            <path d="M1254 527H1608M1254 563H1608" class="export-story__divider"/>
+            <text x="1254" y="552" class="export-story__label">Week</text>
+            <text x="1444" y="552" text-anchor="middle" class="export-story__label">Jobs</text>
+            <text x="1556" y="552" text-anchor="middle" class="export-story__label">Applications</text>
+            <text x="1254" y="590">Nov 9</text>
+            <text x="1444" y="590" text-anchor="middle">3</text>
+            <text x="1556" y="590" text-anchor="middle">2</text>
+            <text x="1254" y="620">Nov 16</text>
+            <text x="1444" y="620" text-anchor="middle">5</text>
+            <text x="1556" y="620" text-anchor="middle">4</text>
+          </g>
+          <circle r="8" class="export-story__runner export-story__runner--export" style="offset-path:path('M912 507H1218')"/>
+        </g>
+      </svg>
+    </section>
+    <section class="slide deployment-slide" data-reveal-count="3" data-reveal-step="0" aria-labelledby="deployment-title" inert aria-hidden="true">
+      <h2 id="deployment-title">Production deployment</h2>
+      <svg class="deployment-story" viewBox="0 0 1680 710" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="deployment-diagram-title deployment-diagram-desc">
+        <title id="deployment-diagram-title">7irafi production deployment on one host</title>
+        <desc id="deployment-diagram-desc">The make prod-up target prepares TLS, initializes the service databases, and starts the Docker Compose stack. The browser reaches the frontend container through HTTPS on port 8443. Nginx serves Angular, proxies API requests to the API Gateway, and forwards WebSocket connections directly to Chat, Notifications, and Analytics.</desc>
+        <defs>
+          <marker id="deployment-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 10 5 0 10z" fill="#007f7b"/></marker>
+        </defs>
+
+        <rect x="32" y="146" width="420" height="216" rx="24" fill="#004c4a"/>
+        <path d="M33 197H451" stroke="#80d9d8" stroke-width="1.5"/>
+        <circle cx="60" cy="172" r="4.5" fill="#80d9d8"/>
+        <circle cx="77" cy="172" r="4.5" fill="#80d9d8"/>
+        <circle cx="94" cy="172" r="4.5" fill="#80d9d8"/>
+        <g class="deployment-story__command">
+          <text x="62" y="260" class="deployment-story__command-text">$ make prod-up</text>
+          <text x="62" y="311" class="deployment-story__inverse-small">TLS → Databases → Compose</text>
+        </g>
+
+        <g data-deployment-reveal="1">
+          <rect x="512" y="80" width="1128" height="560" rx="16" class="deployment-story__boundary"/>
+          <text x="554" y="143" class="deployment-story__title">Docker Compose</text>
+          <text x="554" y="181" class="deployment-story__small">Single production host</text>
+
+          <path d="M460 247H504" class="deployment-story__arrow"/>
+          <rect x="572" y="303" width="259" height="162" rx="16" fill="#004c4a"/>
+          <path d="M699 329l22 13v25l-22 13-22-13v-25z m-8 32v-16l16 16v-16" fill="none" stroke="#b3e8e7" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="701" y="417" text-anchor="middle" class="deployment-story__title deployment-story__inverse">Nginx</text>
+          <text x="701" y="443" text-anchor="middle" class="deployment-story__inverse-small">Angular frontend</text>
+
+          <rect x="974" y="213" width="253" height="106" rx="16" class="deployment-story__panel"/>
+          <text x="1100" y="275" text-anchor="middle" class="deployment-story__name">API Gateway</text>
+          <rect x="1297" y="213" width="287" height="106" rx="16" class="deployment-story__panel"/>
+          <text x="1441" y="275" text-anchor="middle" class="deployment-story__name">Spring Boot services</text>
+          <rect x="974" y="343" width="610" height="112" rx="16" class="deployment-story__panel"/>
+          <text x="1279" y="393" text-anchor="middle" class="deployment-story__name">Real-time services</text>
+          <text x="1279" y="426" text-anchor="middle" class="deployment-story__small">Chat · Notifications · Analytics</text>
+
+          <path d="M975 488H1584" stroke="#9ed8d6" stroke-width="1.8"/>
+          <rect x="974" y="516" width="176" height="57" rx="12" fill="#def4f3"/>
+          <text x="1062" y="552" text-anchor="middle" class="deployment-story__label">PostgreSQL</text>
+          <rect x="1163" y="516" width="128" height="57" rx="12" fill="#def4f3"/>
+          <text x="1227" y="552" text-anchor="middle" class="deployment-story__label">Kafka</text>
+          <rect x="1304" y="516" width="128" height="57" rx="12" fill="#def4f3"/>
+          <text x="1368" y="552" text-anchor="middle" class="deployment-story__label">MinIO</text>
+          <rect x="1445" y="516" width="139" height="57" rx="12" fill="#def4f3"/>
+          <text x="1515" y="552" text-anchor="middle" class="deployment-story__label">Eureka</text>
+          <text x="1279" y="606" text-anchor="middle" class="deployment-story__small">Internal container network</text>
+        </g>
+
+        <g data-deployment-reveal="2">
+          <rect x="32" y="443" width="311" height="124" rx="24" class="deployment-story__panel"/>
+          <rect x="62" y="480" width="55" height="40" rx="6" fill="none" stroke="#007f7b" stroke-width="2.5"/>
+          <path d="M62 490h55M71 485h3m6 0h3" fill="none" stroke="#007f7b" stroke-width="2.5" stroke-linecap="round"/>
+          <text x="142" y="512" class="deployment-story__name">Browser</text>
+
+          <path d="M351 505H469V384H564" class="deployment-story__arrow"/>
+          <text x="413" y="534" text-anchor="middle" class="deployment-story__small">HTTPS · :8443</text>
+          <path d="M839 354H901V266H966" class="deployment-story__arrow"/>
+          <text x="904" y="239" text-anchor="middle" class="deployment-story__small">API</text>
+          <path d="M1235 266H1289" class="deployment-story__arrow"/>
+          <path d="M839 421H966" class="deployment-story__arrow"/>
+          <text x="902" y="401" text-anchor="middle" class="deployment-story__small">WebSockets</text>
+          <circle r="8" class="deployment-story__traveller" style="offset-path:path('M351 505H469V384H564')"/>
+        </g>
+      </svg>
+    </section>
+  </main>
+  </div>
+  <nav class="slide-controls" aria-label="Presentation navigation">
+    <button type="button" id="previous-slide" aria-label="Previous slide" disabled>‹</button>
+    <span id="slide-number" role="status">1 / 24</span>
+    <button type="button" id="next-slide" aria-label="Next slide">›</button>
+  </nav>
+</body>
+</html>
