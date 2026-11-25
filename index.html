@@ -85,51 +85,72 @@
         </figure>
       </div>
     </section>
-    <section class="slide team" data-reveal-count="5" data-reveal-step="0" aria-labelledby="team-title" inert aria-hidden="true">
+    <section class="slide team" data-reveal-step="0" aria-labelledby="team-title" inert aria-hidden="true">
       <div class="team__content">
-        <h2 id="team-title">The team</h2>
+        <h2 class="team__title" id="team-title">The team</h2>
+        <p class="team__intro">Meet the team</p>
         <ul class="team__members" role="list">
-          <li class="team__member" data-team-reveal="0" style="--portrait-offset: -15px">
+          <li class="team__member" style="--portrait-offset: -15px">
+            <div class="team__lineup-label">
+              <h3>Youssef Rachidi</h3>
+              <p>Product Owner<br> &amp; Developer</p>
+            </div>
             <div class="team__portrait">
               <img src="assets/team/yrachidi.jpeg" width="1280" height="1280" alt="">
             </div>
-            <div class="team__caption">
+            <div class="team__spotlight">
               <h3>Youssef Rachidi</h3>
               <p>Product Owner &amp; Developer</p>
             </div>
           </li>
-          <li class="team__member" data-team-reveal="1" style="--portrait-offset: -3px">
+          <li class="team__member" style="--portrait-offset: -3px">
+            <div class="team__lineup-label">
+              <h3>Ayman Elfadl</h3>
+              <p>Developer</p>
+            </div>
             <div class="team__portrait">
               <img src="assets/team/aelfadl.jpg" width="1280" height="1280" alt="">
             </div>
-            <div class="team__caption">
+            <div class="team__spotlight">
               <h3>Ayman Elfadl</h3>
               <p>Developer</p>
             </div>
           </li>
-          <li class="team__member" data-team-reveal="2" style="--portrait-offset: -8px">
+          <li class="team__member" style="--portrait-offset: -8px">
+            <div class="team__lineup-label">
+              <h3>Hamza Boutaleb</h3>
+              <p>Tech Lead<br> &amp; Developer</p>
+            </div>
             <div class="team__portrait">
               <img src="assets/team/hboutale.jpg" width="800" height="800" alt="">
             </div>
-            <div class="team__caption">
+            <div class="team__spotlight">
               <h3>Hamza Boutaleb</h3>
               <p>Tech Lead &amp; Developer</p>
             </div>
           </li>
-          <li class="team__member" data-team-reveal="3" style="--portrait-offset: -15px">
+          <li class="team__member" style="--portrait-offset: -15px">
+            <div class="team__lineup-label">
+              <h3>Yasser Khoussi</h3>
+              <p>Developer</p>
+            </div>
             <div class="team__portrait">
               <img src="assets/team/ykhoussi.jpg" width="1280" height="1280" alt="">
             </div>
-            <div class="team__caption">
+            <div class="team__spotlight">
               <h3>Yasser Khoussi</h3>
               <p>Developer</p>
             </div>
           </li>
-          <li class="team__member" data-team-reveal="4" style="--portrait-offset: -18px">
+          <li class="team__member" style="--portrait-offset: -18px">
+            <div class="team__lineup-label">
+              <h3>Ismail Taha</h3>
+              <p>Project Manager<br> &amp; Developer</p>
+            </div>
             <div class="team__portrait">
               <img src="assets/team/isallali.jpg" width="1280" height="1280" alt="">
             </div>
-            <div class="team__caption">
+            <div class="team__spotlight">
               <h3>Ismail Taha</h3>
               <p>Project Manager &amp; Developer</p>
             </div>
@@ -138,7 +159,8 @@
       </div>
     </section>
     <section class="slide technology" data-reveal-step="0" aria-labelledby="technology-title" inert aria-hidden="true">
-      <!-- Start each chapter with its mark alone. The next press raises it and reveals the first
+      <!-- Open with "Technologies we used." Then start each chapter with its mark alone.
+           The next press raises it and reveals the first
            feature. Reveal the remaining features one at a time, then place the mark into the grid.
            Angular: tie reactive forms back to the job form from the demo.
            Spring Boot: follow the submission through Gateway to the services.
@@ -147,6 +169,7 @@
            On the completed grid: "Now let's see how these pieces connect." -->
       <div class="technology__content">
         <h2 class="technology__title" id="technology-title">Technology stack</h2>
+        <p class="technology__intro">Technologies we used</p>
         <section class="technology__chapter" aria-label="Angular">
           <div class="technology__logo">
             <img src="assets/technology/angular.svg" width="272" height="272" alt="Angular">
@@ -154,10 +177,10 @@
           <div class="technology__focus">
             <h3>Angular</h3>
             <ul class="technology__features" role="list">
-              <li><strong>Reactive forms</strong><span>Validate job posts before submission</span></li>
-              <li><strong>Routing &amp; guards</strong><span>Take signed-in users to the right page</span></li>
-              <li><strong>Signals &amp; components</strong><span>Update the interface as state changes</span></li>
-              <li><strong>Tailwind CSS &amp; Chart.js</strong><span>Style pages and render analytics charts</span></li>
+              <li><strong>Reactive forms</strong><span>Manage form state and validation in one place</span></li>
+              <li><strong>Routing &amp; guards</strong><span>Centralize navigation and page access</span></li>
+              <li><strong>Signals &amp; components</strong><span>Build reusable UI that reacts to state changes</span></li>
+              <li><strong>Tailwind CSS &amp; Chart.js</strong><span>Share styles and build interactive charts faster</span></li>
             </ul>
           </div>
           <div class="technology__tile">
@@ -175,10 +198,10 @@
           <div class="technology__focus">
             <h3>Spring Boot</h3>
             <ul class="technology__features" role="list">
-              <li><strong>REST APIs</strong><span>Validate requests and run service logic</span></li>
-              <li><strong>Spring Security &amp; JWT</strong><span>Authenticate and protect API access</span></li>
-              <li><strong>Gateway &amp; Eureka</strong><span>Route requests to registered services</span></li>
-              <li><strong>STOMP over WebSocket</strong><span>Deliver live chat messages</span></li>
+              <li><strong>REST APIs</strong><span>Give clients a consistent way to call services</span></li>
+              <li><strong>Spring Security &amp; JWT</strong><span>Restrict API access to authorized users</span></li>
+              <li><strong>Gateway &amp; Eureka</strong><span>Route requests as service instances change</span></li>
+              <li><strong>STOMP over WebSocket</strong><span>Push live updates without polling</span></li>
             </ul>
           </div>
           <div class="technology__tile">
@@ -200,10 +223,10 @@
           <div class="technology__focus">
             <h3>Data &amp; events</h3>
             <ul class="technology__features" role="list">
-              <li><strong>PostgreSQL</strong><span>Each service owns its database</span></li>
-              <li><strong>Flyway</strong><span>Apply versioned database migrations</span></li>
-              <li><strong>Kafka</strong><span>Publish job and application events</span></li>
-              <li><strong>MinIO</strong><span>Store job photos and profile avatars</span></li>
+              <li><strong>PostgreSQL</strong><span>Protect data integrity with transactions</span></li>
+              <li><strong>Flyway</strong><span>Make schema upgrades repeatable</span></li>
+              <li><strong>Kafka</strong><span>Let services react independently to events</span></li>
+              <li><strong>MinIO</strong><span>Store files separately from database records</span></li>
             </ul>
           </div>
           <div class="technology__tile">
@@ -218,10 +241,10 @@
           <div class="technology__focus">
             <h3>Run &amp; monitor</h3>
             <ul class="technology__features" role="list">
-              <li><strong>Docker Compose</strong><span>Start the stack with one command</span></li>
-              <li><strong>Nginx</strong><span>Serve Angular and proxy API and WebSocket traffic</span></li>
-              <li><strong>Prometheus &amp; Grafana</strong><span>Collect and visualize service metrics</span></li>
-              <li><strong>Elastic Stack</strong><span>Search logs across services</span></li>
+              <li><strong>Docker Compose</strong><span>Make multi-service deployments repeatable</span></li>
+              <li><strong>Nginx</strong><span>Serve the app and route traffic at one entry point</span></li>
+              <li><strong>Prometheus &amp; Grafana</strong><span>Spot changes in service health over time</span></li>
+              <li><strong>Elastic Stack</strong><span>Trace problems across services from one place</span></li>
             </ul>
           </div>
           <div class="technology__tile">
@@ -231,168 +254,182 @@
         </section>
       </div>
     </section>
-    <section class="slide architecture" data-reveal-count="4" data-reveal-step="0" aria-labelledby="architecture-title" inert aria-hidden="true">
+    <section class="slide architecture" data-reveal-step="0" aria-labelledby="architecture-title" inert aria-hidden="true">
+      <!-- Build the routing row around Nginx, then move it above the Spring Boot frame.
+           Reveal the eight services, then show internal REST followed by all Kafka events. -->
       <div class="architecture__content">
-        <h2 id="architecture-title">Application architecture</h2>
+        <h2 class="architecture__title" id="architecture-title">Application architecture</h2>
         <div class="architecture__diagram">
-          <svg class="architecture-graph" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 710" preserveAspectRatio="xMinYMid meet" role="img" aria-labelledby="diagram-title diagram-desc" aria-describedby="architecture-description">
+          <svg class="architecture-graph" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 710" preserveAspectRatio="xMidYMid meet" role="img" aria-labelledby="diagram-title diagram-desc" aria-describedby="architecture-description">
             <title id="diagram-title">7irafi application architecture</title>
-            <desc id="diagram-desc">Angular connects through Nginx and the API Gateway. Eight Spring Boot services own separate PostgreSQL databases. The MinIO logos inside User and Jobs represent the same storage service.</desc>
+            <desc id="diagram-desc">Nginx serves Angular and forwards API requests to the Gateway. The Gateway uses Eureka for discovery and routes to Spring Boot services. Internal REST and Kafka events appear in separate views.</desc>
             <defs>
-              <marker id="arrow-rest" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#007f7b"/></marker>
-              <marker id="arrow-event" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" fill="#a63e3e"/></marker>
+              <marker id="arrow-rest" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" class="architecture-graph__request-arrow"/></marker>
+              <marker id="arrow-event" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0L9 4.5L0 9Z" class="architecture-graph__event-arrow"/></marker>
               <symbol id="angular-mark" viewBox="0 0 24 24">
-                <path d="M20.0304 5.96958L19.4164 15.6118L13.5456 2.96857L20.0304 5.96958ZM15.9641 18.4374L11.528 20.9686L7.09193 18.4374L7.99417 16.2508H15.0618L15.9641 18.4374ZM11.528 7.76772L13.8525 13.419H9.20348L11.528 7.76772ZM3.63333 15.6118L3.02557 5.96958L9.51045 2.96857L3.63333 15.6118Z" fill="#c62354"/>
+                <path d="M20.0304 5.96958L19.4164 15.6118L13.5456 2.96857L20.0304 5.96958ZM15.9641 18.4374L11.528 20.9686L7.09193 18.4374L7.99417 16.2508H15.0618L15.9641 18.4374ZM11.528 7.76772L13.8525 13.419H9.20348L11.528 7.76772ZM3.63333 15.6118L3.02557 5.96958L9.51045 2.96857L3.63333 15.6118Z" fill="#ff929e"/>
               </symbol>
               <symbol id="nginx-mark" viewBox="0 0 24 24">
                 <path d="M12 0 22.4 6v12L12 24 1.6 18V6Z" fill="#008951"/>
                 <path d="M7.5 17V7l9 10V7" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
               </symbol>
               <symbol id="kafka-mark" viewBox="0 0 24 24">
-                <path d="M8 4v16m0-8 8-5.5M8 12l8 5.5" fill="none" stroke="#004c4a" stroke-width="1.6"/>
-                <path d="M11 4a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm0 8a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm0 8a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM20 6.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm0 11a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" fill="#f1fbfb" stroke="#004c4a" stroke-width="1.5"/>
+                <path d="M8 4v16m0-8 8-5.5M8 12l8 5.5" fill="none" stroke="currentColor" stroke-width="1.6"/>
+                <path d="M11 4a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm0 8a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm0 8a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM20 6.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm0 11a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" fill="var(--deep-teal)" stroke="currentColor" stroke-width="1.5"/>
+              </symbol>
+              <symbol id="architecture-minio-mark" viewBox="0 0 26 22">
+                <path d="M3 7l2 10c1 4 15 4 16 0l2-10M23 7a10 4 0 1 1-20 0 10 4 0 1 1 20 0Z"
+                      fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+              </symbol>
+              <symbol id="architecture-postgresql-mark" viewBox="0 0 26 26">
+                <image href="assets/technology/postgresql.svg" width="26" height="26"/>
               </symbol>
             </defs>
-            <style>
-              .architecture-graph text { font-family: var(--deck-font, "SF Pro Display", -apple-system, BlinkMacSystemFont, Inter, "Helvetica Neue", sans-serif); fill: #004c4a; }
-              .architecture-graph .heading { font-size: 24px; font-weight: 650; }
-              .architecture-graph .name { font-size: 26px; font-weight: 600; }
-              .architecture-graph .detail { font-size: 15px; }
-              .architecture-graph .label { font-size: 18px; fill: #006663; }
-              .architecture-graph .mono { font: 18px var(--deck-mono, ui-monospace, Consolas, monospace); }
-              .architecture-graph .box { fill: #fff; stroke: #b5d9d8; stroke-width: 1.5; }
-              .architecture-graph .panel { fill: #edf7f7; stroke: #b5d9d8; stroke-width: 1.5; }
-              .architecture-graph .topic { fill: #fff0f0; stroke: #e59090; stroke-width: 1.5; }
-              .architecture-graph .rest, .architecture-graph .event { fill: none; stroke-width: 2; }
-              .architecture-graph .rest { stroke: #007f7b; marker-end: url(#arrow-rest); }
-              .architecture-graph .event { stroke: #a63e3e; stroke-dasharray: 5 4; marker-end: url(#arrow-event); }
-              .architecture-graph .internal { fill: none; stroke: #007f7b; stroke-width: 2; stroke-dasharray: 2 4; marker-end: url(#arrow-rest); }
-              .architecture-graph .discovery { stroke-dasharray: 6 4; }
-            </style>
-            <rect width="1440" height="710" rx="16" fill="#f3fafa"/>
-            <g class="architecture-graph__ingress">
-              <rect x="40" y="20" width="248" height="64" rx="16" class="box"/>
-              <use href="#angular-mark" x="102" y="38" width="28" height="28" aria-hidden="true"/>
-              <text x="141" y="52" class="name" dominant-baseline="central">Angular</text>
-              <rect x="410" y="20" width="248" height="64" rx="16" class="box"/>
-              <use href="#nginx-mark" x="481" y="39" width="26" height="26" aria-hidden="true"/>
-              <text x="520" y="52" class="name" dominant-baseline="central">Nginx</text>
-              <path d="M288 56H407" class="rest"/>
-              <text x="349" y="43" class="label" text-anchor="middle">HTTPS</text>
-              <rect x="780" y="20" width="280" height="64" rx="16" class="box"/>
-              <text x="920" y="52" class="name" text-anchor="middle" dominant-baseline="central">API Gateway</text>
-              <path d="M658 56H777" class="rest"/>
-              <text x="719" y="43" class="label" text-anchor="middle">/api/</text>
-              <path d="M1060 56H1187" class="rest discovery"/>
-              <text x="1125" y="43" class="label" text-anchor="middle">Discovery</text>
-              <rect x="1190" y="20" width="210" height="64" rx="16" class="box"/>
-              <text x="1295" y="52" class="name" text-anchor="middle" dominant-baseline="central">Eureka</text>
+            <g class="architecture-graph__routing">
+              <g class="architecture-graph__nginx">
+                <rect x="410" y="20" width="248" height="64" rx="16" class="box nginx-box"/>
+                <use href="#nginx-mark" x="481" y="39" width="26" height="26" aria-hidden="true"/>
+                <text x="520" y="52" class="name" dominant-baseline="central">Nginx</text>
+              </g>
+              <g data-architecture-reveal="1">
+                <rect x="40" y="20" width="248" height="64" rx="16" class="box"/>
+                <use href="#angular-mark" x="102" y="38" width="28" height="28" aria-hidden="true"/>
+                <text x="141" y="52" class="name" dominant-baseline="central">Angular</text>
+                <rect x="780" y="20" width="280" height="64" rx="16" class="box gateway-box"/>
+                <text x="920" y="52" class="name" text-anchor="middle" dominant-baseline="central">API Gateway</text>
+              </g>
+              <g data-architecture-reveal="1" class="architecture-graph__branches">
+                <path d="M410 56H292" class="rest"><title>Nginx serves the Angular app</title></path>
+                <text x="349" y="43" class="label" text-anchor="middle">App pages</text>
+                <path d="M658 56H777" class="rest"><title>Nginx forwards requests beginning with /api/</title></path>
+                <text x="719" y="43" class="label" text-anchor="middle">/api/…</text>
+              </g>
+              <g data-architecture-reveal="2">
+                <path d="M1060 56H1187" class="rest discovery"><title>Gateway reads the Eureka service registry</title></path>
+                <text x="1125" y="43" class="label" text-anchor="middle">Discovery</text>
+                <rect x="1190" y="20" width="210" height="64" rx="16" class="box"/>
+                <text x="1295" y="52" class="name" text-anchor="middle" dominant-baseline="central">Eureka</text>
+              </g>
             </g>
-            <path data-architecture-reveal="1" d="M920 84V116" class="rest"/>
-            <rect data-architecture-reveal="1" x="20" y="117" width="1400" height="578" rx="16" class="panel"/>
-            <text data-architecture-reveal="1" x="36" y="148" text-anchor="start" class="heading">Spring Boot services</text>
-            <g data-architecture-reveal="3" class="kafka-heading">
-              <use href="#kafka-mark" x="673" y="133" width="24" height="24" aria-hidden="true"/>
-              <text x="705" y="145" class="name" dominant-baseline="central">Kafka</text>
+            <g class="architecture-graph__services">
+              <path data-architecture-reveal="3" d="M920 84V116" class="rest"/>
+              <rect data-architecture-reveal="3" x="20" y="117" width="1400" height="578" rx="20" class="panel"/>
+              <text data-architecture-reveal="3" x="36" y="148" text-anchor="start" class="heading">Spring Boot services</text>
+              <g data-architecture-reveal="6" class="kafka-heading">
+                <use href="#kafka-mark" x="673" y="133" width="24" height="24" aria-hidden="true"/>
+                <text x="705" y="145" class="name" dominant-baseline="central">Kafka</text>
+              </g>
+              <path data-architecture-reveal="6" d="M354 222H596" class="event"><title>Auth publishes users.registered</title></path>
+              <path data-architecture-reveal="6" d="M844 222H1086" class="event"><title>Users consumes users.registered</title></path>
+              <path data-architecture-reveal="6" d="M354 340H596" class="event"><title>Jobs publishes jobs.lifecycle</title></path>
+              <path data-architecture-reveal="6" d="M844 340H1086" class="event"><title>Applications consumes jobs.lifecycle</title></path>
+              <path data-architecture-reveal="6" d="M354 366H455V454H596" class="event"><title>Jobs publishes analytics.events</title></path>
+              <path data-architecture-reveal="6" d="M1086 364H937V479H844" class="event"><title>Applications publishes analytics.events</title></path>
+              <path data-architecture-reveal="6" d="M844 449H1086" class="event"><title>Analytics consumes analytics.events</title></path>
+              <path data-architecture-reveal="6" d="M354 479H416V566H596" class="event"><title>Chat publishes notification.request</title></path>
+              <path data-architecture-reveal="6" d="M354 586H596" class="event"><title>Ratings publishes notification.request</title></path>
+              <path data-architecture-reveal="6" d="M1086 241H1035V612H844" class="event"><title>Users publishes notification.request</title></path>
+              <path data-architecture-reveal="6" d="M1086 385H978V599H844" class="event"><title>Applications publishes notification.request</title></path>
+              <path data-architecture-reveal="6" d="M844 572H1086" class="event"><title>Notifications consumes notification.request</title></path>
+              <path data-architecture-reveal="5" data-architecture-until="5" d="M1223 311V272" class="internal"><title>Applications → User</title></path>
+              <path data-architecture-reveal="5" data-architecture-until="5" d="M1086 350H355" class="internal"><title>Applications → Jobs</title></path>
+              <path data-architecture-reveal="5" data-architecture-until="5" d="M354 468H390V409H1223V390" class="internal"><title>Chat → Applications</title></path>
+              <path data-architecture-reveal="5" data-architecture-until="5" d="M217 625V643H1386V232H1361" class="internal"><title>Ratings → User</title></path>
+              <path data-architecture-reveal="5" data-architecture-until="5" d="M80 586H52V350H79" class="internal"><title>Ratings → Jobs</title></path>
+              <g data-architecture-reveal="4" class="service-node" style="--service-order: 0">
+                <rect x="80" y="193" width="274" height="78" rx="16" class="box" />
+                <text x="217" y="221" text-anchor="middle" dominant-baseline="central" class="name">Auth</text>
+                <use href="#architecture-postgresql-mark" x="204" y="235" width="26" height="26" aria-hidden="true"/>
+              </g>
+              <g data-architecture-reveal="4" class="service-node" style="--service-order: 2">
+                <rect x="80" y="311" width="274" height="78" rx="16" class="box" />
+                <title>Jobs uses MinIO</title>
+                <text x="217" y="339" text-anchor="middle" dominant-baseline="central" class="name">Jobs</text>
+                <use href="#architecture-postgresql-mark" x="160" y="353" width="26" height="26" aria-hidden="true"/>
+                <use href="#architecture-minio-mark" x="199" y="356" width="24" height="20"/>
+                <text x="228" y="366" dominant-baseline="central" class="storage-name">MinIO</text>
+              </g>
+              <g data-architecture-reveal="4" class="service-node" style="--service-order: 4">
+                <rect x="80" y="429" width="274" height="78" rx="16" class="box" />
+                <text x="217" y="457" text-anchor="middle" dominant-baseline="central" class="name">Chat</text>
+                <use href="#architecture-postgresql-mark" x="204" y="471" width="26" height="26" aria-hidden="true"/>
+              </g>
+              <g data-architecture-reveal="4" class="service-node" style="--service-order: 6">
+                <rect x="80" y="547" width="274" height="78" rx="16" class="box" />
+                <text x="217" y="575" text-anchor="middle" dominant-baseline="central" class="name">Ratings</text>
+                <use href="#architecture-postgresql-mark" x="204" y="589" width="26" height="26" aria-hidden="true"/>
+              </g>
+              <g data-architecture-reveal="4" class="service-node" style="--service-order: 1">
+                <rect x="1086" y="193" width="274" height="78" rx="16" class="box" />
+                <title>User uses MinIO</title>
+                <text x="1223" y="221" text-anchor="middle" dominant-baseline="central" class="name">User</text>
+                <use href="#architecture-postgresql-mark" x="1166" y="235" width="26" height="26" aria-hidden="true"/>
+                <use href="#architecture-minio-mark" x="1205" y="238" width="24" height="20"/>
+                <text x="1234" y="248" dominant-baseline="central" class="storage-name">MinIO</text>
+              </g>
+              <g data-architecture-reveal="4" class="service-node" style="--service-order: 3">
+                <rect x="1086" y="311" width="274" height="78" rx="16" class="box" />
+                <text x="1223" y="339" text-anchor="middle" dominant-baseline="central" class="name">Applications</text>
+                <use href="#architecture-postgresql-mark" x="1210" y="353" width="26" height="26" aria-hidden="true"/>
+              </g>
+              <g data-architecture-reveal="4" class="service-node" style="--service-order: 7">
+                <rect x="1086" y="429" width="274" height="78" rx="16" class="box" />
+                <text x="1223" y="457" text-anchor="middle" dominant-baseline="central" class="name">Analytics</text>
+                <use href="#architecture-postgresql-mark" x="1210" y="471" width="26" height="26" aria-hidden="true"/>
+              </g>
+              <g data-architecture-reveal="4" class="service-node" style="--service-order: 5">
+                <rect x="1086" y="547" width="274" height="78" rx="16" class="box" />
+                <text x="1223" y="575" text-anchor="middle" dominant-baseline="central" class="name">Notifications</text>
+                <use href="#architecture-postgresql-mark" x="1210" y="589" width="26" height="26" aria-hidden="true"/>
+              </g>
+              <g data-architecture-reveal="6" class="topic-node">
+                <rect x="596" y="202" width="248" height="61" rx="10" class="topic"/>
+                <text x="720" y="232" text-anchor="middle" dominant-baseline="central" class="mono">users.registered</text>
+              </g>
+              <g data-architecture-reveal="6" class="topic-node">
+                <rect x="596" y="320" width="248" height="61" rx="10" class="topic"/>
+                <text x="720" y="350" text-anchor="middle" dominant-baseline="central" class="mono">jobs.lifecycle</text>
+              </g>
+              <g data-architecture-reveal="6" class="topic-node">
+                <rect x="596" y="429" width="248" height="61" rx="10" class="topic"/>
+                <text x="720" y="459" text-anchor="middle" dominant-baseline="central" class="mono">analytics.events</text>
+              </g>
+              <g data-architecture-reveal="6" class="topic-node">
+                <rect x="596" y="547" width="248" height="78" rx="10" class="topic"/>
+                <text x="720" y="586" text-anchor="middle" dominant-baseline="central" class="mono">notification.request</text>
+              </g>
+              <path data-architecture-reveal="3" d="M46 663H87" class="rest"></path>
+              <text data-architecture-reveal="3" x="96" y="668" text-anchor="start" class="label">Gateway</text>
+              <path data-architecture-reveal="5" data-architecture-until="5" d="M255 663H296" class="internal"></path>
+              <text data-architecture-reveal="5" data-architecture-until="5" x="305" y="668" text-anchor="start" class="label">Internal REST</text>
+              <path data-architecture-reveal="6" d="M255 663H296" class="event"></path>
+              <text data-architecture-reveal="6" x="305" y="668" text-anchor="start" class="label kafka-label">Kafka</text>
             </g>
-            <path data-architecture-reveal="3" d="M354 222H596" class="event"><title>Auth publishes users.registered</title></path>
-            <path data-architecture-reveal="3" d="M844 222H1086" class="event"><title>Users consumes users.registered</title></path>
-            <path data-architecture-reveal="3" d="M354 340H596" class="event"><title>Jobs publishes jobs.lifecycle</title></path>
-            <path data-architecture-reveal="3" d="M844 340H1086" class="event"><title>Applications consumes jobs.lifecycle</title></path>
-            <path data-architecture-reveal="3" d="M354 366H455V454H596" class="event"><title>Jobs publishes analytics.events</title></path>
-            <path data-architecture-reveal="3" d="M1086 364H937V479H844" class="event"><title>Applications publishes analytics.events</title></path>
-            <path data-architecture-reveal="3" d="M844 449H1086" class="event"><title>Analytics consumes analytics.events</title></path>
-            <path data-architecture-reveal="3" d="M354 479H416V566H596" class="event"><title>Chat publishes notification.request</title></path>
-            <path data-architecture-reveal="3" d="M354 586H596" class="event"><title>Ratings publishes notification.request</title></path>
-            <path data-architecture-reveal="3" d="M1086 241H1035V612H844" class="event"><title>Users publishes notification.request</title></path>
-            <path data-architecture-reveal="3" d="M1086 385H978V599H844" class="event"><title>Applications publishes notification.request</title></path>
-            <path data-architecture-reveal="3" d="M844 572H1086" class="event"><title>Notifications consumes notification.request</title></path>
-            <path data-architecture-reveal="2" d="M1086 318H1060V201H1086" class="internal"><title>Applications calls Users for worker eligibility</title></path>
-            <path data-architecture-reveal="2" d="M354 447H379V412H1108V389" class="internal"><title>Chat calls Applications for conversation context</title></path>
-            <text data-architecture-reveal="2" x="720" y="405" text-anchor="middle" class="label">REST · conversation context</text>
-            <g data-architecture-reveal="1" class="service-node">
-              <rect x="80" y="193" width="274" height="78" rx="16" class="box" />
-              <text x="217" y="232" text-anchor="middle" dominant-baseline="central" class="name">Auth</text>
-            </g>
-            <g data-architecture-reveal="1" class="service-node">
-              <rect x="80" y="311" width="274" height="78" rx="16" class="box" />
-              <title>Jobs uses MinIO</title>
-              <text x="217" y="340" text-anchor="middle" dominant-baseline="central" class="name">Jobs</text>
-              <image href="https://raw.githubusercontent.com/minio/minio/master/.github/logo.svg" x="178" y="355" width="78" height="20" preserveAspectRatio="xMidYMid meet"/>
-            </g>
-            <g data-architecture-reveal="1" class="service-node">
-              <rect x="80" y="429" width="274" height="78" rx="16" class="box" />
-              <text x="217" y="468" text-anchor="middle" dominant-baseline="central" class="name">Chat</text>
-            </g>
-            <g data-architecture-reveal="1" class="service-node">
-              <rect x="80" y="547" width="274" height="78" rx="16" class="box" />
-              <text x="217" y="586" text-anchor="middle" dominant-baseline="central" class="name">Ratings</text>
-            </g>
-            <g data-architecture-reveal="1" class="service-node">
-              <rect x="1086" y="193" width="274" height="78" rx="16" class="box" />
-              <title>User uses MinIO</title>
-              <text x="1223" y="222" text-anchor="middle" dominant-baseline="central" class="name">User</text>
-              <image href="https://raw.githubusercontent.com/minio/minio/master/.github/logo.svg" x="1184" y="237" width="78" height="20" preserveAspectRatio="xMidYMid meet"/>
-            </g>
-            <g data-architecture-reveal="1" class="service-node">
-              <rect x="1086" y="311" width="274" height="78" rx="16" class="box" />
-              <text x="1223" y="350" text-anchor="middle" dominant-baseline="central" class="name">Applications</text>
-            </g>
-            <g data-architecture-reveal="1" class="service-node">
-              <rect x="1086" y="429" width="274" height="78" rx="16" class="box" />
-              <text x="1223" y="468" text-anchor="middle" dominant-baseline="central" class="name">Analytics</text>
-            </g>
-            <g data-architecture-reveal="1" class="service-node">
-              <rect x="1086" y="547" width="274" height="78" rx="16" class="box" />
-              <text x="1223" y="586" text-anchor="middle" dominant-baseline="central" class="name">Notifications</text>
-            </g>
-            <g data-architecture-reveal="3" class="topic-node">
-            <rect x="596" y="202" width="248" height="61" rx="10" class="topic"/>
-            <text x="720" y="232" text-anchor="middle" dominant-baseline="central" class="mono">users.registered</text>
-            </g>
-            <g data-architecture-reveal="3" class="topic-node">
-            <rect x="596" y="320" width="248" height="61" rx="10" class="topic"/>
-            <text x="720" y="350" text-anchor="middle" dominant-baseline="central" class="mono">jobs.lifecycle</text>
-            </g>
-            <g data-architecture-reveal="3" class="topic-node">
-            <rect x="596" y="429" width="248" height="61" rx="10" class="topic"/>
-            <text x="720" y="459" text-anchor="middle" dominant-baseline="central" class="mono">analytics.events</text>
-            </g>
-            <g data-architecture-reveal="3" class="topic-node">
-            <rect x="596" y="547" width="248" height="78" rx="10" class="topic"/>
-            <text x="720" y="586" text-anchor="middle" dominant-baseline="central" class="mono">notification.request</text>
-            </g>
-            <path data-architecture-reveal="1" d="M46 663H87" class="rest"></path>
-            <text data-architecture-reveal="1" x="96" y="668" text-anchor="start" class="label">Gateway</text>
-            <path data-architecture-reveal="2" d="M255 663H296" class="internal"></path>
-            <text data-architecture-reveal="2" x="305" y="668" text-anchor="start" class="label">Internal REST</text>
-            <path data-architecture-reveal="3" d="M446 663H487" class="event"></path>
-            <text data-architecture-reveal="3" x="496" y="668" text-anchor="start" class="label">Kafka</text>
-            <text data-architecture-reveal="2" x="1400" y="668" text-anchor="end" class="label">Applications → User · worker eligibility</text>
           </svg>
         </div>
         <p id="architecture-description" class="architecture__sr-only">
-          Angular connects through Nginx. The API Gateway validates JWTs on protected REST routes
-          and uses Eureka to find Auth, Users, Jobs, Applications, Chat, Notifications, Ratings, and Analytics.
+          Nginx serves the Angular frontend and forwards requests beginning with /api/ to the API Gateway.
+          The Gateway validates JWTs on protected routes and reads the Eureka registry to find services.
+          Auth, User, Jobs, Applications, Chat, Notifications, Ratings, and Analytics run on Spring Boot.
           Each service owns a separate PostgreSQL database. Auth publishes users.registered to Users.
           Jobs publishes jobs.lifecycle to Applications. Jobs and Applications publish analytics.events
           to Analytics. Users, Applications, Chat, and Ratings publish notification.request to Notifications.
-          Applications calls Users to check worker eligibility. Chat calls Applications for conversation context.
+          Applications and Ratings call User and Jobs over REST. Chat calls Applications over REST.
           Users and Jobs use MinIO for avatars and job photos.
         </p>
       </div>
     </section>
     <section class="slide gateway-slide" data-reveal-count="5" data-reveal-step="0" aria-labelledby="gateway-title" inert aria-hidden="true">
-      <h2 id="gateway-title">How a request finds its service</h2>
+      <h2 id="gateway-title">Service discovery &amp; routing</h2>
       <svg class="gateway-story" viewBox="0 0 1680 728" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="gateway-story-title gateway-story-desc">
-        <title id="gateway-story-title">Service discovery and request routing in 7irafi</title>
-        <desc id="gateway-story-desc">This example shows two Jobs instances and one Users instance. Every instance registers with Eureka. The API Gateway fetches and caches that registry separately from browser traffic. Nginx changes /api/jobs to /jobs. The gateway matches the Jobs service and selects one of its two instances.</desc>
+        <title id="gateway-story-title">From service registration to a routed request</title>
+        <desc id="gateway-story-desc">Two example Jobs replicas and one User instance register with Eureka. The API Gateway fetches and caches the registry. When the browser requests /api/jobs, Nginx forwards /jobs to the gateway. The gateway matches the Jobs route and load balances to one available replica.</desc>
         <defs>
-          <marker id="story-request-arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto" markerUnits="userSpaceOnUse">
-            <path d="M0 0 12 6 0 12z" fill="#007f7b"/>
+          <marker id="story-request-arrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" orient="auto" markerUnits="userSpaceOnUse">
+            <path d="M0 0 12 6 0 12Z" class="gateway-story__request-marker"/>
           </marker>
-          <marker id="story-discovery-arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto" markerUnits="userSpaceOnUse">
-            <path d="M0 0 12 6 0 12z" fill="#a63e3e"/>
+          <marker id="story-discovery-arrow" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" orient="auto" markerUnits="userSpaceOnUse">
+            <path d="M0 0 12 6 0 12Z" class="gateway-story__discovery-marker"/>
           </marker>
           <symbol id="story-server" viewBox="0 0 48 48">
             <rect x="6" y="7" width="36" height="14" rx="4"/>
@@ -403,91 +440,82 @@
             <rect x="4" y="7" width="40" height="34" rx="5"/>
             <path d="M4 17h40M11 12h2m4 0h2m4 0h2"/>
           </symbol>
-          <symbol id="story-proxy" viewBox="0 0 48 48">
-            <path d="M24 4 42 14v20L24 44 6 34V14L24 4Z"/>
-            <path d="M16 33V15l16 18V15"/>
-          </symbol>
           <symbol id="story-router" viewBox="0 0 48 48">
-            <path d="M5 24h14m0 0L37 8M19 24l18 16M30 8h7v7m-7 25h7v-7"/>
+            <path d="M5 24h14l18-16M19 24l18 16M30 8h7v7m-7 25h7v-7"/>
           </symbol>
           <symbol id="story-directory" viewBox="0 0 48 48">
             <rect x="7" y="5" width="34" height="38" rx="5"/>
             <path d="M15 15h3m6 0h9m-18 9h3m6 0h9m-18 9h3m6 0h9"/>
           </symbol>
         </defs>
-
-        <rect x="1070" y="314" width="573" height="244" rx="16" class="gateway-story__service"/>
-        <rect x="1070" y="576" width="573" height="118" rx="16" class="gateway-story__service"/>
-
-        <g data-reveal="1">
-          <path d="M1230 365V125H955" class="gateway-story__discovery"/>
-          <path d="M1480 365V96H955" class="gateway-story__discovery"/>
-          <path d="M1545 635H1660V67H955" class="gateway-story__discovery"/>
-          <rect x="615" y="30" width="335" height="135" rx="16" class="gateway-story__registry"/>
-          <use href="#story-directory" x="647" y="66" width="65" height="65" class="gateway-story__icon gateway-story__coral-icon"/>
-          <text x="741" y="106" class="gateway-story__name">Eureka</text>
-          <circle r="8" class="gateway-story__pulse gateway-story__register-pulse"
-            style="offset-path: path('M1230 365V125H955')"/>
-          <circle r="8" class="gateway-story__pulse gateway-story__register-pulse"
-            style="offset-path: path('M1480 365V96H955'); --pulse-delay: 190ms"/>
-          <circle r="8" class="gateway-story__pulse gateway-story__register-pulse"
-            style="offset-path: path('M1545 635H1660V67H955'); --pulse-delay: 380ms"/>
+        <g data-reveal="1" class="gateway-story__registration">
+          <g class="gateway-story__registry-links">
+            <path d="M1594 350H1648M1594 494H1648M1594 638H1648" class="gateway-story__discovery"/>
+            <path d="M1648 638V110H1026" class="gateway-story__discovery gateway-story__discovery-arrow"/>
+            <text x="1335" y="86" text-anchor="middle" class="gateway-story__caption">Register on startup</text>
+            <circle r="8" class="gateway-story__packet gateway-story__registration-packet"
+              style="offset-path: path('M1594 350H1648V110H1026')"/>
+            <circle r="8" class="gateway-story__packet gateway-story__registration-packet"
+              style="offset-path: path('M1594 494H1648V110H1026'); --packet-delay: 120ms"/>
+            <circle r="8" class="gateway-story__packet gateway-story__registration-packet"
+              style="offset-path: path('M1594 638H1648V110H1026'); --packet-delay: 240ms"/>
+          </g>
+          <rect x="727" y="39" width="298" height="142" rx="24" class="gateway-story__registry"/>
+          <use href="#story-directory" x="754" y="84" width="52" height="52" class="gateway-story__icon gateway-story__registry-icon"/>
+          <text x="826" y="104" class="gateway-story__name">Eureka</text>
+          <text x="826" y="137" class="gateway-story__caption">Service registry</text>
         </g>
-
         <g data-reveal="2">
-          <path d="M766 341V171" class="gateway-story__discovery"/>
-          <path d="M812 169V338" class="gateway-story__discovery"/>
-          <circle r="8" class="gateway-story__pulse gateway-story__refresh-pulse"
-            style="offset-path: path('M766 341V171')"/>
-          <rect x="-9" y="-12" width="18" height="24" rx="4" class="gateway-story__pulse gateway-story__cache-pulse"
-            style="offset-path: path('M812 169V338')"/>
-          <rect x="636" y="342" width="306" height="196" rx="16" class="gateway-story__gateway"/>
-          <use href="#story-router" x="751" y="365" width="76" height="76" class="gateway-story__icon gateway-story__inverse-icon"/>
-          <text x="789" y="479" text-anchor="middle" class="gateway-story__name gateway-story__inverse-text">API Gateway</text>
-          <use href="#story-directory" x="775" y="493" width="28" height="28" class="gateway-story__icon gateway-story__inverse-icon gateway-story__cached"/>
+          <g class="gateway-story__registry-links">
+            <path d="M856 280V182" class="gateway-story__discovery gateway-story__discovery-arrow"/>
+            <path d="M896 181V279" class="gateway-story__discovery gateway-story__discovery-arrow"/>
+            <text x="919" y="237" class="gateway-story__caption">Fetch registry</text>
+            <circle r="8" class="gateway-story__packet gateway-story__lookup-packet"
+              style="offset-path: path('M856 280V182')"/>
+            <circle r="8" class="gateway-story__packet gateway-story__registry-packet"
+              style="offset-path: path('M896 181V279')"/>
+          </g>
+          <rect x="747" y="280" width="258" height="140" rx="24" class="gateway-story__node gateway-story__gateway"/>
+          <use href="#story-router" x="851" y="298" width="50" height="50" class="gateway-story__icon"/>
+          <text x="876" y="390" text-anchor="middle" class="gateway-story__name">API Gateway</text>
         </g>
-
         <g data-reveal="3">
-          <path d="M214 440H337" class="gateway-story__request"/>
-          <path d="M493 440H629" class="gateway-story__request"/>
-          <circle cx="137" cy="440" r="71" class="gateway-story__node"/>
-          <use href="#story-browser" x="99" y="402" width="76" height="76" class="gateway-story__icon"/>
-          <text x="137" y="551" text-anchor="middle" class="gateway-story__name">Browser</text>
-
-          <circle cx="415" cy="440" r="71" class="gateway-story__node"/>
-          <use href="#story-proxy" x="377" y="402" width="76" height="76" class="gateway-story__icon"/>
-          <text x="415" y="551" text-anchor="middle" class="gateway-story__name">Nginx</text>
-
-          <text x="275" y="417" text-anchor="middle" class="gateway-story__path"><tspan class="gateway-story__prefix">/api</tspan>/jobs</text>
-          <text x="560" y="417" text-anchor="middle" class="gateway-story__path gateway-story__path--rewritten">/jobs</text>
-          <circle r="8" class="gateway-story__runner gateway-story__incoming-runner"
-            style="offset-path: path('M214 440H337')"/>
-          <circle r="8" class="gateway-story__runner gateway-story__rewritten-runner"
-            style="offset-path: path('M493 440H629')"/>
+          <path d="M249 350H401" class="gateway-story__request"/>
+          <path d="M623 350H746" class="gateway-story__request"/>
+          <text x="325" y="327" text-anchor="middle" class="gateway-story__path">/api/jobs</text>
+          <text x="685" y="327" text-anchor="middle" class="gateway-story__path">/jobs</text>
+          <rect x="27" y="280" width="222" height="140" rx="24" class="gateway-story__node"/>
+          <use href="#story-browser" x="113" y="298" width="50" height="50" class="gateway-story__icon"/>
+          <text x="138" y="390" text-anchor="middle" class="gateway-story__name">Browser</text>
+          <rect x="402" y="280" width="221" height="140" rx="24" class="gateway-story__node"/>
+          <use href="#nginx-mark" x="489" y="301" width="48" height="48"/>
+          <text x="513" y="390" text-anchor="middle" class="gateway-story__name">Nginx</text>
+          <circle r="8" class="gateway-story__packet gateway-story__incoming-packet"
+            style="offset-path: path('M249 350H401')"/>
+          <circle r="8" class="gateway-story__packet gateway-story__rewritten-packet"
+            style="offset-path: path('M623 350H746')"/>
         </g>
-
-        <g class="gateway-story__service-set">
-          <text x="1104" y="359" class="gateway-story__name">Jobs</text>
-          <g class="gateway-story__replica">
-            <circle cx="1230" cy="440" r="67" class="gateway-story__node"/>
-            <use href="#story-server" x="1193" y="403" width="74" height="74" class="gateway-story__icon"/>
-          </g>
-          <g class="gateway-story__replica">
-            <circle cx="1480" cy="440" r="67" class="gateway-story__node"/>
-            <use href="#story-server" x="1443" y="403" width="74" height="74" class="gateway-story__icon"/>
-          </g>
-
-          <text x="1104" y="644" class="gateway-story__name">Users</text>
-          <circle cx="1498" cy="635" r="41" class="gateway-story__node"/>
-          <use href="#story-server" x="1474" y="611" width="48" height="48" class="gateway-story__icon"/>
-        </g>
-
         <g data-reveal="4">
-          <rect x="1070" y="314" width="573" height="244" rx="16" class="gateway-story__jobs-match"/>
-          <circle cx="1230" cy="440" r="67" class="gateway-story__instance-match"/>
-          <path d="M949 440H1156" class="gateway-story__request gateway-story__forward"/>
-          <circle r="8" class="gateway-story__runner gateway-story__forward-runner"
-            style="offset-path: path('M949 440H1156')"/>
+          <path d="M1005 350H1235" class="gateway-story__request"/>
+          <text x="1120" y="327" text-anchor="middle" class="gateway-story__path">/jobs/**</text>
+          <circle r="8" class="gateway-story__packet gateway-story__forwarded-packet"
+            style="offset-path: path('M1005 350H1235')"/>
+        </g>
+        <g class="gateway-story__instances">
+          <rect x="1236" y="291" width="358" height="118" rx="24" class="gateway-story__node"/>
+          <rect x="1236" y="291" width="358" height="118" rx="24" class="gateway-story__selected" data-reveal="4"/>
+          <use href="#story-server" x="1264" y="323" width="54" height="54" class="gateway-story__icon"/>
+          <text x="1340" y="343" class="gateway-story__name">Jobs</text>
+          <text x="1340" y="376" class="gateway-story__caption">Replica 1</text>
+
+          <rect x="1236" y="435" width="358" height="118" rx="24" class="gateway-story__node"/>
+          <use href="#story-server" x="1264" y="467" width="54" height="54" class="gateway-story__icon"/>
+          <text x="1340" y="487" class="gateway-story__name">Jobs</text>
+          <text x="1340" y="520" class="gateway-story__caption">Replica 2</text>
+
+          <rect x="1236" y="579" width="358" height="118" rx="24" class="gateway-story__node"/>
+          <use href="#story-server" x="1264" y="611" width="54" height="54" class="gateway-story__icon"/>
+          <text x="1340" y="650" class="gateway-story__name">User</text>
         </g>
       </svg>
     </section>

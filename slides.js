@@ -36,18 +36,29 @@ const slideNumber = document.querySelector('#slide-number');
 const i18nPage = document.querySelector('.i18n-browser__page');
 const i18nSlide = i18nPage.closest('.slide');
 const teamSlide = document.querySelector('.team');
-const teamMembers = teamSlide.querySelectorAll('[data-team-reveal]');
+const teamMembers = teamSlide.querySelectorAll('.team__member');
+teamSlide.dataset.revealCount = String(1 + 2 * teamMembers.length);
 const technologySlide = document.querySelector('.technology');
 const technologyChapters = [...technologySlide.querySelectorAll('.technology__chapter')].map(chapter => ({
   chapter,
   features: [...chapter.querySelectorAll('.technology__features li')],
 }));
-const technologySteps = technologyChapters.flatMap(({ features }, chapterIndex) => [
-  { chapterIndex, state: 'logo', featureCount: 0 },
-  ...features.map((_, index) => ({ chapterIndex, state: 'features', featureCount: index + 1 })),
-  { chapterIndex, state: 'tile', featureCount: 0 },
-]);
+const technologySteps = [
+  { chapterIndex: -1, state: 'intro', featureCount: 0 },
+  ...technologyChapters.flatMap(({ features }, chapterIndex) => [
+    { chapterIndex, state: 'logo', featureCount: 0 },
+    ...features.map((_, index) => ({ chapterIndex, state: 'features', featureCount: index + 1 })),
+    { chapterIndex, state: 'tile', featureCount: 0 },
+  ]),
+];
 technologySlide.dataset.revealCount = String(technologySteps.length);
+const architectureSlide = document.querySelector('.architecture');
+const architectureParts = [...architectureSlide.querySelectorAll('[data-architecture-reveal]')].map(element => ({
+  element,
+  firstStep: Number(element.dataset.architectureReveal),
+  lastStep: Number(element.dataset.architectureUntil ?? Infinity),
+}));
+architectureSlide.dataset.revealCount = String(1 + Math.max(...architectureParts.map(part => part.firstStep)));
 let i18nLayoutTimer;
 let currentSlide = 0;
 
@@ -72,12 +83,31 @@ function updateLanguageIllustration(slide, step) {
   i18nPage.dir = step >= 2 ? 'rtl' : 'ltr';
 }
 
+function updateTeam(slide, step, animateReveal) {
+  if (slide !== teamSlide) return;
+
+  const memberIndex = Math.floor((step - 1) / 2);
+  const showGrid = step > 0 && step % 2 === 0;
+  const mode = showGrid ? 'grid' : 'spotlight';
+  slide.dataset.teamMode = step === 0 ? 'intro' : mode;
+  slide.toggleAttribute('data-team-motion', animateReveal);
+
+  teamMembers.forEach((member, index) => {
+    let state = index < memberIndex ? 'saved' : 'upcoming';
+    if (showGrid && index <= memberIndex) state = 'tile';
+    else if (index === memberIndex) state = 'spotlight';
+
+    member.toggleAttribute('data-team-landing', member.dataset.teamState === 'spotlight' && state === 'tile');
+    member.dataset.teamState = state;
+  });
+}
+
 function updateTechnologyStack(slide, step, animateReveal) {
   if (slide !== technologySlide) return;
 
   const { chapterIndex, state, featureCount } = technologySteps[step];
   const showGrid = state === 'tile';
-  slide.dataset.stackMode = showGrid ? 'grid' : 'spotlight';
+  slide.dataset.stackMode = showGrid ? 'grid' : state;
   slide.toggleAttribute('data-stack-motion', animateReveal);
 
   technologyChapters.forEach(({ chapter, features }, index) => {
@@ -93,17 +123,22 @@ function updateTechnologyStack(slide, step, animateReveal) {
   });
 }
 
+function updateArchitecture(slide, step, animateReveal) {
+  if (slide !== architectureSlide) return;
+
+  slide.toggleAttribute('data-architecture-motion', animateReveal);
+  for (const { element, firstStep, lastStep } of architectureParts) {
+    element.toggleAttribute('data-architecture-visible', step >= firstStep && step <= lastStep);
+  }
+}
+
 function updateNavigation(animateReveal = false) {
   const slide = slides[currentSlide];
   const step = currentReveal(slide);
   updateLanguageIllustration(slide, step);
+  updateTeam(slide, step, animateReveal);
   updateTechnologyStack(slide, step, animateReveal);
-  if (slide === teamSlide) {
-    slide.toggleAttribute('data-team-motion', animateReveal || step === 0);
-    for (const member of teamMembers) {
-      member.toggleAttribute('data-team-visible', Number(member.dataset.teamReveal) <= step);
-    }
-  }
+  updateArchitecture(slide, step, animateReveal);
   const canReveal = step < lastReveal(slide);
   const canUndoReveal = step > 0;
   previous.disabled = currentSlide === 0 && !canUndoReveal;
