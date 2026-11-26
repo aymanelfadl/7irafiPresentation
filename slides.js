@@ -74,13 +74,13 @@ function updateLanguageIllustration(slide, step) {
   clearTimeout(i18nLayoutTimer);
   if (slide !== i18nSlide) return;
 
-  i18nPage.lang = ['en', 'fr', 'ar', 'ar'][step];
-  if (step === 2 && i18nPage.dir !== 'rtl' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  i18nPage.lang = ['en', 'en', 'fr', 'ar', 'ar'][step];
+  if (step === 3 && i18nPage.dir !== 'rtl' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     // Let the audience see the Arabic labels before the layout changes direction.
     i18nLayoutTimer = setTimeout(() => { i18nPage.dir = 'rtl'; }, 240);
     return;
   }
-  i18nPage.dir = step >= 2 ? 'rtl' : 'ltr';
+  i18nPage.dir = step >= 3 ? 'rtl' : 'ltr';
 }
 
 function updateTeam(slide, step, animateReveal) {
