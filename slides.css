@@ -251,32 +251,32 @@ code { font-family: var(--deck-mono); }
 }
 
 .problem {
-  grid-template-columns: 1fr 1fr;
-  place-items: stretch;
-  padding: 0;
+  grid-template-columns: minmax(0, 1fr) 736px;
+  grid-template-rows: minmax(0, 1fr);
+  align-items: center;
+  justify-items: stretch;
+  gap: var(--space-2xl);
+  background: var(--deep-teal);
+  color: var(--mint);
 }
 
 .problem__copy {
-  align-self: center;
   min-width: 0;
-  padding: var(--slide-top) var(--slide-inline) var(--slide-bottom);
 }
 
 .problem__copy h2 {
   margin: 0;
-  max-width: 9ch;
   font-size: var(--type-display);
   font-weight: var(--heading-weight);
-  line-height: .98;
+  line-height: 1;
   letter-spacing: var(--title-tracking);
 }
 
 .problem__copy p {
-  margin: var(--space-lg) 0 0;
-  border-inline-start: .25rem solid #ff6b6b;
-  padding-inline-start: var(--space-sm);
+  margin: var(--space-md) 0 0;
+  color: #b3e8e7;
   font-size: var(--type-subtitle);
-  font-weight: 500;
+  line-height: 1.25;
   letter-spacing: -.025em;
 }
 
@@ -284,7 +284,7 @@ code { font-family: var(--deck-mono); }
   width: 100%;
   height: 100%;
   min-height: 0;
-  max-height: 1080px;
+  border-radius: var(--frame-radius);
   object-fit: cover;
   object-position: center;
 }
@@ -378,13 +378,17 @@ img.product__capture,
 }
 
 .applicants {
-  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-columns: 520px minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
   align-items: center;
-  gap: var(--space-lg);
+  justify-items: stretch;
+  gap: var(--space-2xl);
+  background: var(--deep-teal);
+  color: var(--mint);
 }
 
 .applicants__intro {
-  justify-self: start;
+  min-width: 0;
 }
 
 .applicants__intro h2 {
@@ -396,14 +400,17 @@ img.product__capture,
 }
 
 .applicants__intro p {
-  margin: var(--space-sm) 0 0;
-  font-size: var(--type-body);
+  max-width: 22ch;
+  margin: var(--space-md) 0 0;
+  color: #b3e8e7;
+  font-size: var(--type-subtitle);
+  line-height: 1.25;
+  letter-spacing: -.025em;
 }
 
 .applicants__preview {
   position: relative;
-  justify-self: center;
-  width: 1350px;
+  width: 100%;
   margin: 0;
 }
 
@@ -438,15 +445,6 @@ img.product__capture,
 .applicants__choice:focus-visible {
   outline: 3px solid var(--deep-teal);
   outline-offset: 4px;
-}
-
-.applicants__status {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  overflow: hidden;
-  clip-path: inset(50%);
 }
 
 .product__reviews {
