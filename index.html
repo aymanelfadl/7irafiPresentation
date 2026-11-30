@@ -1706,6 +1706,142 @@
         </svg>
       </div>
     </section>
+    <section class="slide technical-story observability-slide" data-reveal-count="5" data-reveal-step="0" aria-labelledby="backup-title" inert aria-hidden="true">
+      <h2 id="backup-title">How backups catch failures</h2>
+      <div class="technical-story__content">
+        <div class="technical-story__cues">
+          <p data-story-cue="1" class="technical-story__cue">Each service has its own database, so the backup covers all eight.</p>
+          <p data-story-cue="2" class="technical-story__cue">Before, a failed dump could still look like a successful backup.</p>
+          <p data-story-cue="3" class="technical-story__cue">Now each dump goes to a temporary file and is compressed only if it succeeds.</p>
+          <p data-story-cue="4" class="technical-story__cue">If any dump fails, the backup script returns an error.</p>
+        </div>
+        <svg class="observability-story" viewBox="0 0 1680 710" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="backup-diagram-title backup-diagram-desc">
+          <title id="backup-diagram-title">How the 7irafi backup script handles failed database dumps</title>
+          <desc id="backup-diagram-desc">The backup covers eight service databases: Auth, Users, Jobs, Applications, Chat, Notifications, Ratings, and Analytics. Previously, pg_dump was piped straight into gzip, which could hide a failed dump. Now pg_dump writes to a temporary file. A successful dump is compressed with gzip. If a dump fails, the script returns an error.</desc>
+          <defs>
+            <marker id="backup-data-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 10 5 0 10Z" class="observability-story__arrowhead"/></marker>
+            <marker id="backup-alert-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 10 5 0 10Z" class="observability-story__alert-marker"/></marker>
+          </defs>
+
+          <rect x="30" y="100" width="420" height="510" rx="24" class="observability-story__panel"/>
+          <text x="58" y="155" class="observability-story__name">PostgreSQL</text>
+          <text x="58" y="194" class="observability-story__caption">8 service databases</text>
+          <path d="M58 222H422" class="observability-story__rule"/>
+          <text x="58" y="287" class="observability-story__caption">Auth</text>
+          <text x="58" y="371" class="observability-story__caption">Users</text>
+          <text x="58" y="455" class="observability-story__caption">Jobs</text>
+          <text x="58" y="539" class="observability-story__caption">Applications</text>
+          <text x="248" y="287" class="observability-story__caption">Chat</text>
+          <text x="248" y="371" class="observability-story__caption">Notifications</text>
+          <text x="248" y="455" class="observability-story__caption">Ratings</text>
+          <text x="248" y="539" class="observability-story__caption">Analytics</text>
+
+          <g data-observability-reveal="2">
+            <path d="M450 170H584" class="observability-story__alert-link" marker-end="url(#backup-alert-arrow)"/>
+            <rect x="585" y="100" width="1065" height="140" rx="24" class="observability-story__warning"/>
+            <text x="617" y="158" class="observability-story__name">Before</text>
+            <text x="617" y="203" class="observability-story__code">pg_dump | gzip</text>
+            <text x="905" y="180" class="observability-story__caption">A failed dump could look successful</text>
+            <circle r="7" class="observability-story__packet observability-story__alert-packet" data-observability-motion="2" style="offset-path:path('M450 170H584')"/>
+          </g>
+
+          <g data-observability-reveal="3">
+            <path d="M450 368H584" class="observability-story__link" marker-end="url(#backup-data-arrow)"/>
+            <rect x="585" y="290" width="330" height="156" rx="24" class="observability-story__panel observability-story__focus"/>
+            <text x="617" y="358" class="observability-story__name">Temporary file</text>
+            <text x="617" y="402" class="observability-story__code">pg_dump</text>
+            <path d="M915 368H1119" class="observability-story__link" marker-end="url(#backup-data-arrow)"/>
+            <text x="1017" y="348" text-anchor="middle" class="observability-story__annotation">Dump succeeds</text>
+            <rect x="1120" y="290" width="530" height="156" rx="24" class="observability-story__panel observability-story__focus"/>
+            <text x="1152" y="358" class="observability-story__name">Compressed backup</text>
+            <text x="1152" y="402" class="observability-story__code">gzip</text>
+            <circle r="7" class="observability-story__packet" data-observability-motion="3" style="offset-path:path('M450 368H584')"/>
+            <circle r="7" class="observability-story__packet observability-story__reply" data-observability-motion="3" style="offset-path:path('M915 368H1119')"/>
+          </g>
+
+          <g data-observability-reveal="4">
+            <path d="M750 446V550H1119" class="observability-story__alert-link" marker-end="url(#backup-alert-arrow)"/>
+            <text x="935" y="530" text-anchor="middle" class="observability-story__annotation">Dump fails</text>
+            <rect x="1120" y="490" width="530" height="120" rx="24" class="observability-story__warning"/>
+            <text x="1152" y="541" class="observability-story__name">Backup failed</text>
+            <text x="1152" y="580" class="observability-story__caption">Script returns an error</text>
+            <circle r="7" class="observability-story__packet observability-story__alert-packet" data-observability-motion="4" style="offset-path:path('M750 446V550H1119')"/>
+          </g>
+        </svg>
+      </div>
+    </section>
+    <section class="slide technical-story observability-slide" data-reveal-count="5" data-reveal-step="0" aria-labelledby="request-id-title" inert aria-hidden="true">
+      <h2 id="request-id-title">How one request keeps one ID</h2>
+      <div class="technical-story__content">
+        <div class="technical-story__cues">
+          <p data-story-cue="1" class="technical-story__cue">The gateway keeps a valid request ID or creates a new one.</p>
+          <p data-story-cue="2" class="technical-story__cue">The ID travels with the request, and an interceptor adds it to internal HTTP calls.</p>
+          <p data-story-cue="3" class="technical-story__cue">Each service in this request writes the same ID in its JSON logs.</p>
+          <p data-story-cue="4" class="technical-story__cue">One shared module replaced seven filter copies and three interceptor copies.</p>
+        </div>
+        <svg class="observability-story" viewBox="0 0 1680 710" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="request-id-diagram-title request-id-diagram-desc">
+          <title id="request-id-diagram-title">How a request ID follows HTTP calls between services</title>
+          <desc id="request-id-diagram-desc">The API Gateway keeps a valid X-Request-Id header or creates a new ID. The header travels over HTTP to Applications, and an interceptor adds it to the call to Jobs. All three services include the same ID in their JSON logs. The shared-kernel module contains one filter and one interceptor. They replaced seven filter copies and three interceptor copies, and seven services use the module. The request ID shown is illustrative.</desc>
+          <defs>
+            <marker id="request-id-data-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 10 5 0 10Z" class="observability-story__arrowhead"/></marker>
+          </defs>
+
+          <rect x="30" y="90" width="220" height="140" rx="24" class="observability-story__panel"/>
+          <text x="140" y="170" text-anchor="middle" class="observability-story__name">Request</text>
+          <path d="M250 160H359" class="observability-story__link" marker-end="url(#request-id-data-arrow)"/>
+          <rect x="360" y="90" width="360" height="140" rx="24" class="observability-story__panel observability-story__focus"/>
+          <text x="388" y="149" class="observability-story__name">API Gateway</text>
+          <text x="388" y="191" class="observability-story__caption">Keep or create the ID</text>
+
+          <g data-observability-reveal="2">
+            <path d="M720 160H859" class="observability-story__link" marker-end="url(#request-id-data-arrow)"/>
+            <text x="789" y="140" text-anchor="middle" class="observability-story__annotation">HTTP</text>
+            <rect x="860" y="90" width="320" height="140" rx="24" class="observability-story__panel"/>
+            <text x="1020" y="170" text-anchor="middle" class="observability-story__name">Applications</text>
+            <path d="M1180 160H1319" class="observability-story__link" marker-end="url(#request-id-data-arrow)"/>
+            <text x="1249" y="140" text-anchor="middle" class="observability-story__annotation">Interceptor</text>
+            <rect x="1320" y="90" width="330" height="140" rx="24" class="observability-story__panel"/>
+            <text x="1485" y="170" text-anchor="middle" class="observability-story__name">Jobs</text>
+            <circle r="7" class="observability-story__packet" data-observability-motion="2" style="offset-path:path('M720 160H859')"/>
+            <circle r="7" class="observability-story__packet observability-story__reply" data-observability-motion="2" style="offset-path:path('M1180 160H1319')"/>
+          </g>
+
+          <g data-observability-reveal="3">
+            <path d="M540 230V303" class="observability-story__link" marker-end="url(#request-id-data-arrow)"/>
+            <rect x="360" y="304" width="360" height="120" rx="14" class="observability-story__inset"/>
+            <text x="388" y="351" class="observability-story__caption">JSON log</text>
+            <text x="388" y="393" class="observability-story__code">requestId: demo-7f2a</text>
+            <path d="M1020 230V303" class="observability-story__link" marker-end="url(#request-id-data-arrow)"/>
+            <rect x="860" y="304" width="320" height="120" rx="14" class="observability-story__inset"/>
+            <text x="888" y="351" class="observability-story__caption">JSON log</text>
+            <text x="888" y="393" class="observability-story__code">requestId: demo-7f2a</text>
+            <path d="M1485 230V303" class="observability-story__link" marker-end="url(#request-id-data-arrow)"/>
+            <rect x="1320" y="304" width="330" height="120" rx="14" class="observability-story__inset"/>
+            <text x="1348" y="351" class="observability-story__caption">JSON log</text>
+            <text x="1348" y="393" class="observability-story__code">requestId: demo-7f2a</text>
+            <circle r="7" class="observability-story__packet" data-observability-motion="3" style="offset-path:path('M540 230V303')"/>
+            <circle r="7" class="observability-story__packet" data-observability-motion="3" style="offset-path:path('M1020 230V303')"/>
+            <circle r="7" class="observability-story__packet" data-observability-motion="3" style="offset-path:path('M1485 230V303')"/>
+          </g>
+
+          <g data-observability-reveal="4">
+            <rect x="360" y="500" width="360" height="140" rx="24" class="observability-story__panel"/>
+            <text x="388" y="559" class="observability-story__caption">7 filter copies</text>
+            <text x="388" y="601" class="observability-story__caption">3 interceptor copies</text>
+            <path d="M720 570H859" class="observability-story__link" marker-end="url(#request-id-data-arrow)"/>
+            <rect x="860" y="500" width="320" height="140" rx="24" class="observability-story__panel observability-story__focus"/>
+            <text x="888" y="559" class="observability-story__name">shared-kernel</text>
+            <text x="888" y="601" class="observability-story__caption">1 filter, 1 interceptor</text>
+            <path d="M1180 570H1319" class="observability-story__link" marker-end="url(#request-id-data-arrow)"/>
+            <rect x="1320" y="500" width="330" height="140" rx="24" class="observability-story__panel"/>
+            <text x="1348" y="559" class="observability-story__name">7 services</text>
+            <text x="1348" y="601" class="observability-story__caption">Including the gateway</text>
+            <circle r="7" class="observability-story__packet" data-observability-motion="4" style="offset-path:path('M720 570H859')"/>
+            <circle r="7" class="observability-story__packet observability-story__reply" data-observability-motion="4" style="offset-path:path('M1180 570H1319')"/>
+          </g>
+        </svg>
+      </div>
+    </section>
     <section class="slide technical-story observability-slide" data-reveal-count="5" data-reveal-step="0" aria-labelledby="elk-title" inert aria-hidden="true">
       <h2 id="elk-title">Trace a request with ELK</h2>
       <div class="technical-story__content">
@@ -1769,6 +1905,86 @@
             </g>
             <circle r="7" class="observability-story__packet" data-observability-motion="4" style="offset-path:path('M1204 327H1085')"/>
             <circle r="7" class="observability-story__packet observability-story__reply" data-observability-motion="4" style="offset-path:path('M1084 378H1203')"/>
+          </g>
+        </svg>
+      </div>
+    </section>
+    <section class="slide technical-story observability-slide" data-reveal-count="5" data-reveal-step="0" aria-labelledby="log-outage-title" inert aria-hidden="true">
+      <h2 id="log-outage-title">What happens when Elasticsearch stops</h2>
+      <div class="technical-story__content">
+        <div class="technical-story__cues">
+          <p data-story-cue="1" class="technical-story__cue">Logstash saves incoming events to a queue on disk.</p>
+          <p data-story-cue="2" class="technical-story__cue">If Elasticsearch stops, those events wait in the queue.</p>
+          <p data-story-cue="3" class="technical-story__cue">In our test, we also restarted Logstash, and all 10 test events were recovered.</p>
+          <p data-story-cue="4" class="technical-story__cue">Logs are set to be deleted after 7 days in development and 30 days in production.</p>
+        </div>
+        <svg class="observability-story" viewBox="0 0 1680 710" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="log-outage-diagram-title log-outage-diagram-desc">
+          <title id="log-outage-diagram-title">How Logstash keeps events during an Elasticsearch outage</title>
+          <desc id="log-outage-diagram-desc">Logstash saves events to a disk queue limited to 512 megabytes. In the test, Elasticsearch was stopped, ten marked requests were sent, and Logstash was restarted. After Elasticsearch restarted, all ten test events were recovered. Separately, the retention policy is set to move daily indices to the warm phase after two days. It deletes them after seven days in development or thirty days in production.</desc>
+          <defs>
+            <marker id="log-outage-data-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 10 5 0 10Z" class="observability-story__arrowhead"/></marker>
+            <marker id="log-outage-alert-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 10 5 0 10Z" class="observability-story__alert-marker"/></marker>
+          </defs>
+
+          <rect x="30" y="90" width="440" height="320" rx="24" class="observability-story__panel observability-story__focus"/>
+          <text x="58" y="147" class="observability-story__name">Logstash</text>
+          <text x="58" y="187" class="observability-story__caption">Collects service logs</text>
+          <rect x="58" y="222" width="384" height="156" rx="14" class="observability-story__inset"/>
+          <text x="86" y="286" class="observability-story__name">Queue on disk</text>
+          <text x="86" y="330" class="observability-story__caption">Up to 512 MB</text>
+
+          <g data-observability-reveal="2">
+            <path d="M470 160H604" class="observability-story__alert-link" marker-end="url(#log-outage-alert-arrow)"/>
+            <rect x="605" y="90" width="1045" height="140" rx="24" class="observability-story__warning"/>
+            <text x="637" y="149" class="observability-story__name">Elasticsearch stopped</text>
+            <text x="637" y="191" class="observability-story__caption">10 test events wait in the queue</text>
+            <circle cx="1330" cy="160" r="8" class="observability-story__packet"/>
+            <circle cx="1360" cy="160" r="8" class="observability-story__packet"/>
+            <circle cx="1390" cy="160" r="8" class="observability-story__packet"/>
+            <circle cx="1420" cy="160" r="8" class="observability-story__packet"/>
+            <circle cx="1450" cy="160" r="8" class="observability-story__packet"/>
+            <circle cx="1480" cy="160" r="8" class="observability-story__packet"/>
+            <circle cx="1510" cy="160" r="8" class="observability-story__packet"/>
+            <circle cx="1540" cy="160" r="8" class="observability-story__packet"/>
+            <circle cx="1570" cy="160" r="8" class="observability-story__packet"/>
+            <circle cx="1600" cy="160" r="8" class="observability-story__packet"/>
+            <circle r="7" class="observability-story__packet observability-story__alert-packet" data-observability-motion="2" style="offset-path:path('M470 160H604')"/>
+          </g>
+
+          <g data-observability-reveal="3">
+            <path d="M470 340H604" class="observability-story__link" marker-end="url(#log-outage-data-arrow)"/>
+            <rect x="605" y="270" width="1045" height="140" rx="24" class="observability-story__panel observability-story__focus"/>
+            <text x="637" y="329" class="observability-story__name">Elasticsearch restarted</text>
+            <text x="637" y="371" class="observability-story__caption">10 of 10 test events recovered</text>
+            <g class="observability-story__result">
+              <circle cx="1330" cy="340" r="8" class="observability-story__packet"/>
+              <circle cx="1360" cy="340" r="8" class="observability-story__packet"/>
+              <circle cx="1390" cy="340" r="8" class="observability-story__packet"/>
+              <circle cx="1420" cy="340" r="8" class="observability-story__packet"/>
+              <circle cx="1450" cy="340" r="8" class="observability-story__packet"/>
+              <circle cx="1480" cy="340" r="8" class="observability-story__packet"/>
+              <circle cx="1510" cy="340" r="8" class="observability-story__packet"/>
+              <circle cx="1540" cy="340" r="8" class="observability-story__packet"/>
+              <circle cx="1570" cy="340" r="8" class="observability-story__packet"/>
+              <circle cx="1600" cy="340" r="8" class="observability-story__packet"/>
+            </g>
+            <circle r="7" class="observability-story__packet" data-observability-motion="3" style="offset-path:path('M470 340H604')"/>
+          </g>
+
+          <g data-observability-reveal="4">
+            <rect x="30" y="500" width="440" height="130" rx="24" class="observability-story__panel"/>
+            <text x="58" y="554" class="observability-story__name">Daily index</text>
+            <text x="58" y="595" class="observability-story__code">7irafi-logs-*</text>
+            <path d="M470 565H604" class="observability-story__link" marker-end="url(#log-outage-data-arrow)"/>
+            <rect x="605" y="500" width="440" height="130" rx="24" class="observability-story__panel"/>
+            <text x="637" y="554" class="observability-story__name">Warm</text>
+            <text x="637" y="595" class="observability-story__caption">After 2 days</text>
+            <path d="M1045 565H1179" class="observability-story__link" marker-end="url(#log-outage-data-arrow)"/>
+            <rect x="1180" y="500" width="470" height="130" rx="24" class="observability-story__panel"/>
+            <text x="1212" y="554" class="observability-story__name">Delete</text>
+            <text x="1212" y="595" class="observability-story__caption">7 days dev · 30 days prod</text>
+            <circle r="7" class="observability-story__packet" data-observability-motion="4" style="offset-path:path('M470 565H604')"/>
+            <circle r="7" class="observability-story__packet observability-story__reply" data-observability-motion="4" style="offset-path:path('M1045 565H1179')"/>
           </g>
         </svg>
       </div>
@@ -1839,11 +2055,74 @@
         </svg>
       </div>
     </section>
+    <section class="slide technical-story observability-slide" data-reveal-count="5" data-reveal-step="0" aria-labelledby="service-down-title" inert aria-hidden="true">
+      <h2 id="service-down-title">From outage to alert</h2>
+      <div class="technical-story__content">
+        <div class="technical-story__cues">
+          <p data-story-cue="1" class="technical-story__cue">We stop User Service, so Prometheus can no longer collect its metrics.</p>
+          <p data-story-cue="2" class="technical-story__cue">The ServiceDown rule waits 30 seconds to confirm the outage.</p>
+          <p data-story-cue="3" class="technical-story__cue">In three runs, the alert reached Alertmanager 49 to 61 seconds after the stop.</p>
+          <p data-story-cue="4" class="technical-story__cue">In the first rehearsal, the alert cleared within 30 seconds of restarting the service.</p>
+        </div>
+        <svg class="observability-story" viewBox="0 0 1680 710" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="service-down-diagram-title service-down-diagram-desc">
+          <title id="service-down-diagram-title">How stopping User Service triggers and clears an alert</title>
+          <desc id="service-down-diagram-desc">When User Service is stopped, Prometheus cannot collect its metrics and up equals zero. ServiceDown stays pending for thirty seconds, then fires and reaches Alertmanager. Across three runs, this took forty-nine, fifty-three, and sixty-one seconds from the stop. In the first rehearsal, the alert resolved within thirty seconds of restarting User Service.</desc>
+          <defs>
+            <marker id="service-down-data-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 10 5 0 10Z" class="observability-story__arrowhead"/></marker>
+            <marker id="service-down-alert-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 10 5 0 10Z" class="observability-story__alert-marker"/></marker>
+          </defs>
+
+          <rect x="30" y="90" width="320" height="150" rx="24" class="observability-story__warning"/>
+          <text x="58" y="153" class="observability-story__name">User Service</text>
+          <text x="58" y="197" class="observability-story__caption">Stopped</text>
+          <path d="M350 165H462" class="observability-story__alert-link" marker-end="url(#service-down-alert-arrow)"/>
+          <text x="406" y="145" text-anchor="middle" class="observability-story__annotation">No metrics</text>
+          <rect x="463" y="90" width="320" height="150" rx="24" class="observability-story__panel observability-story__focus"/>
+          <text x="491" y="153" class="observability-story__name">Prometheus</text>
+          <text x="491" y="197" class="observability-story__code">up == 0</text>
+
+          <g data-observability-reveal="2">
+            <path d="M783 165H895" class="observability-story__link" marker-end="url(#service-down-data-arrow)"/>
+            <rect x="896" y="90" width="320" height="150" rx="24" class="observability-story__panel"/>
+            <text x="924" y="153" class="observability-story__name">ServiceDown</text>
+            <text x="924" y="197" class="observability-story__caption">Pending for 30 s</text>
+            <circle r="7" class="observability-story__packet" data-observability-motion="2" style="offset-path:path('M783 165H895')"/>
+          </g>
+
+          <g data-observability-reveal="3">
+            <path d="M1216 165H1329" class="observability-story__alert-link" marker-end="url(#service-down-alert-arrow)"/>
+            <text x="1272" y="145" text-anchor="middle" class="observability-story__annotation">Firing</text>
+            <rect x="1330" y="90" width="320" height="150" rx="24" class="observability-story__warning"/>
+            <text x="1358" y="153" class="observability-story__name">Alertmanager</text>
+            <text x="1358" y="197" class="observability-story__caption">Alert received</text>
+            <g class="observability-story__result">
+              <path d="M190 270V330H1490V270" class="observability-story__rule"/>
+              <rect x="590" y="295" width="500" height="130" rx="14" class="observability-story__inset"/>
+              <text x="840" y="347" text-anchor="middle" class="observability-story__name">49 s · 53 s · 61 s</text>
+              <text x="840" y="391" text-anchor="middle" class="observability-story__caption">From stop to alert, in three runs</text>
+            </g>
+            <circle r="7" class="observability-story__packet observability-story__alert-packet" data-observability-motion="3" style="offset-path:path('M1216 165H1329')"/>
+          </g>
+
+          <g data-observability-reveal="4">
+            <rect x="30" y="490" width="320" height="150" rx="24" class="observability-story__panel observability-story__focus"/>
+            <text x="58" y="553" class="observability-story__name">User Service</text>
+            <text x="58" y="597" class="observability-story__caption">Restarted</text>
+            <path d="M350 565H1329" class="observability-story__link" marker-end="url(#service-down-data-arrow)"/>
+            <text x="840" y="545" text-anchor="middle" class="observability-story__annotation">Within 30 s in the first rehearsal</text>
+            <rect x="1330" y="490" width="320" height="150" rx="24" class="observability-story__panel observability-story__focus"/>
+            <text x="1358" y="553" class="observability-story__name">Resolved</text>
+            <text x="1358" y="597" class="observability-story__caption">ServiceDown cleared</text>
+            <circle r="7" class="observability-story__packet" data-observability-motion="4" style="offset-path:path('M350 565H1329')"/>
+          </g>
+        </svg>
+      </div>
+    </section>
   </main>
   </div>
   <nav class="slide-controls" aria-label="Presentation navigation">
     <button type="button" id="previous-slide" aria-label="Previous slide" disabled>‹</button>
-    <span id="slide-number" role="status">1 / 26</span>
+    <span id="slide-number" role="status">1 / 30</span>
     <button type="button" id="next-slide" aria-label="Next slide">›</button>
   </nav>
 </body>
