@@ -3829,3 +3829,50 @@ img.product__capture,
 @media print {
   .i18n-extra { display: none; }
 }
+
+/* Search slide step 8: online status from a 45 s heartbeat and a 2 min window. */
+@media screen {
+  .technical-story[data-reveal-step="8"] [data-story-cue="8"] { display: block; }
+
+  .directory-slide[data-reveal-step="8"] [data-directory-only="8"] {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+  }
+
+  .directory-slide[data-reveal-step="8"] .ownership-story > :not([data-directory-only], title, desc, defs) { opacity: .4; }
+}
+
+.ownership-story .directory-story__rule-code { fill: #a7df79; font: 700 19px var(--deck-mono); }
+.directory-story__online { fill: #d8f3d0; }
+.directory-story__offline { fill: #4a3a40; stroke: #ffb7b7; stroke-width: 1.5; }
+.ownership-story .directory-story__badge-text { fill: #2c6b1f; font-size: 18px; font-weight: 700; }
+.ownership-story .directory-story__badge-text--off { fill: #ffb7b7; }
+.directory-story__badge-offline { opacity: 0; }
+.directory-story__timeline { stroke: #4d8885; stroke-width: 3; stroke-dasharray: 6 6; }
+.directory-story__ping { fill: #a7df79; }
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .directory-slide.active[data-reveal-step="8"] .directory-story__beat--1 {
+    animation: gateway-travel 1300ms 500ms ease-in-out both;
+  }
+
+  .directory-slide.active[data-reveal-step="8"] .directory-story__beat--2 {
+    animation: gateway-travel 1300ms 2300ms ease-in-out both;
+  }
+
+  .directory-slide.active[data-reveal-step="8"] .directory-story__badge-online {
+    animation: directory-badge-out 400ms 4200ms ease forwards;
+  }
+
+  .directory-slide.active[data-reveal-step="8"] .directory-story__badge-offline {
+    animation: directory-badge-in 400ms 4200ms ease forwards;
+  }
+}
+
+@media screen and (prefers-reduced-motion: reduce) {
+  .directory-slide[data-reveal-step="8"] .directory-story__badge-offline { opacity: 0; }
+}
+
+@keyframes directory-badge-out { to { opacity: 0; } }
+@keyframes directory-badge-in { to { opacity: 1; } }

@@ -876,7 +876,7 @@
         <p class="jwt-slide__note" data-jwt-step="10"><strong>Why:</strong> a stolen access token dies in 30&nbsp;min, but the user stays signed in for 7&nbsp;days. Each refresh swaps both tokens; if an old refresh token is reused, all of that user’s tokens are revoked.</p>
       </div>
     </section>
-    <section class="slide technical-story ownership-slide directory-slide" data-reveal-count="8" data-reveal-step="0" aria-labelledby="directory-title" inert aria-hidden="true">
+    <section class="slide technical-story ownership-slide directory-slide" data-reveal-count="9" data-reveal-step="0" aria-labelledby="directory-title" inert aria-hidden="true">
       <h2 id="directory-title">How professionals appear in search</h2>
       <div class="technical-story__content">
         <div class="technical-story__cues">
@@ -887,10 +887,11 @@
           <p data-story-cue="5" class="technical-story__cue">One query handles every filter: an empty filter means “no filter”.</p>
           <p data-story-cue="6" class="technical-story__cue">A pro with two categories would appear twice. DISTINCT keeps one card.</p>
           <p data-story-cue="7" class="technical-story__cue">Results come in small pages, loaded together with their categories and cities.</p>
+          <p data-story-cue="8" class="technical-story__cue">Online status: the browser says “I’m here” every 45 seconds; silent for 2 minutes means offline.</p>
         </div>
         <svg class="ownership-story" viewBox="0 0 1680 710" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="directory-diagram-title directory-diagram-desc">
           <title id="directory-diagram-title">Professional profiles &amp; directory</title>
-          <desc id="directory-diagram-desc">A personal profile can have one professional profile. A biography, valid service categories and cities are needed to make it active. The User service directory queries active profiles with optional category and city filters. Profiles are INCOMPLETE until complete, then ACTIVE and listed; one query covers every filter combination; DISTINCT removes duplicates from the joins; results are paged, 12 by default and at most 20.</desc>
+          <desc id="directory-diagram-desc">A personal profile can have one professional profile. A biography, valid service categories and cities are needed to make it active. The User service directory queries active profiles with optional category and city filters. Profiles are INCOMPLETE until complete, then ACTIVE and listed; one query covers every filter combination; DISTINCT removes duplicates from the joins; results are paged, 12 by default and at most 20. A logged-in browser sends a heartbeat every 45 seconds; a professional counts as online if the last one is less than 2 minutes old.</desc>
           <defs>
             <marker id="directory-solid-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 10 5 0 10z" fill="var(--technical-link)"/></marker>
           </defs>
@@ -991,6 +992,41 @@
             <text x="882" y="576" class="ownership-story__inverse-label">@EntityGraph: one trip to the database</text>
             <text x="882" y="616" class="ownership-story__inverse-small">Categories, cities and names load in the same query.</text>
             <text x="882" y="648" class="ownership-story__inverse-small">Without it: 1 + 36 queries for one page of 12.</text>
+          </g>
+          <g data-directory-only="8">
+            <rect x="30" y="530" width="220" height="150" rx="16" class="ownership-story__panel"/>
+            <text x="140" y="578" class="ownership-story__label" text-anchor="middle">Browser</text>
+            <text x="140" y="612" class="ownership-story__small" text-anchor="middle">logged in</text>
+            <text x="140" y="648" class="directory-story__shown" text-anchor="middle">every 45 s</text>
+            <path d="M258 605H540" class="ownership-story__edge ownership-story__edge--solid" marker-end="url(#directory-solid-arrow)"/>
+            <text x="399" y="588" class="ownership-story__mono" text-anchor="middle">POST /users/me/heartbeat</text>
+            <circle r="8" class="ownership-story__pulse directory-story__beat directory-story__beat--1" style="offset-path:path('M258 605H540')"/>
+            <circle r="8" class="ownership-story__pulse directory-story__beat directory-story__beat--2" style="offset-path:path('M258 605H540')"/>
+            <rect x="550" y="530" width="300" height="150" rx="16" class="ownership-story__panel"/>
+            <text x="580" y="578" class="ownership-story__label">User service</text>
+            <text x="580" y="612" class="ownership-story__small">user_db · user_profiles</text>
+            <text x="580" y="648" class="ownership-story__mono">last_seen_at = now</text>
+            <rect x="880" y="530" width="380" height="150" rx="16" class="ownership-story__dark"/>
+            <text x="910" y="578" class="ownership-story__inverse-label">Online if</text>
+            <text x="910" y="614" class="directory-story__rule-code">last_seen_at &gt; now − 2 min</text>
+            <text x="910" y="650" class="ownership-story__inverse-small">2 min leaves room for a missed ping</text>
+            <rect x="1290" y="530" width="360" height="150" rx="16" class="ownership-story__panel"/>
+            <text x="1316" y="572" class="ownership-story__label">Youssef Amrani</text>
+            <g class="directory-story__badge-online">
+              <rect x="1530" y="550" width="100" height="32" rx="16" class="directory-story__online"/>
+              <text x="1580" y="572" class="directory-story__badge-text" text-anchor="middle">Online</text>
+            </g>
+            <g class="directory-story__badge-offline">
+              <rect x="1530" y="550" width="100" height="32" rx="16" class="directory-story__offline"/>
+              <text x="1580" y="572" class="directory-story__badge-text directory-story__badge-text--off" text-anchor="middle">Offline</text>
+            </g>
+            <path d="M1316 625H1624" class="directory-story__timeline"/>
+            <circle cx="1330" cy="625" r="7" class="directory-story__ping"/>
+            <circle cx="1390" cy="625" r="7" class="directory-story__ping"/>
+            <circle cx="1450" cy="625" r="7" class="directory-story__ping"/>
+            <text x="1450" y="604" class="ownership-story__small" text-anchor="middle">tab closed</text>
+            <text x="1390" y="660" class="ownership-story__small" text-anchor="middle">ping every 45 s</text>
+            <text x="1580" y="660" class="directory-story__hidden" text-anchor="middle">+2 min → offline</text>
           </g>
         </svg>
       </div>
