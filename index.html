@@ -1341,7 +1341,7 @@
         </svg>
       </div>
     </section>
-    <section class="slide technical-story i18n-slide" data-reveal-count="6" data-reveal-step="0" aria-labelledby="i18n-title" inert aria-hidden="true">
+    <section class="slide technical-story i18n-slide" data-reveal-count="5" data-reveal-step="0" aria-labelledby="i18n-title" inert aria-hidden="true">
       <h2 id="i18n-title">How 7irafi switches languages</h2>
       <div class="technical-story__content">
         <div class="technical-story__cues">
@@ -1349,7 +1349,6 @@
           <p data-story-cue="2" class="technical-story__cue">French changes the interface labels while keeping the same job posts.</p>
           <p data-story-cue="3" class="technical-story__cue">Arabic sets <code>&lt;html dir="rtl"&gt;</code>: spacing is written as start/end, so the layout mirrors itself.</p>
           <p data-story-cue="4" class="technical-story__cue">One signal picks the dictionary: every label looks up its key, like <code>nav.jobs</code>.</p>
-          <p data-story-cue="5" class="technical-story__cue">We translate in the browser at runtime, so switching is instant.</p>
         </div>
         <div class="i18n-slide__story">
           <figure class="i18n-browser" aria-label="Illustration of the 7irafi Jobs page changing language">
@@ -1409,26 +1408,6 @@
               <div class="i18n-flow__dict is-picked"><span>ar.ts</span><code>'nav.jobs': '<bdi dir="rtl">الأعمال</bdi>'</code></div>
             </div>
             <div class="i18n-flow__result">Page shows <bdi dir="rtl" lang="ar">الأعمال</bdi></div>
-          </div>
-        </div>
-        <div class="i18n-extra" aria-live="off">
-          <div class="i18n-extra__panel i18n-extra__compare" data-i18n-only="5">
-            <div class="i18n-extra__option">
-              <h3>Angular’s built-in i18n</h3>
-              <ul role="list">
-                <li class="is-con">Translated at build time</li>
-                <li class="is-con">3 builds, 3 URLs: <code>/en</code> <code>/fr</code> <code>/ar</code></li>
-                <li class="is-con">Switching language reloads the page</li>
-              </ul>
-            </div>
-            <div class="i18n-extra__option is-chosen">
-              <h3>Our runtime dictionaries <span>our choice</span></h3>
-              <ul role="list">
-                <li class="is-pro">1 build, 3 dictionaries (en · fr · ar)</li>
-                <li class="is-pro">A signal holds the language; labels re-read it</li>
-                <li class="is-pro">Switches instantly, you stay on the same page</li>
-              </ul>
-            </div>
           </div>
         </div>
       </div>
