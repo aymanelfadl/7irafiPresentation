@@ -33,6 +33,7 @@ const slides = [...document.querySelectorAll('.slide')];
 const previous = document.querySelector('#previous-slide');
 const next = document.querySelector('#next-slide');
 const slideNumber = document.querySelector('#slide-number');
+const slidePicker = document.querySelector('#slide-picker');
 const i18nPage = document.querySelector('.i18n-browser__page');
 const i18nSlide = i18nPage.closest('.slide');
 const teamSlide = document.querySelector('.team');
@@ -159,11 +160,38 @@ function updatePreparationStory(slide, step) {
   }
 }
 
+// slides 3-6: show each [data-show] part between its first and last step
+function updateShownParts(slide, step) {
+  for (const part of slide.querySelectorAll('[data-show]')) {
+    const first = Number(part.dataset.show);
+    const last = Number(part.dataset.showUntil ?? Infinity);
+    part.toggleAttribute('data-show-visible', step >= first && step <= last);
+  }
+}
+
+// slide 2: show one everyday problem per arrow press
+function updateProblem(slide, step) {
+  if (!slide.classList.contains('problem')) return;
+
+  for (const part of slide.querySelectorAll('[data-problem-step], [data-problem-until]')) {
+    const first = Number(part.dataset.problemStep ?? 0);
+    const last = Number(part.dataset.problemUntil ?? Infinity);
+    part.toggleAttribute('data-problem-visible', step >= first && step <= last);
+  }
+  // while the cards are still arriving, dim the ones already shown
+  for (const need of slide.querySelectorAll('.problem__need')) {
+    need.toggleAttribute('data-problem-past', step <= 3 && Number(need.dataset.problemStep) < step);
+  }
+}
+
 function updateNavigation(animateReveal = false) {
   const slide = slides[currentSlide];
   const step = currentReveal(slide);
   slideNumber.textContent = `${currentSlide + 1} / ${slides.length}`;
+  slidePicker.value = String(currentSlide);
   updatePreparationStory(slide, step);
+  updateProblem(slide, step);
+  updateShownParts(slide, step);
   updateLanguageIllustration(slide, step);
   updateTeam(slide, step, animateReveal);
   updateTechnologyStack(slide, step, animateReveal);
@@ -189,8 +217,14 @@ function moveSlide(direction, skipReveals = false) {
     return;
   }
 
-  const destination = currentSlide + direction;
-  if (destination < 0 || destination >= slides.length) return;
+  // Up/Down skip the reveals, so the next slide opens at its first step
+  showSlide(currentSlide + direction, direction > 0 || skipReveals ? 'first' : 'last');
+}
+
+// switch to another slide, starting at its first or last step
+function showSlide(destination, startAt) {
+  const outgoing = slides[currentSlide];
+  if (destination < 0 || destination >= slides.length || destination === currentSlide) return;
 
   if (outgoing.contains(document.activeElement)) {
     (destination === slides.length - 1 ? previous : next).focus();
@@ -201,14 +235,29 @@ function moveSlide(direction, skipReveals = false) {
   currentSlide = destination;
   const incoming = slides[currentSlide];
   if (lastReveal(incoming) > 0) {
-    const enterAtEnd = direction < 0 && !skipReveals;
-    incoming.dataset.revealStep = String(enterAtEnd ? lastReveal(incoming) : 0);
+    incoming.dataset.revealStep = String(startAt === 'first' ? 0 : lastReveal(incoming));
   }
   incoming.classList.add('active');
   incoming.inert = false;
   incoming.removeAttribute('aria-hidden');
   updateNavigation();
 }
+
+// fill the slide picker with "number · title" for every slide
+slides.forEach((slide, index) => {
+  const heading = slide.querySelector('h1, h2')?.cloneNode(true);
+  // line breaks and the logo would otherwise glue words or vanish
+  heading?.querySelectorAll('br').forEach(br => br.replaceWith(' '));
+  heading?.querySelectorAll('img[alt]').forEach(img => img.replaceWith(img.alt));
+  const title = heading ? heading.textContent.replace(/\s+/g, ' ').trim() : '';
+  slidePicker.add(new Option(`${index + 1} / ${slides.length}${title ? ` · ${title}` : ''}`, String(index)));
+});
+
+// jump to the picked slide, then give the arrows back to the deck
+slidePicker.addEventListener('change', () => {
+  showSlide(Number(slidePicker.value), 'first');
+  slidePicker.blur();
+});
 
 previous.addEventListener('click', () => moveSlide(-1));
 next.addEventListener('click', () => moveSlide(1));

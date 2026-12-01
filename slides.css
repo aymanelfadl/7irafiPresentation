@@ -251,17 +251,17 @@ code { font-family: var(--deck-mono); }
 }
 
 .problem {
-  grid-template-columns: minmax(0, 1fr) 736px;
-  grid-template-rows: minmax(0, 1fr);
-  align-items: center;
-  justify-items: stretch;
-  gap: var(--space-2xl);
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  place-items: stretch;
+  gap: var(--space-xl);
   background: var(--deep-teal);
   color: var(--mint);
 }
 
 .problem__copy {
   min-width: 0;
+  text-align: center;
 }
 
 .problem__copy h2 {
@@ -280,13 +280,86 @@ code { font-family: var(--deck-mono); }
   letter-spacing: -.025em;
 }
 
-.problem__photo {
+.problem__needs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-lg);
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.problem__need {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto auto;
+  min-height: 0;
+  transition: opacity 500ms ease, transform 600ms cubic-bezier(.22, 1, .36, 1);
+}
+
+/* hidden until its arrow press */
+.problem__need:not([data-problem-visible]) {
+  opacity: 0;
+  transform: translateY(32px);
+}
+
+/* earlier cards step back so the newest one has the focus */
+.problem__need[data-problem-past] {
+  opacity: .45;
+}
+
+.problem__subtitle:not([data-problem-visible]),
+.problem__answer:not([data-problem-visible]) {
+  display: none;
+}
+
+.problem__subtitle--answer {
+  color: var(--mint);
+  font-weight: 600;
+}
+
+.problem__answer {
+  margin: var(--space-sm) 0 0;
+  color: #7fe0d9;
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -.01em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .problem__subtitle--answer[data-problem-visible],
+  .problem__answer[data-problem-visible] {
+    animation: arrive 500ms cubic-bezier(.22, 1, .36, 1) both;
+  }
+}
+
+.problem__need img {
   width: 100%;
   height: 100%;
   min-height: 0;
   border-radius: var(--frame-radius);
   object-fit: cover;
   object-position: center;
+}
+
+.problem__tag {
+  justify-self: start;
+  margin-top: var(--space-md);
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: #b3e8e7;
+  color: var(--deep-teal);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+}
+
+.problem__need p {
+  margin: var(--space-sm) 0 0;
+  font-size: 30px;
+  line-height: 1.25;
+  letter-spacing: -.02em;
 }
 
 .slide-controls {
@@ -324,6 +397,31 @@ code { font-family: var(--deck-mono); }
 
 .slide-controls button:hover:enabled {
   background: #004c4a12;
+}
+
+.slide-controls__picker {
+  position: relative;
+  padding: 8px 6px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.slide-controls__picker:hover {
+  background: #004c4a12;
+}
+
+/* the dropdown sits invisibly on top of the "13 / 36" label */
+.slide-controls__picker select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.slide-controls__picker:has(select:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: -3px;
 }
 
 .slide-controls button:focus-visible {
@@ -375,6 +473,99 @@ img.product__capture,
   display: block;
   width: 100%;
   height: auto;
+}
+
+/* Slides 3-6: client journey bar, screenshot highlights and step reveals */
+.journey {
+  position: absolute;
+  top: 36px;
+  left: 50%;
+  display: flex;
+  gap: 44px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  transform: translateX(-50%);
+}
+
+.journey li {
+  padding: 6px 20px;
+  border: 1px solid #ffffff33;
+  border-radius: 999px;
+  color: #b3e8e799;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: .02em;
+}
+
+.journey li {
+  position: relative;
+}
+
+/* arrow between two pills, outside both */
+.journey li + li::before {
+  content: "→";
+  position: absolute;
+  inset-inline-start: -30px;
+  color: #b3e8e7aa;
+}
+
+.journey li[aria-current] {
+  border-color: #7fe0d9;
+  background: #7fe0d9;
+  color: var(--deep-teal);
+}
+
+
+.capture {
+  position: relative;
+  overflow: hidden;
+}
+
+.capture img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* a lit box around one part of the screenshot; the rest is dimmed */
+.capture__spot {
+  position: absolute;
+  border: 4px solid #2fd1c5;
+  border-radius: 14px;
+  box-shadow: 0 0 0 200vmax #00262540;
+  transition: opacity 400ms ease;
+}
+
+.capture__mask {
+  position: absolute;
+  background: rgb(251 250 251);
+  transition: opacity 500ms ease;
+}
+
+[data-show]:not([data-show-visible]) {
+  opacity: 0;
+}
+
+.product__review {
+  transition: opacity 500ms ease, transform 600ms cubic-bezier(.22, 1, .36, 1);
+}
+
+.product__review[data-show]:not([data-show-visible]) {
+  transform: translateY(24px);
+}
+
+.product__check {
+  margin: var(--space-md) 0 0;
+  color: #7fe0d9;
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: -.01em;
+  transition: opacity 400ms ease;
+}
+
+.product__check + .product__check {
+  margin-top: var(--space-xs);
 }
 
 .applicants {

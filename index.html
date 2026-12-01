@@ -23,57 +23,96 @@
         <p class="opening__tagline">Find local professionals in Morocco.</p>
       </div>
     </section>
-    <section class="slide problem" aria-labelledby="problem-title" inert aria-hidden="true">
+    <!-- Three everyday needs, one per arrow press, then 7irafi's answer. Photos: Unsplash (free license). -->
+    <section class="slide problem" data-reveal-count="7" data-reveal-step="0" aria-labelledby="problem-title" inert aria-hidden="true">
       <div class="problem__copy">
-        <h2 id="problem-title">The power keeps<br>cutting out.</h2>
-        <p>How do you find a local electrician?</p>
+        <h2 id="problem-title">Who do you call?</h2>
+        <p class="problem__subtitle" data-problem-until="3">Everyday jobs. No one to call.</p>
+        <p class="problem__subtitle problem__subtitle--answer" data-problem-step="4">7irafi: one place to find them all.</p>
       </div>
-      <img class="problem__photo" src="assets/electrician.png" width="1122" height="1402" alt="An electrician checking a wall switch in an apartment">
+      <ol class="problem__needs">
+        <li class="problem__need" data-problem-step="1">
+          <img src="assets/problem/cleaning.jpg" width="1200" height="1680" alt="A kitchen sink piled high with dirty pots, pans and glasses">
+          <span class="problem__tag">Cleaning</span>
+          <p>The house is a mess, and Sunday morning is your only free time. Who can you let in?</p>
+          <p class="problem__answer" data-problem-step="4">✓ Reviews from real clients</p>
+        </li>
+        <li class="problem__need" data-problem-step="2">
+          <img src="assets/problem/painting.jpg" width="1200" height="675" alt="An old wall with cracked, peeling paint">
+          <span class="problem__tag">Painting</span>
+          <p>Your walls are peeling. Who does a good job, and at what price?</p>
+          <p class="problem__answer" data-problem-step="5">✓ Pro profiles and your budget</p>
+        </li>
+        <li class="problem__need" data-problem-step="3">
+          <img src="assets/problem/moving.jpg" width="1200" height="800" alt="Packed cardboard boxes stacked in an apartment, waiting to be moved">
+          <span class="problem__tag">Moving</span>
+          <p>You have to move out by Monday. Who has a van and is free this weekend?</p>
+          <p class="problem__answer" data-problem-step="6">✓ Local pros apply to your job</p>
+        </li>
+      </ol>
     </section>
-    <section class="slide product" aria-labelledby="posting-title" inert aria-hidden="true">
+    <section class="slide product" data-reveal-count="4" aria-labelledby="posting-title" inert aria-hidden="true">
+      <ol class="journey" aria-label="Client journey"><li aria-current="step">Post</li><li>Choose</li><li>Talk</li><li>Review</li></ol>
       <div class="product__copy">
         <h2 id="posting-title">Post a job.</h2>
-        <p>Tell local professionals what you need.</p>
+        <p>Any job works the same way. Here, Nadia's power keeps cutting out.</p>
+        <p class="product__check" data-show="2">✓ Your budget</p>
       </div>
-      <img class="product__capture" src="assets/product/post-job.webp" width="1476" height="1308"
-           alt="A 7irafi job form for an apartment power cut, with Electrician, 350 MAD, and Casablanca selected.">
+      <div class="product__capture capture">
+        <img src="assets/product/post-job.webp" width="1476" height="1308"
+             alt="A 7irafi job form for an apartment power cut, with Electrician, 350 MAD, and Casablanca selected.">
+        <span class="capture__spot" data-show="1" data-show-until="1" style="left: 3.8%; top: 60.8%; width: 45.8%; height: 7.9%"></span>
+        <span class="capture__spot" data-show="2" data-show-until="2" style="left: 51.2%; top: 60.8%; width: 45.8%; height: 7.9%"></span>
+        <span class="capture__spot" data-show="3" data-show-until="3" style="left: 3.8%; top: 89.6%; width: 45.8%; height: 7.9%"></span>
+      </div>
     </section>
-    <section class="slide applicants" aria-labelledby="applicants-title" inert aria-hidden="true">
+    <section class="slide applicants" data-reveal-count="4" aria-labelledby="applicants-title" inert aria-hidden="true">
+      <ol class="journey" aria-label="Client journey"><li>Post</li><li aria-current="step">Choose</li><li>Talk</li><li>Review</li></ol>
       <header class="applicants__intro">
         <h2 id="applicants-title">Choose your electrician.</h2>
-        <p class="applicants__status">Two electricians applied.</p>
+        <p class="applicants__status">Two electricians in Casablanca applied.</p>
+        <p class="product__check" data-show="1">✓ Local pros apply</p>
+        <p class="product__check" data-show="2">✓ Pro profiles</p>
       </header>
-      <figure class="applicants__preview product__capture">
+      <figure class="applicants__preview product__capture capture">
         <img id="applicants-capture" src="assets/product/applicants.webp" width="1680" height="902"
              alt="Youssef Amrani and Omar Bennani have applied for the electrician job.">
+        <span class="capture__spot" data-show="2" data-show-until="2" style="left: 2.2%; top: 5.5%; width: 23.5%; height: 38.3%"></span>
+        <span class="capture__spot" data-show="3" data-show-until="3" style="left: 77.5%; top: 14.4%; width: 20.7%; height: 11.5%"></span>
       </figure>
     </section>
-    <section class="slide product" aria-labelledby="conversation-title" inert aria-hidden="true">
+    <section class="slide product" data-reveal-count="3" aria-labelledby="conversation-title" inert aria-hidden="true">
+      <ol class="journey" aria-label="Client journey"><li>Post</li><li>Choose</li><li aria-current="step">Talk</li><li>Review</li></ol>
       <div class="product__copy">
         <h2 id="conversation-title">Talk it through.</h2>
         <p>Agree on the details in real time.</p>
       </div>
-      <img class="product__capture" src="assets/product/chat-youssef.webp" width="904" height="664"
-           data-omar-src="assets/product/chat-omar.webp"
-           data-omar-alt="In 7irafi Messages, Omar Bennani agrees to come at 10 and bring a tester."
-           alt="In 7irafi Messages, Youssef Amrani agrees to come at 10 and bring a tester.">
+      <div class="product__capture capture">
+        <img src="assets/product/chat-youssef.webp" width="904" height="664"
+             alt="In 7irafi Messages, Youssef Amrani agrees to come at 10 and bring a tester.">
+        <!-- covers each message until its arrow press; same colour as the chat background -->
+        <span class="capture__mask" data-show="0" data-show-until="0" style="left: 36.5%; top: 43.4%; width: 59.1%; height: 23.5%"></span>
+        <span class="capture__mask" data-show="0" data-show-until="1" style="left: 4.4%; top: 68.1%; width: 54.9%; height: 23.5%"></span>
+      </div>
     </section>
-    <section class="slide product" aria-labelledby="completion-title" inert aria-hidden="true">
+    <section class="slide product" data-reveal-count="3" aria-labelledby="completion-title" inert aria-hidden="true">
+      <ol class="journey" aria-label="Client journey"><li>Post</li><li>Choose</li><li>Talk</li><li aria-current="step">Review</li></ol>
       <div class="product__copy">
         <h2 id="completion-title">Job complete.</h2>
         <p>Both sides can leave a review.</p>
+        <p class="product__check" data-show="1">✓ Reviews from real clients</p>
       </div>
       <div class="product__reviews">
         <img class="product__capture" src="assets/product/completed-job.webp" width="1052" height="146"
              alt="The apartment power-cut job is marked Completed.">
-        <figure class="product__review">
+        <figure class="product__review" data-show="1">
           <figcaption>Client’s review</figcaption>
           <img src="assets/product/client-review-youssef.webp" width="1052" height="200"
                data-omar-src="assets/product/client-review-omar.webp"
                data-omar-alt="Five stars for Omar Bennani. Arrived on time and fixed the issue."
                alt="Five stars for Youssef Amrani. Arrived on time and fixed the issue.">
         </figure>
-        <figure class="product__review">
+        <figure class="product__review" data-show="2">
           <figcaption>Professional’s review</figcaption>
           <img src="assets/product/professional-review.webp" width="1052" height="200"
                alt="Five stars for Nadia El Mansouri. Clear instructions and easy to coordinate with.">
@@ -2873,7 +2912,10 @@
   </div>
   <nav class="slide-controls" aria-label="Presentation navigation">
     <button type="button" id="previous-slide" aria-label="Previous slide" disabled>‹</button>
-    <span id="slide-number" role="status">1 / 37</span>
+    <label class="slide-controls__picker">
+      <span id="slide-number" aria-hidden="true">1 / 37</span>
+      <select id="slide-picker" aria-label="Go to slide"></select>
+    </label>
     <button type="button" id="next-slide" aria-label="Next slide">›</button>
   </nav>
 </body>
