@@ -1067,11 +1067,11 @@
         </svg>
       </div>
     </section>
-    <section class="slide jwt-slide" data-reveal-count="11" data-reveal-step="0" aria-labelledby="jwt-why-title" inert aria-hidden="true">
-      <!-- Speaker: every → reveals the next card or line (11 steps). Step 6: someone edits the role to ADMIN, the signature no longer matches. -->
-      <div class="jwt-slide__state jwt-slide__why" data-jwt-step="0" data-jwt-until="1">
+    <section class="slide jwt-slide" data-reveal-count="12" data-reveal-step="0" aria-labelledby="jwt-why-title" inert aria-hidden="true">
+      <!-- Speaker: every → reveals the next card or line (12 steps; step 0 is the title alone). Step 7: someone edits the role to ADMIN, the signature no longer matches. -->
+      <div class="jwt-slide__state jwt-slide__why" data-jwt-step="0" data-jwt-until="2">
         <h2 id="jwt-why-title">Why JWT, not sessions?</h2>
-        <div class="jwt-slide__compare">
+        <div class="jwt-slide__compare" data-jwt-step="1">
           <div class="jwt-slide__option">
             <h3>Server sessions</h3>
             <ul role="list">
@@ -1089,18 +1089,18 @@
             </ul>
           </div>
         </div>
-        <p class="jwt-slide__note" data-jwt-step="1"><strong>Trade-off:</strong> a JWT can’t be cancelled early, so the access token lives only <strong>30&nbsp;min</strong> and the refresh token can be revoked.</p>
+        <p class="jwt-slide__note" data-jwt-step="2"><strong>Trade-off:</strong> a JWT can’t be cancelled early, so the access token lives only <strong>30&nbsp;min</strong> and the refresh token can be revoked.</p>
       </div>
-      <div class="jwt-slide__state jwt-slide__what" data-jwt-step="2" data-jwt-until="7">
+      <div class="jwt-slide__state jwt-slide__what" data-jwt-step="3" data-jwt-until="8">
         <h2>What is a JWT?</h2>
-        <p class="jwt-slide__token"><span class="is-header" data-jwt-step="3">eyJhbGciOiJIUzI1NiJ9</span>.<span class="is-payload" data-jwt-step="4">eyJzdWIiOiI0ZjNhLi4uIiwicm9sZSI6IlVTRVIifQ</span>.<span class="is-signature" data-jwt-step="5">SflKxwRJSMeKKF2QT4fwpM</span></p>
+        <p class="jwt-slide__token"><span class="is-header" data-jwt-step="4">eyJhbGciOiJIUzI1NiJ9</span>.<span class="is-payload" data-jwt-step="5">eyJzdWIiOiI0ZjNhLi4uIiwicm9sZSI6IlVTRVIifQ</span>.<span class="is-signature" data-jwt-step="6">SflKxwRJSMeKKF2QT4fwpM</span></p>
         <div class="jwt-slide__parts">
-          <div class="jwt-slide__part is-header" data-jwt-step="3">
+          <div class="jwt-slide__part is-header" data-jwt-step="4">
             <h3>Header</h3>
             <p>Which algorithm signed it</p>
             <pre>{ "alg": "HS256" }</pre>
           </div>
-          <div class="jwt-slide__part is-payload" data-jwt-step="4">
+          <div class="jwt-slide__part is-payload" data-jwt-step="5">
             <h3>Payload</h3>
             <p>The claims: who and until when</p>
             <pre>{
@@ -1111,19 +1111,19 @@
   "exp":   now + 30 min
 }</pre>
           </div>
-          <div class="jwt-slide__part is-signature" data-jwt-step="5">
+          <div class="jwt-slide__part is-signature" data-jwt-step="6">
             <h3>Signature</h3>
             <p>Proves nobody changed it</p>
             <pre>HMAC-SHA256(
   header.payload,
   secret key
 )</pre>
-            <p class="jwt-slide__reject" data-jwt-step="6">✕ No longer matches → <strong>401 rejected</strong></p>
+            <p class="jwt-slide__reject" data-jwt-step="7">✕ No longer matches → <strong>401 rejected</strong></p>
           </div>
         </div>
-        <p class="jwt-slide__note" data-jwt-step="7">Encoded, <strong>not encrypted</strong>: anyone can read it, but only someone with the secret key can sign a valid one.</p>
+        <p class="jwt-slide__note" data-jwt-step="8">Encoded, <strong>not encrypted</strong>: anyone can read it, but only someone with the secret key can sign a valid one.</p>
       </div>
-      <div class="jwt-slide__state jwt-slide__refresh" data-jwt-step="8" data-jwt-until="10">
+      <div class="jwt-slide__state jwt-slide__refresh" data-jwt-step="9" data-jwt-until="11">
         <h2>Why a refresh token?</h2>
         <div class="jwt-slide__compare">
           <div class="jwt-slide__option is-chosen">
@@ -1134,7 +1134,7 @@
               <li class="is-pro">Checked by the gateway, no database</li>
             </ul>
           </div>
-          <div class="jwt-slide__option is-chosen is-refresh" data-jwt-step="9">
+          <div class="jwt-slide__option is-chosen is-refresh" data-jwt-step="10">
             <h3>Refresh token</h3>
             <ul role="list">
               <li class="is-pro"><strong>7&nbsp;days</strong> · random 32 bytes, not a JWT</li>
@@ -1143,7 +1143,7 @@
             </ul>
           </div>
         </div>
-        <p class="jwt-slide__note" data-jwt-step="10"><strong>Why:</strong> a stolen access token dies in 30&nbsp;min, but the user stays signed in for 7&nbsp;days. Each refresh swaps both tokens; if an old refresh token is reused, all of that user’s tokens are revoked.</p>
+        <p class="jwt-slide__note" data-jwt-step="11"><strong>Why:</strong> a stolen access token dies in 30&nbsp;min, but the user stays signed in for 7&nbsp;days. Each refresh swaps both tokens; if an old refresh token is reused, all of that user’s tokens are revoked.</p>
       </div>
     </section>
     <section class="slide technical-story ownership-slide directory-slide" data-reveal-count="7" data-reveal-step="0" aria-labelledby="directory-title" inert aria-hidden="true">
