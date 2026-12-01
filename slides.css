@@ -1091,6 +1091,7 @@ img.product__capture,
   }
 }
 
+.architecture-choice,
 .gateway-slide,
 .auth-slide,
 .photo-slide,
@@ -1110,6 +1111,7 @@ img.product__capture,
   row-gap: var(--title-gap);
 }
 
+.architecture-choice h2,
 .gateway-slide h2,
 .auth-slide h2,
 .photo-slide h2,
@@ -1346,6 +1348,309 @@ img.product__capture,
 .technical-story__focus {
   stroke: var(--section-border);
   stroke-width: 2;
+}
+
+.architecture-choice .technical-story__content {
+  grid-template-rows: minmax(0, 1fr);
+}
+
+:where(.architecture-choice__diagram) text {
+  fill: var(--mint);
+  font-size: var(--type-body);
+  font-weight: 600;
+}
+
+.architecture-choice__diagram .architecture-choice__chapter {
+  font-size: var(--type-subtitle);
+}
+
+.architecture-choice__diagram .architecture-choice__name { font-weight: 650; }
+
+.architecture-choice__diagram .architecture-choice__caption {
+  fill: var(--section-secondary);
+  font-size: var(--type-label);
+  font-weight: 400;
+}
+
+.architecture-choice__panel {
+  fill: #00413f;
+  stroke: var(--section-border);
+  stroke-width: 2;
+}
+
+.architecture-choice__service {
+  fill: var(--technical-focus);
+  stroke: var(--technical-link);
+  stroke-width: 2;
+}
+
+.architecture-choice__comparison--monolith .architecture-choice__service {
+  fill: var(--section-panel);
+  stroke: var(--section-border);
+}
+
+.architecture-choice__rule,
+.architecture-choice__link,
+.architecture-choice__icon,
+.architecture-choice__unavailable {
+  fill: none;
+  stroke: var(--technical-link);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.architecture-choice__rule { stroke: var(--section-border); }
+.architecture-choice__link { marker-end: url(#choice-request-arrow); }
+.architecture-choice__unavailable { stroke: var(--technical-event); }
+
+.architecture-choice__arrowhead,
+[data-choice-packet] { fill: var(--technical-link); }
+
+.architecture-choice__request-rate {
+  fill: var(--mint);
+  font-size: var(--type-subtitle);
+  font-weight: 650;
+}
+
+.architecture-choice__meter-label {
+  fill: var(--section-secondary);
+  font-size: var(--type-note);
+  font-variant-numeric: tabular-nums;
+}
+
+.architecture-choice__meter-track { fill: #00413f; }
+#choice-request-meter .architecture-choice__meter-track,
+.architecture-choice__network > .architecture-choice__meter-track { fill: var(--section-panel); }
+
+.architecture-choice__meter-fill {
+  fill: var(--choice-meter-color, var(--technical-link));
+  transform-box: fill-box;
+  transform-origin: left center;
+}
+
+.architecture-choice__meter--traffic { transform: scaleX(var(--choice-request-level, .1)); }
+.architecture-choice__meter--cpu { transform: scaleX(var(--choice-cpu-level, .25)); }
+.architecture-choice__meter--ram { transform: scaleX(var(--choice-ram-level, .35)); }
+
+.architecture-choice__rate--normal,
+.architecture-choice__value--normal { opacity: var(--choice-normal-opacity, 1); }
+.architecture-choice__rate--peak { opacity: var(--choice-rate-peak-opacity, 0); }
+.architecture-choice__value--peak { opacity: var(--choice-peak-opacity, 0); }
+.architecture-choice__value--shared { opacity: var(--choice-shared-opacity, 0); }
+
+.architecture-choice__diagram .architecture-choice__fault-label { fill: var(--technical-event); }
+
+.architecture-choice__fault-instance {
+  fill: var(--choice-instance-fill, var(--section-panel));
+  stroke: var(--choice-instance-stroke, var(--section-border));
+}
+
+.architecture-choice__surviving-flow [data-choice-packet] {
+  offset-path: var(--choice-fault-path);
+}
+
+.architecture-choice__single-route { opacity: var(--choice-single-opacity, 1); }
+.architecture-choice__split-route { opacity: var(--choice-split-opacity, 0); }
+
+.architecture-choice__ownership-card {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.architecture-choice__diagram .architecture-choice__module-name { font-size: 68px; }
+
+.architecture-choice__portrait-rim {
+  fill: var(--section-panel);
+  stroke: var(--technical-link);
+  stroke-width: 2;
+}
+
+[data-choice-packet] {
+  opacity: 0;
+  offset-rotate: 0deg;
+}
+
+@media screen {
+  .architecture-choice:is([data-reveal-step="0"], [data-reveal-step="1"], [data-reveal-step="2"]) .architecture-choice__first {
+    transform: translateX(186px);
+  }
+
+  .architecture-choice:is([data-reveal-step="2"], [data-reveal-step="3"]) {
+    --choice-request-level: .8;
+    --choice-normal-opacity: 0;
+    --choice-rate-peak-opacity: 1;
+  }
+
+  .architecture-choice[data-reveal-step="2"] {
+    --choice-cpu-level: .95;
+    --choice-ram-level: .8;
+    --choice-meter-color: #ffe2a0;
+    --choice-peak-opacity: 1;
+  }
+
+  .architecture-choice[data-reveal-step="3"] {
+    --choice-cpu-level: .55;
+    --choice-ram-level: .5;
+    --choice-shared-opacity: 1;
+    --choice-single-opacity: 0;
+    --choice-split-opacity: 1;
+    --choice-split-delay: var(--section-travel-time);
+  }
+
+  [data-choice-packet="2"] { fill: #ffe2a0; }
+
+  .architecture-choice[data-reveal-step="7"] .architecture-choice__fault-instance {
+    --choice-instance-fill: var(--technical-focus);
+    --choice-instance-stroke: var(--technical-link);
+  }
+
+  .architecture-choice__module-name { visibility: visible; }
+
+  .architecture-choice:not(:is([data-reveal-step="1"], [data-reveal-step="2"], [data-reveal-step="3"])) .architecture-choice__scaling,
+  .architecture-choice:not([data-reveal-step="3"]) .architecture-choice__second,
+  .architecture-choice:not(:is([data-reveal-step="4"], [data-reveal-step="5"], [data-reveal-step="6"])) .architecture-choice__ownership,
+  .architecture-choice:not(:is([data-reveal-step="7"], [data-reveal-step="8"])) .architecture-choice__network,
+  .architecture-choice:not([data-reveal-step="8"]) .architecture-choice__fault-only,
+  .architecture-choice[data-reveal-step="8"] .architecture-choice__healthy-only,
+  .architecture-choice[data-reveal-step="4"] .architecture-choice__owners,
+  .architecture-choice:not([data-reveal-step="5"]) .architecture-choice__shared-arrow,
+  .architecture-choice:not([data-reveal-step="6"]) .architecture-choice__ownership-detail,
+  .architecture-choice[data-reveal-step="6"] :is(.architecture-choice__ownership-shell, .architecture-choice__module-name) {
+    visibility: hidden;
+    opacity: 0;
+    --choice-hide-delay: var(--section-exit-time);
+  }
+
+  .architecture-choice:not([data-reveal-step="6"]) .architecture-choice__ownership-card {
+    transform: translate(var(--choice-module-shift), 4px) scale(.36);
+  }
+
+  .architecture-choice:not([data-reveal-step="6"]) .architecture-choice__owner {
+    transform: translateX(var(--choice-owner-shift));
+  }
+}
+
+@property --choice-owner-phase {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0turn;
+}
+
+@property --choice-owner-motion {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .architecture-choice.active .architecture-choice__first {
+    transition: transform var(--section-travel-time) var(--section-move-ease);
+  }
+
+  .architecture-choice__meter-fill {
+    transition: transform var(--section-travel-time) var(--section-move-ease);
+  }
+
+  .architecture-choice__split-route {
+    transition: opacity var(--section-exit-time) var(--section-fade-ease) var(--choice-split-delay, 0s);
+  }
+
+  .architecture-choice.active .architecture-choice__second {
+    transition: opacity var(--section-exit-time) var(--section-fade-ease) var(--choice-split-delay, 0s),
+                visibility 0s linear var(--choice-hide-delay, var(--choice-split-delay, 0s));
+  }
+
+  .architecture-choice.active :is(.architecture-choice__ownership-card, .architecture-choice__owner) {
+    transition: transform var(--section-travel-time) var(--section-move-ease);
+  }
+
+  .architecture-choice.active :is(
+    .architecture-choice__ownership-shell,
+    .architecture-choice__module-name,
+    .architecture-choice__ownership-detail,
+    .architecture-choice__owners,
+    .architecture-choice__shared-arrow
+  ) {
+    transition: opacity var(--section-exit-time) var(--section-fade-ease),
+                visibility 0s linear var(--choice-hide-delay, 0s);
+  }
+
+  .architecture-choice.active[data-reveal-step="6"] .architecture-choice__ownership-detail,
+  .architecture-choice.active[data-reveal-step="5"] .architecture-choice__module-name {
+    transition-delay: var(--section-travel-time);
+  }
+
+  .architecture-choice.active .architecture-choice__owner-portrait {
+    --choice-owner-sway: sin(var(--choice-owner-phase));
+    --choice-owner-lift: calc((1 + cos(var(--choice-owner-phase))) / 2);
+    transform-box: fill-box;
+    transform-origin: center;
+    transform: translate(
+      calc(var(--choice-owner-motion) * var(--choice-owner-nudge) * var(--choice-owner-sway)),
+      calc(-18px * var(--choice-owner-motion) * var(--choice-owner-lift))
+    ) rotate(calc(5deg * var(--choice-owner-motion) * var(--choice-owner-sway)));
+    animation: choice-owner-jostle calc(3 * var(--section-travel-time)) linear var(--choice-owner-delay, 0s) infinite paused;
+    transition: --choice-owner-motion var(--section-fade-time) var(--section-fade-ease);
+  }
+
+  .architecture-choice.active[data-reveal-step="5"] .architecture-choice__owner-portrait {
+    --choice-owner-motion: 1;
+    animation-play-state: running;
+  }
+
+  @keyframes choice-owner-jostle {
+    to { --choice-owner-phase: 1turn; }
+  }
+
+  .architecture-choice.active :is(.architecture-choice__fault-only, .architecture-choice__healthy-only) {
+    transition: opacity var(--section-exit-time) var(--section-fade-ease),
+                visibility 0s linear var(--choice-hide-delay, 0s);
+  }
+
+  .architecture-choice.active .architecture-choice__fault-instance {
+    transition: fill var(--section-fade-time) var(--section-fade-ease),
+                stroke var(--section-fade-time) var(--section-fade-ease);
+  }
+
+  [data-choice-packet] {
+    animation: 760ms var(--choice-packet-delay, 0ms) linear both var(--choice-packet-animation, none);
+  }
+
+  :is([data-choice-packet="1"], [data-choice-packet="2"], [data-choice-packet="3"]) {
+    animation-iteration-count: infinite;
+  }
+
+  [data-choice-packet="1"] {
+    --choice-packet-animation: var(--choice-regular-animation, none);
+    animation-delay: calc(var(--section-travel-time) + var(--section-fade-time));
+  }
+
+  [data-choice-packet="2"] { --choice-packet-animation: var(--choice-peak-animation, none); }
+
+  [data-choice-packet="3"] {
+    --choice-packet-animation: var(--choice-share-animation, none);
+    animation-delay: calc(var(--section-travel-time) + var(--choice-packet-delay, 0ms));
+  }
+
+  [data-choice-packet="fault"] {
+    --choice-packet-animation: var(--choice-fault-animation, none);
+    animation-duration: var(--choice-packet-duration, 1440ms);
+    animation-iteration-count: infinite;
+  }
+
+  .architecture-choice.active[data-reveal-step="1"] { --choice-regular-animation: gateway-travel; }
+  .architecture-choice.active[data-reveal-step="2"] { --choice-peak-animation: gateway-travel; }
+  .architecture-choice.active[data-reveal-step="3"] { --choice-share-animation: gateway-travel; }
+  .architecture-choice.active:is([data-reveal-step="7"], [data-reveal-step="8"]) {
+    --choice-fault-animation: gateway-travel;
+  }
+}
+
+@media print {
+  .architecture-choice__healthy-only,
+  .architecture-choice__ownership,
+  .architecture-choice__scaling { display: none; }
 }
 
 .technical-story :is(.i18n-browser, .i18n-flow__outputs) {

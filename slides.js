@@ -180,10 +180,10 @@ function updateNavigation(animateReveal = false) {
   if (document.activeElement === previous && previous.disabled) next.focus();
 }
 
-function moveSlide(direction) {
+function moveSlide(direction, skipReveals = false) {
   const outgoing = slides[currentSlide];
   const reveal = currentReveal(outgoing) + direction;
-  if (reveal >= 0 && reveal <= lastReveal(outgoing)) {
+  if (!skipReveals && reveal >= 0 && reveal <= lastReveal(outgoing)) {
     outgoing.dataset.revealStep = String(reveal);
     updateNavigation(true);
     return;
@@ -201,7 +201,8 @@ function moveSlide(direction) {
   currentSlide = destination;
   const incoming = slides[currentSlide];
   if (lastReveal(incoming) > 0) {
-    incoming.dataset.revealStep = String(direction > 0 ? 0 : lastReveal(incoming));
+    const enterAtEnd = direction < 0 && !skipReveals;
+    incoming.dataset.revealStep = String(enterAtEnd ? lastReveal(incoming) : 0);
   }
   incoming.classList.add('active');
   incoming.inert = false;
@@ -215,10 +216,13 @@ next.addEventListener('click', () => moveSlide(1));
 document.addEventListener('keydown', event => {
   if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
 
-  if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
-    event.preventDefault();
-    moveSlide(event.key === 'ArrowRight' ? 1 : -1);
-  }
+  const vertical = event.key === 'ArrowUp' || event.key === 'ArrowDown';
+  const horizontal = event.key === 'ArrowLeft' || event.key === 'ArrowRight';
+  if (!vertical && !horizontal) return;
+
+  event.preventDefault();
+  const direction = event.key === 'ArrowUp' || event.key === 'ArrowLeft' ? -1 : 1;
+  moveSlide(direction, vertical);
 });
 
 updateNavigation();

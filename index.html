@@ -449,6 +449,237 @@
         </p>
       </div>
     </section>
+    <section class="slide technical-story architecture-choice" data-reveal-count="9" data-reveal-step="0" aria-labelledby="architecture-choice-title" inert aria-hidden="true">
+      <h2 id="architecture-choice-title">Why we chose microservices</h2>
+      <div class="technical-story__content">
+        <svg class="architecture-choice__diagram" viewBox="0 0 1680 710" role="img" aria-labelledby="architecture-choice-diagram-title architecture-choice-diagram-desc">
+          <title id="architecture-choice-diagram-title">Scalability, self-contained services, and fault tolerance in 7irafi</title>
+          <desc id="architecture-choice-diagram-desc">This example compares scaling a monolith and scaling the User service in 7irafi. Both scenarios start at 10 directory requests per second and rise to 80. The monolith adds another copy of the whole application. 7irafi adds a User replica. The request and resource figures are illustrative. Four developers start around one shared codebase. When the monolith splits into User, Jobs, Chat, and Analytics, each developer moves to a service with its own code and database. In the final scene, the gateway distributes directory requests across two healthy User instances. After it detects that instance 1 is unavailable, it routes new requests to instance 2.</desc>
+          <defs>
+            <marker id="choice-request-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" orient="auto" markerUnits="userSpaceOnUse">
+              <path d="M0 0 10 5 0 10Z" class="architecture-choice__arrowhead"/>
+            </marker>
+            <clipPath id="choice-owner-portrait" clipPathUnits="objectBoundingBox">
+              <circle cx=".5" cy=".5" r=".5"/>
+            </clipPath>
+            <g id="choice-request-meter">
+              <text x="0" y="0" class="architecture-choice__meter-label">Directory traffic</text>
+              <text x="722" y="0" text-anchor="end" class="architecture-choice__request-rate architecture-choice__rate--normal">10 req/s</text>
+              <text x="722" y="0" text-anchor="end" class="architecture-choice__request-rate architecture-choice__rate--peak">80 req/s</text>
+              <rect x="0" y="18" width="722" height="14" rx="7" class="architecture-choice__meter-track"/>
+              <rect x="0" y="18" width="722" height="14" rx="7" class="architecture-choice__meter-fill architecture-choice__meter--traffic"/>
+            </g>
+            <g id="choice-resource-meters">
+              <text x="0" y="17" class="architecture-choice__meter-label">CPU</text>
+              <rect x="60" y="3" width="172" height="12" rx="6" class="architecture-choice__meter-track"/>
+              <rect x="60" y="3" width="172" height="12" rx="6" class="architecture-choice__meter-fill architecture-choice__meter--cpu"/>
+              <text x="0" y="59" class="architecture-choice__meter-label">RAM</text>
+              <rect x="60" y="45" width="172" height="12" rx="6" class="architecture-choice__meter-track"/>
+              <rect x="60" y="45" width="172" height="12" rx="6" class="architecture-choice__meter-fill architecture-choice__meter--ram"/>
+              <g class="architecture-choice__value--normal">
+                <text x="295" y="17" text-anchor="end" class="architecture-choice__meter-label">25%</text>
+                <text x="295" y="59" text-anchor="end" class="architecture-choice__meter-label">35%</text>
+              </g>
+              <g class="architecture-choice__value--peak">
+                <text x="295" y="17" text-anchor="end" class="architecture-choice__meter-label">95%</text>
+                <text x="295" y="59" text-anchor="end" class="architecture-choice__meter-label">80%</text>
+              </g>
+              <g class="architecture-choice__value--shared">
+                <text x="295" y="17" text-anchor="end" class="architecture-choice__meter-label">55%</text>
+                <text x="295" y="59" text-anchor="end" class="architecture-choice__meter-label">50%</text>
+              </g>
+            </g>
+            <g id="choice-scale-flow">
+              <path d="M421 278V336" class="architecture-choice__link architecture-choice__single-route"/>
+              <path d="M421 278V307H235V336" class="architecture-choice__link architecture-choice__split-route"/>
+              <path d="M421 307H607V336" class="architecture-choice__link architecture-choice__split-route"/>
+              <circle r="7" data-choice-packet="1" style="offset-path: path('M421 278V336')"/>
+              <circle r="7" data-choice-packet="2" style="offset-path: path('M421 278V336')"/>
+              <circle r="7" data-choice-packet="2" style="offset-path: path('M421 278V336'); --choice-packet-delay: 120ms"/>
+              <circle r="7" data-choice-packet="2" style="offset-path: path('M421 278V336'); --choice-packet-delay: 240ms"/>
+              <circle r="7" data-choice-packet="3" style="offset-path: path('M421 278V307H235V336')"/>
+              <circle r="7" data-choice-packet="3" style="offset-path: path('M421 278V307H607V336'); --choice-packet-delay: 120ms"/>
+            </g>
+          </defs>
+
+          <g class="architecture-choice__scaling">
+            <text x="840" y="66" text-anchor="middle" class="architecture-choice__chapter">Scalability</text>
+            <g class="architecture-choice__comparison architecture-choice__comparison--monolith">
+              <rect x="28" y="111" width="786" height="540" rx="24" class="architecture-choice__panel"/>
+              <text x="60" y="171" class="architecture-choice__chapter">Monolith</text>
+              <use href="#choice-request-meter" x="60" y="227"/>
+              <use href="#choice-scale-flow"/>
+              <g class="architecture-choice__first">
+                <rect x="60" y="356" width="350" height="210" rx="20" class="architecture-choice__service"/>
+                <text x="86" y="407" class="architecture-choice__name">App instance 1</text>
+                <text x="86" y="442" class="architecture-choice__meter-label">Jobs · User · Analytics</text>
+                <use href="#choice-resource-meters" x="86" y="475"/>
+              </g>
+              <g class="architecture-choice__second">
+                <rect x="432" y="356" width="350" height="210" rx="20" class="architecture-choice__service"/>
+                <text x="458" y="407" class="architecture-choice__name">App instance 2</text>
+                <text x="458" y="442" class="architecture-choice__meter-label">Jobs · User · Analytics</text>
+                <use href="#choice-resource-meters" x="458" y="475"/>
+              </g>
+              <text x="421" y="620" text-anchor="middle" class="architecture-choice__caption">Replicate the whole application</text>
+            </g>
+            <g class="architecture-choice__comparison" transform="translate(838 0)">
+              <rect x="28" y="111" width="786" height="540" rx="24" class="architecture-choice__panel"/>
+              <text x="60" y="171" class="architecture-choice__chapter">Microservices</text>
+              <use href="#choice-request-meter" x="60" y="227"/>
+              <use href="#choice-scale-flow"/>
+              <g class="architecture-choice__first">
+                <rect x="60" y="356" width="350" height="210" rx="20" class="architecture-choice__service"/>
+                <text x="86" y="407" class="architecture-choice__name">User instance 1</text>
+                <text x="86" y="442" class="architecture-choice__meter-label">Profiles · Directory</text>
+                <use href="#choice-resource-meters" x="86" y="475"/>
+              </g>
+              <g class="architecture-choice__second">
+                <rect x="432" y="356" width="350" height="210" rx="20" class="architecture-choice__service"/>
+                <text x="458" y="407" class="architecture-choice__name">User instance 2</text>
+                <text x="458" y="442" class="architecture-choice__meter-label">Profiles · Directory</text>
+                <use href="#choice-resource-meters" x="458" y="475"/>
+              </g>
+              <text x="421" y="620" text-anchor="middle" class="architecture-choice__caption">Replicate the User service</text>
+            </g>
+          </g>
+
+          <g class="architecture-choice__network">
+            <text x="840" y="110" text-anchor="middle" class="architecture-choice__chapter">Fault tolerance</text>
+
+            <rect x="52" y="222" width="410" height="230" rx="24" class="architecture-choice__panel"/>
+            <text x="88" y="275" class="architecture-choice__name">Directory requests</text>
+            <path d="M88 298H426" class="architecture-choice__rule"/>
+            <text x="88" y="351" class="architecture-choice__request-rate">10 req/s</text>
+            <rect x="88" y="371" width="338" height="18" rx="9" class="architecture-choice__meter-track"/>
+            <rect x="88" y="371" width="338" height="18" rx="9" class="architecture-choice__meter-fill architecture-choice__meter--traffic"/>
+
+            <path d="M480 337H585" class="architecture-choice__link"/>
+            <rect x="603" y="264" width="298" height="146" rx="24" class="architecture-choice__service"/>
+            <path d="M735 303h11l16-14m-16 14 16 14m-6-28h6v6m-6 22h6v-6" class="architecture-choice__icon"/>
+            <text x="752" y="366" text-anchor="middle" class="architecture-choice__name">API Gateway</text>
+
+            <path d="M920 337H1019" class="architecture-choice__icon"/>
+            <path d="M1019 337V233H1120" class="architecture-choice__link architecture-choice__healthy-only"/>
+            <path d="M1019 337V233H1120" class="architecture-choice__unavailable architecture-choice__fault-only" stroke-dasharray="7 7"/>
+            <path d="M1019 337V441H1120" class="architecture-choice__link"/>
+
+            <rect x="1138" y="158" width="418" height="150" rx="24" class="architecture-choice__service architecture-choice__fault-instance"/>
+            <text x="1174" y="218" class="architecture-choice__name">User · Instance 1</text>
+            <g class="architecture-choice__healthy-only">
+              <path d="m1175 258 6 6 11-12" class="architecture-choice__icon"/>
+              <text x="1208" y="267" class="architecture-choice__caption">Healthy</text>
+            </g>
+            <g class="architecture-choice__fault-only">
+              <path d="m1177 253 11 11m0-11-11 11" class="architecture-choice__unavailable"/>
+              <text x="1208" y="267" class="architecture-choice__caption architecture-choice__fault-label">Unavailable</text>
+            </g>
+
+            <rect x="1138" y="366" width="418" height="150" rx="24" class="architecture-choice__service"/>
+            <text x="1174" y="426" class="architecture-choice__name">User · Instance 2</text>
+            <path d="m1175 466 6 6 11-12" class="architecture-choice__icon"/>
+            <text x="1208" y="475" class="architecture-choice__caption">Healthy</text>
+
+            <circle r="7" data-choice-packet="fault" style="offset-path: path('M480 337H585'); --choice-packet-duration: 720ms"/>
+            <g class="architecture-choice__healthy-only">
+              <circle r="7" data-choice-packet="fault" style="offset-path: path('M920 337H1019V233H1120'); --choice-packet-delay: -720ms"/>
+            </g>
+            <g class="architecture-choice__surviving-flow" style="--choice-fault-path: path('M920 337H1019V441H1120')">
+              <circle r="7" data-choice-packet="fault"/>
+              <g class="architecture-choice__fault-only">
+                <circle r="7" data-choice-packet="fault" style="--choice-packet-delay: -720ms"/>
+              </g>
+            </g>
+          </g>
+
+          <g class="architecture-choice__ownership">
+            <text x="840" y="104" text-anchor="middle" class="architecture-choice__chapter">Self-contained services</text>
+            <g class="architecture-choice__ownership-shell">
+              <rect x="514" y="295" width="652" height="227" rx="24" class="architecture-choice__panel"/>
+              <text x="840" y="347" text-anchor="middle" class="architecture-choice__name">Monolith</text>
+              <text x="840" y="382" text-anchor="middle" class="architecture-choice__caption">One shared codebase</text>
+            </g>
+            <g class="architecture-choice__ownership-card" style="--choice-module-shift: 360px">
+              <rect x="68" y="327" width="356" height="240" rx="24" class="architecture-choice__service"/>
+              <text x="246" y="447" text-anchor="middle" dominant-baseline="central" class="architecture-choice__module-name">User</text>
+              <g class="architecture-choice__ownership-detail">
+                <text x="90" y="389" class="architecture-choice__name">User service</text>
+                <text x="90" y="433" class="architecture-choice__caption">Profiles · Directory</text>
+                <path d="M90 461h312" class="architecture-choice__rule"/>
+                <use href="#architecture-postgresql-mark" x="90" y="493" width="36" height="36" aria-hidden="true"/>
+                <text x="142" y="520" class="architecture-choice__caption">user_db</text>
+              </g>
+            </g>
+            <g class="architecture-choice__ownership-card" style="--choice-module-shift: 120px">
+              <rect x="464" y="327" width="356" height="240" rx="24" class="architecture-choice__service"/>
+              <text x="642" y="447" text-anchor="middle" dominant-baseline="central" class="architecture-choice__module-name">Jobs</text>
+              <g class="architecture-choice__ownership-detail">
+                <text x="486" y="389" class="architecture-choice__name">Jobs service</text>
+                <text x="486" y="433" class="architecture-choice__caption">Listings · Job status</text>
+                <path d="M486 461h312" class="architecture-choice__rule"/>
+                <use href="#architecture-postgresql-mark" x="486" y="493" width="36" height="36" aria-hidden="true"/>
+                <text x="538" y="520" class="architecture-choice__caption">job_db</text>
+              </g>
+            </g>
+            <g class="architecture-choice__ownership-card" style="--choice-module-shift: -120px">
+              <rect x="860" y="327" width="356" height="240" rx="24" class="architecture-choice__service"/>
+              <text x="1038" y="447" text-anchor="middle" dominant-baseline="central" class="architecture-choice__module-name">Chat</text>
+              <g class="architecture-choice__ownership-detail">
+                <text x="882" y="389" class="architecture-choice__name">Chat service</text>
+                <text x="882" y="433" class="architecture-choice__caption">Conversations · Messages</text>
+                <path d="M882 461h312" class="architecture-choice__rule"/>
+                <use href="#architecture-postgresql-mark" x="882" y="493" width="36" height="36" aria-hidden="true"/>
+                <text x="934" y="520" class="architecture-choice__caption">chat_db</text>
+              </g>
+            </g>
+            <g class="architecture-choice__ownership-card" style="--choice-module-shift: -360px">
+              <rect x="1256" y="327" width="356" height="240" rx="24" class="architecture-choice__service"/>
+              <text x="1434" y="447" text-anchor="middle" dominant-baseline="central" class="architecture-choice__module-name">Analytics</text>
+              <g class="architecture-choice__ownership-detail">
+                <text x="1278" y="389" class="architecture-choice__name">Analytics service</text>
+                <text x="1278" y="433" class="architecture-choice__caption">Live dashboard</text>
+                <path d="M1278 461h312" class="architecture-choice__rule"/>
+                <use href="#architecture-postgresql-mark" x="1278" y="493" width="36" height="36" aria-hidden="true"/>
+                <text x="1330" y="520" class="architecture-choice__caption">analytics_db</text>
+              </g>
+            </g>
+            <g class="architecture-choice__ownership-detail">
+              <path d="M246 270V309" class="architecture-choice__link"/>
+              <path d="M642 270V309" class="architecture-choice__link"/>
+              <path d="M1038 270V309" class="architecture-choice__link"/>
+              <path d="M1434 270V309" class="architecture-choice__link"/>
+            </g>
+            <path d="M840 268V283" class="architecture-choice__link architecture-choice__shared-arrow"/>
+            <g class="architecture-choice__owners">
+              <g class="architecture-choice__owner" style="--choice-owner-shift: 468px">
+                <g class="architecture-choice__owner-portrait" style="--choice-owner-nudge: 17px">
+                  <circle cx="246" cy="201" r="54" class="architecture-choice__portrait-rim"/>
+                  <image href="assets/team/yrachidi.jpeg" x="195" y="150" width="102" height="102" clip-path="url(#choice-owner-portrait)" preserveAspectRatio="xMidYMid slice" aria-hidden="true"/>
+                </g>
+              </g>
+              <g class="architecture-choice__owner" style="--choice-owner-shift: 156px">
+                <g class="architecture-choice__owner-portrait" style="--choice-owner-nudge: -14px; --choice-owner-delay: -210ms">
+                  <circle cx="642" cy="201" r="54" class="architecture-choice__portrait-rim"/>
+                  <image href="assets/team/aelfadl.jpg" x="591" y="150" width="102" height="102" clip-path="url(#choice-owner-portrait)" preserveAspectRatio="xMidYMid slice" aria-hidden="true"/>
+                </g>
+              </g>
+              <g class="architecture-choice__owner" style="--choice-owner-shift: -156px">
+                <g class="architecture-choice__owner-portrait" style="--choice-owner-nudge: 14px; --choice-owner-delay: -420ms">
+                  <circle cx="1038" cy="201" r="54" class="architecture-choice__portrait-rim"/>
+                  <image href="assets/team/hboutale.jpg" x="987" y="150" width="102" height="102" clip-path="url(#choice-owner-portrait)" preserveAspectRatio="xMidYMid slice" aria-hidden="true"/>
+                </g>
+              </g>
+              <g class="architecture-choice__owner" style="--choice-owner-shift: -468px">
+                <g class="architecture-choice__owner-portrait" style="--choice-owner-nudge: -17px; --choice-owner-delay: -630ms">
+                  <circle cx="1434" cy="201" r="54" class="architecture-choice__portrait-rim"/>
+                  <image href="assets/team/ykhoussi.jpg" x="1383" y="150" width="102" height="102" clip-path="url(#choice-owner-portrait)" preserveAspectRatio="xMidYMid slice" aria-hidden="true"/>
+                </g>
+              </g>
+            </g>
+          </g>
+        </svg>
+      </div>
+    </section>
     <section class="slide gateway-slide" data-reveal-count="7" data-reveal-step="0" aria-labelledby="gateway-title" inert aria-hidden="true">
       <h2 id="gateway-title">Service discovery &amp; routing</h2>
       <svg class="gateway-story" viewBox="0 0 1680 728" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="gateway-story-title gateway-story-desc">
@@ -2642,7 +2873,7 @@
   </div>
   <nav class="slide-controls" aria-label="Presentation navigation">
     <button type="button" id="previous-slide" aria-label="Previous slide" disabled>‹</button>
-    <span id="slide-number" role="status">1 / 36</span>
+    <span id="slide-number" role="status">1 / 37</span>
     <button type="button" id="next-slide" aria-label="Next slide">›</button>
   </nav>
 </body>
