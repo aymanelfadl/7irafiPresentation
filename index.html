@@ -876,17 +876,20 @@
         <p class="jwt-slide__note" data-jwt-step="10"><strong>Why:</strong> a stolen access token dies in 30&nbsp;min, but the user stays signed in for 7&nbsp;days. Each refresh swaps both tokens; if an old refresh token is reused, all of that user’s tokens are revoked.</p>
       </div>
     </section>
-    <section class="slide technical-story ownership-slide" data-reveal-count="4" data-reveal-step="0" aria-labelledby="directory-title" inert aria-hidden="true">
+    <section class="slide technical-story ownership-slide directory-slide" data-reveal-count="7" data-reveal-step="0" aria-labelledby="directory-title" inert aria-hidden="true">
       <h2 id="directory-title">How professionals appear in search</h2>
       <div class="technical-story__content">
         <div class="technical-story__cues">
           <p data-story-cue="1" class="technical-story__cue">A professional profile starts with a personal account.</p>
           <p data-story-cue="2" class="technical-story__cue">A bio, service category, and city make the professional profile active.</p>
           <p data-story-cue="3" class="technical-story__cue">The directory returns active profiles that match the filters.</p>
+          <p data-story-cue="4" class="technical-story__cue">One query handles every filter: an empty filter means “no filter”.</p>
+          <p data-story-cue="5" class="technical-story__cue">Results come in small pages, never the whole table.</p>
+          <p data-story-cue="6" class="technical-story__cue">Online status: the browser says “I’m here” every 45 seconds; silent for 2 minutes means offline.</p>
         </div>
         <svg class="ownership-story" viewBox="0 0 1680 710" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="directory-diagram-title directory-diagram-desc">
           <title id="directory-diagram-title">Professional profiles &amp; directory</title>
-          <desc id="directory-diagram-desc">A personal profile can have one professional profile. A biography, valid service categories and cities are needed to make it active. The User service directory queries active profiles with optional category and city filters.</desc>
+          <desc id="directory-diagram-desc">A personal profile can have one professional profile. A biography, valid service categories and cities are needed to make it active. The User service directory queries active profiles with optional category and city filters. one query covers every filter combination; results are paged, 12 by default and at most 20. A logged-in browser sends a heartbeat every 45 seconds; a professional counts as online if the last one is less than 2 minutes old.</desc>
           <defs>
             <marker id="directory-solid-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 10 5 0 10z" fill="var(--technical-link)"/></marker>
           </defs>
@@ -924,10 +927,71 @@
             <text id="directory-result-professional" x="1318" y="410" class="ownership-story__label">Youssef Amrani</text>
             <circle r="8" class="ownership-story__pulse " data-ownership-motion="2" style="offset-path:path('M1043 346H1196')"/>
           </g>
+          <g data-directory-only="4">
+            <rect x="30" y="520" width="1620" height="175" rx="16" class="ownership-story__panel"/>
+            <text x="62" y="562" class="directory-story__url">GET /users/professionals?categoryCode=ELECTRICAL&amp;cityCode=CASABLANCA</text>
+            <path d="M62 580H1090" class="directory-story__rule"/>
+            <text x="62" y="616" class="ownership-story__mono">WHERE p.onboardingStatus = 'ACTIVE'</text>
+            <text x="62" y="644" class="ownership-story__mono">  AND (<tspan class="directory-story__null">:categoryCode IS NULL</tspan> OR c.code = :categoryCode)</text>
+            <text x="62" y="672" class="ownership-story__mono">  AND (<tspan class="directory-story__null">:cityCode IS NULL</tspan> OR ct.code = :cityCode)</text>
+            <rect x="1130" y="540" width="490" height="135" rx="13" class="ownership-story__dark"/>
+            <text x="1160" y="584" class="ownership-story__inverse-label">Empty filter = no filter</text>
+            <text x="1160" y="620" class="ownership-story__inverse-small">One query covers all 4 cases:</text>
+            <text x="1160" y="650" class="ownership-story__inverse-small">none · category · city · both</text>
+            <circle r="8" class="ownership-story__pulse directory-story__request-pulse" style="offset-path:path('M62 580H1090')"/>
+          </g>
+          <g data-directory-only="5">
+            <rect x="30" y="530" width="780" height="150" rx="16" class="ownership-story__panel"/>
+            <text x="62" y="576" class="ownership-story__label">Pages, never the whole table</text>
+            <rect x="62" y="600" width="56" height="48" rx="10" class="directory-story__active"/>
+            <text x="90" y="632" class="ownership-story__label" text-anchor="middle">1</text>
+            <rect x="130" y="600" width="56" height="48" rx="10" fill="#126663"/>
+            <text x="158" y="632" class="ownership-story__label" text-anchor="middle">2</text>
+            <rect x="198" y="600" width="56" height="48" rx="10" fill="#126663"/>
+            <text x="226" y="632" class="ownership-story__label" text-anchor="middle">3</text>
+            <text x="276" y="632" class="ownership-story__label">…</text>
+            <text x="330" y="616" class="ownership-story__mono">12 per page by default</text>
+            <text x="330" y="648" class="ownership-story__mono">size=100000 → capped at 20</text>
+          </g>
+          <g data-directory-only="6">
+            <rect x="30" y="530" width="220" height="150" rx="16" class="ownership-story__panel"/>
+            <text x="140" y="578" class="ownership-story__label" text-anchor="middle">Browser</text>
+            <text x="140" y="612" class="ownership-story__small" text-anchor="middle">logged in</text>
+            <text x="140" y="648" class="directory-story__shown" text-anchor="middle">every 45 s</text>
+            <path d="M258 605H540" class="ownership-story__edge ownership-story__edge--solid" marker-end="url(#directory-solid-arrow)"/>
+            <text x="399" y="588" class="ownership-story__mono" text-anchor="middle">POST /users/me/heartbeat</text>
+            <circle r="8" class="ownership-story__pulse directory-story__beat directory-story__beat--1" style="offset-path:path('M258 605H540')"/>
+            <circle r="8" class="ownership-story__pulse directory-story__beat directory-story__beat--2" style="offset-path:path('M258 605H540')"/>
+            <rect x="550" y="530" width="300" height="150" rx="16" class="ownership-story__panel"/>
+            <text x="580" y="578" class="ownership-story__label">User service</text>
+            <text x="580" y="612" class="ownership-story__small">user_db · user_profiles</text>
+            <text x="580" y="648" class="ownership-story__mono">last_seen_at = now</text>
+            <rect x="880" y="530" width="380" height="150" rx="16" class="ownership-story__dark"/>
+            <text x="910" y="578" class="ownership-story__inverse-label">Online if</text>
+            <text x="910" y="614" class="directory-story__rule-code">last_seen_at &gt; now − 2 min</text>
+            <text x="910" y="650" class="ownership-story__inverse-small">2 min leaves room for a missed ping</text>
+            <rect x="1290" y="530" width="360" height="150" rx="16" class="ownership-story__panel"/>
+            <text x="1316" y="572" class="ownership-story__label">Youssef Amrani</text>
+            <g class="directory-story__badge-online">
+              <rect x="1530" y="550" width="100" height="32" rx="16" class="directory-story__online"/>
+              <text x="1580" y="572" class="directory-story__badge-text" text-anchor="middle">Online</text>
+            </g>
+            <g class="directory-story__badge-offline">
+              <rect x="1530" y="550" width="100" height="32" rx="16" class="directory-story__offline"/>
+              <text x="1580" y="572" class="directory-story__badge-text directory-story__badge-text--off" text-anchor="middle">Offline</text>
+            </g>
+            <path d="M1316 625H1624" class="directory-story__timeline"/>
+            <circle cx="1330" cy="625" r="7" class="directory-story__ping"/>
+            <circle cx="1390" cy="625" r="7" class="directory-story__ping"/>
+            <circle cx="1450" cy="625" r="7" class="directory-story__ping"/>
+            <text x="1450" y="604" class="ownership-story__small" text-anchor="middle">tab closed</text>
+            <text x="1390" y="660" class="ownership-story__small" text-anchor="middle">ping every 45 s</text>
+            <text x="1580" y="660" class="directory-story__hidden" text-anchor="middle">+2 min → offline</text>
+          </g>
         </svg>
       </div>
     </section>
-    <section class="slide technical-story i18n-slide" data-reveal-count="5" data-reveal-step="0" aria-labelledby="i18n-title" inert aria-hidden="true">
+    <section class="slide technical-story i18n-slide" data-reveal-count="6" data-reveal-step="0" aria-labelledby="i18n-title" inert aria-hidden="true">
       <h2 id="i18n-title">How 7irafi switches languages</h2>
       <div class="technical-story__content">
         <div class="technical-story__cues">
@@ -935,6 +999,7 @@
           <p data-story-cue="2" class="technical-story__cue">French changes the interface labels while keeping the same job posts.</p>
           <p data-story-cue="3" class="technical-story__cue">Arabic also switches the page to a right-to-left layout.</p>
           <p data-story-cue="4" class="technical-story__cue">One language setting controls both translated labels and page direction.</p>
+          <p data-story-cue="5" class="technical-story__cue">We translate in the browser at runtime, so switching is instant.</p>
         </div>
         <div class="i18n-slide__story">
           <figure class="i18n-browser" aria-label="Illustration of the 7irafi Jobs page changing language">
@@ -990,6 +1055,26 @@
             <div class="i18n-flow__outputs">
               <div>Translation dictionary</div>
               <div>Page direction <code>dir="rtl"</code></div>
+            </div>
+          </div>
+        </div>
+        <div class="i18n-extra" aria-live="off">
+          <div class="i18n-extra__panel i18n-extra__compare" data-i18n-only="5">
+            <div class="i18n-extra__option">
+              <h3>Angular’s built-in i18n</h3>
+              <ul role="list">
+                <li class="is-con">Translated at build time</li>
+                <li class="is-con">3 builds, 3 URLs: <code>/en</code> <code>/fr</code> <code>/ar</code></li>
+                <li class="is-con">Switching language reloads the page</li>
+              </ul>
+            </div>
+            <div class="i18n-extra__option is-chosen">
+              <h3>Our runtime dictionaries <span>our choice</span></h3>
+              <ul role="list">
+                <li class="is-pro">1 build, 3 dictionaries (en · fr · ar)</li>
+                <li class="is-pro">A signal holds the language; labels re-read it</li>
+                <li class="is-pro">Switches instantly, you stay on the same page</li>
+              </ul>
             </div>
           </div>
         </div>
