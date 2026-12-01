@@ -4585,7 +4585,7 @@ img.product__capture,
   opacity: .25;
 }
 
-.team[data-team-focus] .team__role-lit {
+.team[data-team-focus] [data-focus] .team__role-lit {
   padding: 2px 10px;
   border-radius: 8px;
   background: #7fe0d9;
@@ -4654,4 +4654,36 @@ img.product__capture,
 /* the landing spot for the returning PO title must be a box, or it can't be moved */
 .team__po-back {
   display: inline-block;
+}
+
+/* Discovery slide: the "Developer" tag that lands above the big opening title. */
+.slide .dev-tag {
+  position: absolute;
+  top: calc(50% - 160px);
+  left: 0;
+  right: 0;
+  width: max-content;
+  margin: 0 auto;
+  padding: 6px 22px;
+  border-radius: 12px;
+  background: #7fe0d9;
+  color: var(--deep-teal);
+  font-size: 40px;
+  font-weight: 700;
+  letter-spacing: -.01em;
+  transition: opacity 400ms ease;
+}
+
+.slide:not([data-reveal-step="0"]) .dev-tag {
+  opacity: 0;
+}
+
+/* the chat slide opens with its title already at the top, so its tag sits just above it */
+.chat-slide .dev-tag {
+  top: 20px;
+  left: var(--slide-inline);
+  right: auto;
+  margin: 0;
+  font-size: 30px;
+  padding: 4px 16px;
 }

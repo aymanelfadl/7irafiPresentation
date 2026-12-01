@@ -229,6 +229,10 @@ function moveSlide(direction, skipReveals = false) {
 }
 
 const teamHandoff = document.querySelector('.team-handoff');
+const teamDev = document.querySelector('.team-dev');
+const teamAyman = document.querySelector('.team-ayman');
+const migrationSlide = document.querySelector('.migration-slide');
+const gatewaySlide = document.querySelector('.gateway-slide');
 const technologyLead = technologySlide.querySelector('.technology__lead');
 
 // Role labels that fly from a team card into the next slide when you press → on the focus step.
@@ -243,10 +247,32 @@ const roleFlights = [
   { from: teamHandoff, label: teamHandoff.querySelector('.team__tl'),
     to: technologySlide, target: technologyLead, arriving: 'tl-arriving',
     ready: slide => slide.hasAttribute('data-team-focus') },
+  { from: teamDev, label: teamDev.querySelector('.team__dev'),
+    to: gatewaySlide, target: gatewaySlide.querySelector('.dev-tag'), arriving: 'dev-arriving',
+    ready: slide => slide.hasAttribute('data-team-focus') },
+  ...[['.team-hamza', '.team__hamza', '.chat-slide'],
+      ['.team-yasser', '.team__yasser', '.analytics-slide'],
+      ['.team-ismail', '.team__ismail', '.deployment-slide']].map(([team, label, next]) => {
+    const from = document.querySelector(team);
+    const to = document.querySelector(next);
+    return { from, label: from.querySelector(label), to, target: to.querySelector('.dev-tag'),
+      arriving: 'dev-arriving', ready: slide => slide.hasAttribute('data-team-focus') };
+  }),
+  { from: teamAyman, label: teamAyman.querySelector('.team__ayman'),
+    to: migrationSlide, target: migrationSlide.querySelector('.dev-tag'), arriving: 'dev-arriving',
+    ready: slide => slide.hasAttribute('data-team-focus') },
 ];
 
-// slide 9: the full team, then everyone fades except the Tech Lead
+// the handoff team slides: the full team, then everyone fades except one person
 function updateTeamHandoff(slide, step) {
+  if (slide.querySelector('.team__member[data-focus-step]')) {
+    // the focus starts on whoever just presented, then moves to the next person
+    slide.setAttribute('data-team-focus', '');
+    for (const member of slide.querySelectorAll('[data-focus-step]')) {
+      member.toggleAttribute('data-focus', Number(member.dataset.focusStep) === step);
+    }
+    return;
+  }
   if (slide === teamHandoff) slide.toggleAttribute('data-team-focus', step === 1);
 }
 
