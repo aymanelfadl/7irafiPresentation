@@ -801,7 +801,87 @@
         </svg>
       </div>
     </section>
-    <!-- Handoff to my developer part: opens with Hamza (Tech Lead) still in focus after his slide,
+    <section class="slide technical-story brief-slide" data-reveal-count="2" data-reveal-step="0" aria-labelledby="ownership-title" inert aria-hidden="true">
+      <h2 id="ownership-title">Team and ownership</h2>
+      <div class="technical-story__content">
+        <table class="brief-table brief-table--ownership" aria-labelledby="ownership-title">
+          <thead>
+            <tr><th scope="col">Member</th><th scope="col">Role</th><th scope="col">Main responsibilities</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Youssef Rachidi</th><td>Product Owner, Developer</td><td>Auth, users, API gateway, Eureka, profile pages, translations</td></tr>
+            <tr><th scope="row">Hamza Boutaleb</th><td>Tech Lead, Developer</td><td>Ratings, notifications, chat, landing page, shared UI and BEM styling</td></tr>
+            <tr><th scope="row">Ismail Taha</th><td>Project Manager, Developer</td><td>DevOps: ELK logging, monitoring, shared-kernel, Makefile, production setup</td></tr>
+            <tr><th scope="row">Ayman Elfadl</th><td>Developer</td><td>Jobs, applications, Kafka, MinIO file storage, job pages</td></tr>
+            <tr><th scope="row">Yasser Khoussi</th><td>Developer</td><td>Analytics service and account analytics dashboard</td></tr>
+          </tbody>
+        </table>
+        <p class="brief-slide__source">Source: README, Team Information</p>
+      </div>
+    </section>
+    <section class="slide technical-story brief-slide" data-reveal-count="2" data-reveal-step="0" aria-labelledby="working-title" inert aria-hidden="true">
+      <h2 id="working-title">How we worked</h2>
+      <div class="technical-story__content">
+        <dl class="brief-list">
+          <div><dt>Work split</dt><dd>One owner per service, from database to frontend pages, so members could work in parallel.</dd></div>
+          <div><dt>Weekly meeting</dt><dd>Once a week we shared progress, planned the next tasks and made decisions together.</dd></div>
+          <div><dt>Git workflow</dt><dd>Task branches and GitHub pull requests. 300 of 320 commits (94%) use a Conventional Commits prefix.</dd></div>
+          <div><dt>Issue tracking</dt><dd>GitHub Issues for failing tests and for slow builds and startup.</dd></div>
+          <div><dt>Communication</dt><dd>Discord, WhatsApp and in-person syncs at 1337.</dd></div>
+        </dl>
+        <p class="brief-slide__source">Sources: README, Project Management; commits on main without merges; GitHub Issues</p>
+      </div>
+    </section>
+    <section class="slide technical-story brief-slide" data-reveal-count="2" data-reveal-step="0" aria-labelledby="timeline-title" inert aria-hidden="true">
+      <h2 id="timeline-title">Project timeline</h2>
+      <div class="technical-story__content">
+        <figure class="brief-timeline">
+          <figcaption>Commits on main per month, without merge commits (320 in total)</figcaption>
+          <ol role="list">
+            <li style="--commits: 47"><div class="brief-timeline__plot"><strong>47</strong><span class="brief-timeline__bar"></span></div><h3>June</h3><p>Angular app and landing page</p></li>
+            <li style="--commits: 5"><div class="brief-timeline__plot"><strong>5</strong><span class="brief-timeline__bar"></span></div><h3>July</h3><p>Auth, user and gateway setup</p></li>
+            <li style="--commits: 91"><div class="brief-timeline__plot"><strong>91</strong><span class="brief-timeline__bar"></span></div><h3>August</h3><p>Profiles, jobs and Eureka routing</p></li>
+            <li style="--commits: 78"><div class="brief-timeline__plot"><strong>78</strong><span class="brief-timeline__bar"></span></div><h3>September</h3><p>Chat, three languages, backups. 9 PRs merged</p></li>
+            <li style="--commits: 13"><div class="brief-timeline__plot"><strong>13</strong><span class="brief-timeline__bar"></span></div><h3>October</h3><p>Metrics, Grafana and alerts. 9 PRs merged</p></li>
+            <li style="--commits: 86"><div class="brief-timeline__plot"><strong>86</strong><span class="brief-timeline__bar"></span></div><h3>November</h3><p>ELK, ratings, dashboard, HTTPS. 33 PRs merged</p></li>
+          </ol>
+        </figure>
+        <p class="brief-slide__source">Sources: git log on main (author dates); GitHub pull requests. No PRs were merged before September.</p>
+      </div>
+    </section>
+    <section class="slide technical-story brief-slide" data-reveal-count="2" data-reveal-step="0" aria-labelledby="contributions-title" inert aria-hidden="true">
+      <h2 id="contributions-title">Contributions by member</h2>
+      <div class="technical-story__content">
+        <table class="brief-table brief-table--numbers" aria-labelledby="contributions-title">
+          <thead>
+            <tr><th scope="col">Member</th><th scope="col">PRs merged</th><th scope="col">Reviews given</th><th scope="col">Commits on main</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Ayman Elfadl</th><td>17</td><td>10</td><td>115</td></tr>
+            <tr><th scope="row">Ismail Taha</th><td>12</td><td>6</td><td>13</td></tr>
+            <tr><th scope="row">Youssef Rachidi</th><td>11</td><td>6</td><td>121</td></tr>
+            <tr><th scope="row">Hamza Boutaleb</th><td>7</td><td>8</td><td>66</td></tr>
+            <tr><th scope="row">Yasser Khoussi</th><td>4</td><td>0</td><td>4</td></tr>
+          </tbody>
+          <tfoot>
+            <tr><th scope="row">Team total</th><td>51</td><td>30</td><td>319</td></tr>
+          </tfoot>
+        </table>
+        <p class="brief-slide__source">These counts don’t measure effort. A squash merge turns a whole PR into one commit, and work pushed straight to main has no PR. Ismail’s 12 include PR #11, which was removed from main and redone as #19. One more commit, from the “herafi” Git name, isn’t assigned to anyone.<br>Sources: GitHub PRs by author, human reviews on others’ PRs; git log without merges, Git names combined</p>
+      </div>
+    </section>
+    <section class="slide technical-story brief-slide" data-reveal-count="4" data-reveal-step="0" aria-labelledby="pm-role-title" inert aria-hidden="true">
+      <h2 id="pm-role-title">My role as project manager</h2>
+      <div class="technical-story__content">
+        <ul class="brief-stats" role="list">
+          <li class="brief-stats__item"><strong>7</strong><h3>GitHub issues opened</h3><p>All of the team’s issues. 3 are closed and 4 are open.</p></li>
+          <li class="brief-stats__item" data-brief-reveal="2"><strong>6</strong><h3>Reviews on teammates’ PRs</h3><p>Covering ratings, notifications, analytics and Docker.</p></li>
+          <li class="brief-stats__item" data-brief-reveal="3"><strong>1</strong><h3>Team meeting a week</h3><p>To share progress and plan the next tasks.</p></li>
+        </ul>
+        <p class="brief-slide__source">Sources: GitHub issues, PRs and reviews; README</p>
+      </div>
+    </section>
+    <!-- Handoff to my developer part: opens with Ismail (Project Manager) still in focus after the PM slides,
          then the focus moves to me with "Developer" lit.
          The next press flies "Developer" onto the discovery slide. -->
     <section class="slide team team-dev" data-team-mode="grid" data-reveal-count="2" data-reveal-step="0" aria-labelledby="team-dev-title" inert aria-hidden="true">
@@ -835,10 +915,10 @@
               <p>Developer</p>
             </div>
           </li>
-          <li class="team__member" data-team-state="tile" data-focus-step="0" style="--portrait-offset: -8px">
+          <li class="team__member" data-team-state="tile" style="--portrait-offset: -8px">
             <div class="team__lineup-label">
               <h3>Hamza Boutaleb</h3>
-              <p><span class="team__role-lit">Tech Lead</span><br> &amp; Developer</p>
+              <p>Tech Lead<br> &amp; Developer</p>
             </div>
             <div class="team__portrait">
               <img src="assets/team/hboutale.jpg" width="800" height="800" alt="">
@@ -861,10 +941,10 @@
               <p>Developer</p>
             </div>
           </li>
-          <li class="team__member" data-team-state="tile" style="--portrait-offset: -18px">
+          <li class="team__member" data-team-state="tile" data-focus-step="0" style="--portrait-offset: -18px">
             <div class="team__lineup-label">
               <h3>Ismail Taha</h3>
-              <p>Project Manager<br> &amp; Developer</p>
+              <p><span class="team__role-lit">Project Manager</span><br> &amp; Developer</p>
             </div>
             <div class="team__portrait">
               <img src="assets/team/isallali.jpg" width="1280" height="1280" alt="">
@@ -1226,7 +1306,7 @@
         </svg>
       </div>
     </section>
-    <section class="slide technical-story ownership-slide directory-slide" data-reveal-count="7" data-reveal-step="0" aria-labelledby="directory-title" inert aria-hidden="true">
+    <section class="slide technical-story ownership-slide directory-slide" data-reveal-count="6" data-reveal-step="0" aria-labelledby="directory-title" inert aria-hidden="true">
       <h2 id="directory-title">How professionals appear in search</h2>
       <div class="technical-story__content">
         <div class="technical-story__cues">
@@ -1234,8 +1314,7 @@
           <p data-story-cue="2" class="technical-story__cue">A bio, service category, and city make the professional profile active.</p>
           <p data-story-cue="3" class="technical-story__cue">The directory returns active profiles that match the filters.</p>
           <p data-story-cue="4" class="technical-story__cue">One query handles every filter: an empty filter means “no filter”.</p>
-          <p data-story-cue="5" class="technical-story__cue">Results come in small pages, never the whole table.</p>
-          <p data-story-cue="6" class="technical-story__cue">Online status: the browser says “I’m here” every 45 seconds; silent for 2 minutes means offline.</p>
+          <p data-story-cue="5" class="technical-story__cue">Online status: the browser says “I’m here” every 45 seconds; silent for 2 minutes means offline.</p>
         </div>
         <svg class="ownership-story" viewBox="0 0 1680 710" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="directory-diagram-title directory-diagram-desc">
           <title id="directory-diagram-title">Professional profiles &amp; directory</title>
@@ -1291,19 +1370,6 @@
             <circle r="8" class="ownership-story__pulse directory-story__request-pulse" style="offset-path:path('M62 580H1090')"/>
           </g>
           <g data-directory-only="5">
-            <rect x="30" y="530" width="780" height="150" rx="16" class="ownership-story__panel"/>
-            <text x="62" y="576" class="ownership-story__label">Pages, never the whole table</text>
-            <rect x="62" y="600" width="56" height="48" rx="10" class="directory-story__active"/>
-            <text x="90" y="632" class="ownership-story__label" text-anchor="middle">1</text>
-            <rect x="130" y="600" width="56" height="48" rx="10" fill="#126663"/>
-            <text x="158" y="632" class="ownership-story__label" text-anchor="middle">2</text>
-            <rect x="198" y="600" width="56" height="48" rx="10" fill="#126663"/>
-            <text x="226" y="632" class="ownership-story__label" text-anchor="middle">3</text>
-            <text x="276" y="632" class="ownership-story__label">…</text>
-            <text x="330" y="616" class="ownership-story__mono">12 per page by default</text>
-            <text x="330" y="648" class="ownership-story__mono">size=100000 → capped at 20</text>
-          </g>
-          <g data-directory-only="6">
             <rect x="30" y="530" width="220" height="150" rx="16" class="ownership-story__panel"/>
             <text x="140" y="578" class="ownership-story__label" text-anchor="middle">Browser</text>
             <text x="140" y="612" class="ownership-story__small" text-anchor="middle">logged in</text>
@@ -1341,7 +1407,7 @@
         </svg>
       </div>
     </section>
-    <section class="slide technical-story i18n-slide" data-reveal-count="6" data-reveal-step="0" aria-labelledby="i18n-title" inert aria-hidden="true">
+    <section class="slide technical-story i18n-slide" data-reveal-count="5" data-reveal-step="0" aria-labelledby="i18n-title" inert aria-hidden="true">
       <h2 id="i18n-title">How 7irafi switches languages</h2>
       <div class="technical-story__content">
         <div class="technical-story__cues">
@@ -1349,7 +1415,6 @@
           <p data-story-cue="2" class="technical-story__cue">French changes the interface labels while keeping the same job posts.</p>
           <p data-story-cue="3" class="technical-story__cue">Arabic sets <code>&lt;html dir="rtl"&gt;</code>: spacing is written as start/end, so the layout mirrors itself.</p>
           <p data-story-cue="4" class="technical-story__cue">One signal picks the dictionary: every label looks up its key, like <code>nav.jobs</code>.</p>
-          <p data-story-cue="5" class="technical-story__cue">We translate in the browser at runtime, so switching is instant.</p>
         </div>
         <div class="i18n-slide__story">
           <figure class="i18n-browser" aria-label="Illustration of the 7irafi Jobs page changing language">
@@ -1409,26 +1474,6 @@
               <div class="i18n-flow__dict is-picked"><span>ar.ts</span><code>'nav.jobs': '<bdi dir="rtl">الأعمال</bdi>'</code></div>
             </div>
             <div class="i18n-flow__result">Page shows <bdi dir="rtl" lang="ar">الأعمال</bdi></div>
-          </div>
-        </div>
-        <div class="i18n-extra" aria-live="off">
-          <div class="i18n-extra__panel i18n-extra__compare" data-i18n-only="5">
-            <div class="i18n-extra__option">
-              <h3>Angular’s built-in i18n</h3>
-              <ul role="list">
-                <li class="is-con">Translated at build time</li>
-                <li class="is-con">3 builds, 3 URLs: <code>/en</code> <code>/fr</code> <code>/ar</code></li>
-                <li class="is-con">Switching language reloads the page</li>
-              </ul>
-            </div>
-            <div class="i18n-extra__option is-chosen">
-              <h3>Our runtime dictionaries <span>our choice</span></h3>
-              <ul role="list">
-                <li class="is-pro">1 build, 3 dictionaries (en · fr · ar)</li>
-                <li class="is-pro">A signal holds the language; labels re-read it</li>
-                <li class="is-pro">Switches instantly, you stay on the same page</li>
-              </ul>
-            </div>
           </div>
         </div>
       </div>
@@ -2675,7 +2720,7 @@
       <h2 id="analytics-title">Live analytics</h2>
       <svg class="analytics-story" viewBox="0 0 1680 710" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="analytics-diagram-title analytics-diagram-desc">
         <title id="analytics-diagram-title">How a new job appears in the dashboard</title>
-        <desc id="analytics-diagram-desc">Jobs and Applications publish events to Kafka. In this example a job is posted. Analytics records the event ID and updates its PostgreSQL projection in one transaction. After the write commits, Analytics sends the dashboard a WebSocket refresh signal. The dashboard fetches jobs and applications over HTTP with the same filters. The illustrated jobs total goes from four to five and the applications total stays at three.</desc>
+        <desc id="analytics-diagram-desc">Jobs and Applications publish events to Kafka. In this example a job is posted. Analytics records the event ID and updates its PostgreSQL projection in one transaction. After the write commits, Analytics sends the dashboard a refresh signal over STOMP. The dashboard fetches jobs and applications over HTTP with the same filters. The illustrated jobs total goes from four to five and the applications total stays at three.</desc>
         <defs>
           <marker id="analytics-event-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" orient="auto" markerUnits="userSpaceOnUse">
             <path d="M0 0 10 5 0 10Z" class="analytics-story__event-marker"/>
@@ -2764,7 +2809,7 @@
 
         <g data-analytics-reveal="4">
           <path d="M992 316H1042V280H1183" class="analytics-story__socket"/>
-          <text x="1108" y="229" text-anchor="middle" class="analytics-story__socket-label">WebSocket</text>
+          <text x="1108" y="229" text-anchor="middle" class="analytics-story__socket-label">STOMP</text>
           <text x="1108" y="255" text-anchor="middle" class="analytics-story__socket-label">Refresh signal</text>
           <circle r="7" class="analytics-story__traveller analytics-story__signal" style="offset-path: path('M992 316H1042V280H1183')"/>
         </g>
@@ -2942,8 +2987,40 @@
         </ul>
       </div>
     </section>
-    <section class="slide technical-story deployment-slide" data-reveal-count="5" data-reveal-step="0" aria-labelledby="deployment-title" inert aria-hidden="true">
+    <section class="slide technical-story brief-slide devops-role-slide" data-reveal-count="4" data-reveal-step="0" aria-labelledby="devops-role-title" inert aria-hidden="true">
       <p class="dev-tag">DevOps</p>
+      <h2 id="devops-role-title">My role in DevOps</h2>
+      <div class="technical-story__content">
+        <ul class="brief-stats" role="list">
+          <li class="brief-stats__item"><strong>12</strong><h3>PRs merged</h3><p>From infrastructure fixes to logging, monitoring and the Makefile.</p></li>
+          <li class="brief-stats__item" data-brief-reveal="2"><strong>2</strong><h3>Major modules led</h3><p>ELK and monitoring, worth 4 of the 21 points claimed.</p></li>
+          <li class="brief-stats__item" data-brief-reveal="3"><strong>6</strong><h3>Alert rules</h3><p>For outages, errors, latency, database pool, memory and disk.</p></li>
+        </ul>
+        <p class="brief-slide__source">Sources: GitHub PRs; README; alerts.yml. The 12 PRs include #11, which was removed from main and redone as #19.</p>
+      </div>
+    </section>
+    <section class="slide technical-story brief-slide" data-reveal-count="2" data-reveal-step="0" aria-labelledby="deliveries-title" inert aria-hidden="true">
+      <h2 id="deliveries-title">DevOps deliveries</h2>
+      <div class="technical-story__content">
+        <table class="brief-table brief-table--deliveries" aria-labelledby="deliveries-title">
+          <thead>
+            <tr><th scope="col">Merged</th><th scope="col">Delivery</th><th scope="col">What it gave the team</th><th scope="col">PRs</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">2 Oct</th><td>Infrastructure fixes</td><td>Fuller database backups, health checks</td><td>#19</td></tr>
+            <tr><th scope="row">13 Oct</th><td>Service metrics</td><td>Prometheus metrics in eight services</td><td>#20</td></tr>
+            <tr><th scope="row">20 Oct</th><td>Request IDs, JSON logs</td><td>Requests traceable across services</td><td>#21</td></tr>
+            <tr><th scope="row">20–21 Oct</th><td>Prometheus, Grafana</td><td>Metrics collection and a dashboard</td><td>#23, #24</td></tr>
+            <tr><th scope="row">22 Oct</th><td>Alerting</td><td>Six alert rules with Alertmanager</td><td>#25</td></tr>
+            <tr><th scope="row">6 Nov</th><td>ELK stack</td><td>Service logs searchable in one place</td><td>#27</td></tr>
+            <tr><th scope="row">9 Nov</th><td>Log retention</td><td>Configurable, 7 days by default</td><td>#30</td></tr>
+            <tr><th scope="row">19 Nov</th><td>Shared-kernel, Makefile</td><td>Shared request-ID code, simple commands</td><td>#41, #49, #51</td></tr>
+          </tbody>
+        </table>
+        <p class="brief-slide__source">Sources: GitHub pull requests, README, DevOps work log</p>
+      </div>
+    </section>
+    <section class="slide technical-story deployment-slide" data-reveal-count="5" data-reveal-step="0" aria-labelledby="deployment-title" inert aria-hidden="true">
       <h2 id="deployment-title">How 7irafi runs in production</h2>
       <div class="technical-story__content">
         <div class="technical-story__cues">
@@ -3435,6 +3512,32 @@
         </svg>
       </div>
     </section>
+    <section class="slide technical-story brief-slide" data-reveal-count="3" data-reveal-step="0" aria-labelledby="lessons-title" inert aria-hidden="true">
+      <h2 id="lessons-title">Lessons learned</h2>
+      <div class="technical-story__content">
+        <div class="brief-lessons">
+          <section class="brief-lessons__group">
+            <h3>What worked</h3>
+            <ul>
+              <li>Each service had a clear owner, so we could work in parallel.</li>
+              <li>On 37 of 51 merged PRs, a teammate reviewed or merged the work.</li>
+              <li>Teammates requested changes in 4 reviews.</li>
+              <li>DevOps work was delivered in small steps.</li>
+            </ul>
+          </section>
+          <section class="brief-lessons__group" data-brief-reveal="2">
+            <h3>What I would change</h3>
+            <ul>
+              <li>Require a teammate’s review: 14 PRs were merged by their author without one.</li>
+              <li>Merge earlier: 12 of 51 PRs were merged on 21&nbsp;November.</li>
+              <li>Run tests automatically on every PR, because the repo has no CI workflow.</li>
+              <li>Give every open issue an owner and a deadline: 4&nbsp;are still open.</li>
+            </ul>
+          </section>
+        </div>
+        <p class="brief-slide__source">Sources: GitHub pull requests, human reviews and issues (1 December 2026); repository files</p>
+      </div>
+    </section>
     <section class="slide closing-slide closing-summary" data-reveal-count="3" data-reveal-step="0" aria-labelledby="challenges-title" inert aria-hidden="true">
       <h2 id="challenges-title">Challenges we faced</h2>
       <table class="closing-challenges" aria-labelledby="challenges-title">
@@ -3507,7 +3610,7 @@
   <nav class="slide-controls" aria-label="Presentation navigation">
     <button type="button" id="previous-slide" aria-label="Previous slide" disabled>‹</button>
     <label class="slide-controls__picker">
-      <span id="slide-number" aria-hidden="true">1 / 46</span>
+      <span id="slide-number" aria-hidden="true">1 / 54</span>
       <select id="slide-picker" aria-label="Go to slide"></select>
     </label>
     <button type="button" id="next-slide" aria-label="Next slide">›</button>

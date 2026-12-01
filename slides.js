@@ -237,7 +237,7 @@ const roleFlights = [
     ready: slide => slide.hasAttribute('data-team-focus') },
   ...[['.team-hamza', '.team__hamza', '.chat-slide'],
       ['.team-yasser', '.team__yasser', '.analytics-slide'],
-      ['.team-ismail', '.team__ismail', '.deployment-slide']].map(([team, label, next]) => {
+      ['.team-ismail', '.team__ismail', '.devops-role-slide']].map(([team, label, next]) => {
     const from = document.querySelector(team);
     const to = document.querySelector(next);
     return { from, label: from.querySelector(label), to, target: to.querySelector('.dev-tag'),
