@@ -264,6 +264,8 @@ next.addEventListener('click', () => moveSlide(1));
 
 document.addEventListener('keydown', event => {
   if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  // a focused slide picker would also react to the arrows: give them back to the deck
+  if (document.activeElement === slidePicker) slidePicker.blur();
 
   const vertical = event.key === 'ArrowUp' || event.key === 'ArrowDown';
   const horizontal = event.key === 'ArrowLeft' || event.key === 'ArrowRight';

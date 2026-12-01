@@ -1267,13 +1267,13 @@
         <div class="technical-story__cues">
           <p data-story-cue="1" class="technical-story__cue">The same jobs page supports three languages.</p>
           <p data-story-cue="2" class="technical-story__cue">French changes the interface labels while keeping the same job posts.</p>
-          <p data-story-cue="3" class="technical-story__cue">Arabic also switches the page to a right-to-left layout.</p>
-          <p data-story-cue="4" class="technical-story__cue">One language setting controls both translated labels and page direction.</p>
+          <p data-story-cue="3" class="technical-story__cue">Arabic sets <code>&lt;html dir="rtl"&gt;</code>: spacing is written as start/end, so the layout mirrors itself.</p>
+          <p data-story-cue="4" class="technical-story__cue">One signal picks the dictionary: every label looks up its key, like <code>nav.jobs</code>.</p>
           <p data-story-cue="5" class="technical-story__cue">We translate in the browser at runtime, so switching is instant.</p>
         </div>
         <div class="i18n-slide__story">
           <figure class="i18n-browser" aria-label="Illustration of the 7irafi Jobs page changing language">
-            <div class="i18n-browser__chrome" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div class="i18n-browser__chrome" aria-hidden="true"><span></span><span></span><span></span><code class="i18n-note i18n-note--dir">&lt;html dir="rtl"&gt;</code></div>
             <div class="i18n-browser__page" lang="en" dir="ltr">
               <header class="i18n-browser__nav">
                 <strong class="i18n-browser__brand" dir="ltr">7irafi</strong>
@@ -1317,15 +1317,18 @@
                     </div>
                   </li>
                 </ul>
+                <p class="i18n-note i18n-note--posts" dir="ltr">Job posts stay as written</p>
               </div>
             </div>
           </figure>
-          <div class="i18n-flow" role="group" aria-label="The Angular language signal updates both the translation dictionary and the document direction">
-            <div class="i18n-flow__signal">Language signal</div>
-            <div class="i18n-flow__outputs">
-              <div>Translation dictionary</div>
-              <div>Page direction <code>dir="rtl"</code></div>
+          <div class="i18n-flow" role="group" aria-label="The language signal picks one dictionary, and the nav.jobs key is read from it">
+            <div class="i18n-flow__signal">Language signal <strong>"ar"</strong></div>
+            <div class="i18n-flow__dicts">
+              <div class="i18n-flow__dict"><span>en.ts</span><code>'nav.jobs': 'Jobs'</code></div>
+              <div class="i18n-flow__dict"><span>fr.ts</span><code>'nav.jobs': 'Missions'</code></div>
+              <div class="i18n-flow__dict is-picked"><span>ar.ts</span><code>'nav.jobs': '<bdi dir="rtl">الأعمال</bdi>'</code></div>
             </div>
+            <div class="i18n-flow__result">Page shows <bdi dir="rtl" lang="ar">الأعمال</bdi></div>
           </div>
         </div>
         <div class="i18n-extra" aria-live="off">
