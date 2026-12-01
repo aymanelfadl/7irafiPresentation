@@ -2343,6 +2343,145 @@
         </g>
       </svg>
     </section>
+    <section class="slide technical-story stomp-slide" data-reveal-count="9" data-reveal-step="0" aria-labelledby="stomp-title" inert aria-hidden="true">
+      <h2 id="stomp-title">STOMP over WebSocket</h2>
+      <div class="technical-story__content">
+        <svg class="stomp-story" viewBox="0 0 1680 710" role="img" aria-labelledby="stomp-diagram-title stomp-diagram-desc">
+          <title id="stomp-diagram-title">How a chat message travels over STOMP</title>
+          <desc id="stomp-diagram-desc">Each browser opens its own WebSocket at /ws through Nginx to the Chat service. The upgrade returns HTTP 101. Over each socket, the browser sends STOMP CONNECT with its JWT, and Chat authenticates the session and returns CONNECTED. Both browsers subscribe to /user/queue/messages. When the sender sends a message to /app/chat, Chat saves it and delivers a MESSAGE frame to the recipient. Chat echoes the saved message to the sender so both browsers display the same stored message. WebSocket keeps the connection open in both directions so Chat can push updates immediately. STOMP defines the frames carried over that connection. In the example SEND frame, the destination header is /app/chat and the body contains the conversation ID and message text. Spring handles the /app prefix and dispatches /chat to the Chat service’s message handler.</desc>
+          <defs>
+            <marker id="stomp-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" orient="auto" markerUnits="userSpaceOnUse">
+              <path d="M0 0 10 5 0 10Z" class="stomp-story__signal"/>
+            </marker>
+          </defs>
+
+          <g class="stomp-story__scene stomp-story__sequence" data-show="1" data-show-until="5">
+            <g class="stomp-story__participants">
+              <rect x="47" y="35" width="356" height="96" rx="22" class="stomp-story__panel"/>
+              <text x="225" y="79" text-anchor="middle" class="stomp-story__name">Sender</text>
+              <text x="225" y="112" text-anchor="middle" class="stomp-story__caption">Browser</text>
+
+              <rect x="447" y="35" width="356" height="96" rx="22" class="stomp-story__panel"/>
+              <text x="625" y="79" text-anchor="middle" class="stomp-story__name">Recipient</text>
+              <text x="625" y="112" text-anchor="middle" class="stomp-story__caption">Browser</text>
+
+              <rect x="877" y="35" width="356" height="96" rx="22" class="stomp-story__panel"/>
+              <text x="1055" y="79" text-anchor="middle" class="stomp-story__name">Nginx</text>
+              <text x="1055" y="112" text-anchor="middle" class="stomp-story__caption">WebSocket proxy</text>
+
+              <rect x="1287" y="35" width="356" height="96" rx="22" class="stomp-story__panel stomp-story__service"/>
+              <text x="1465" y="79" text-anchor="middle" class="stomp-story__name">Chat service</text>
+              <text x="1465" y="112" text-anchor="middle" class="stomp-story__caption">Spring STOMP broker</text>
+            </g>
+
+            <g data-show="1">
+              <path d="M225 131V616M625 131V616M1055 131V594M1465 131V594" class="stomp-story__lifelines"/>
+              <path d="M233 192H1457" class="stomp-story__edge stomp-story__handshake"/>
+              <text x="840" y="175" text-anchor="middle" class="stomp-story__caption">WebSocket upgrade <tspan class="stomp-story__code">/ws</tspan></text>
+              <text x="1260" y="175" text-anchor="middle" class="stomp-story__caption">One socket per browser</text>
+              <circle r="7" class="stomp-story__packet" data-stomp-move="1" style="offset-path: path('M233 192H1457')"/>
+              <g class="stomp-story__reply">
+                <path d="M1457 242H233" class="stomp-story__edge stomp-story__handshake"/>
+                <text x="840" y="225" text-anchor="middle" class="stomp-story__caption">101 Switching Protocols</text>
+                <circle r="7" class="stomp-story__packet stomp-story__return" data-stomp-move="1" style="offset-path: path('M1457 242H233')"/>
+              </g>
+            </g>
+
+            <g data-show="2">
+              <path d="M233 312H1457" class="stomp-story__edge"/>
+              <text x="840" y="295" text-anchor="middle" class="stomp-story__code">CONNECT<tspan dx="11" class="stomp-story__caption">with JWT</tspan></text>
+              <text x="1260" y="295" text-anchor="middle" class="stomp-story__caption">Validates JWT</text>
+              <circle r="7" class="stomp-story__packet" data-stomp-move="2" style="offset-path: path('M233 312H1457')"/>
+              <g class="stomp-story__reply">
+                <path d="M1457 362H233" class="stomp-story__edge"/>
+                <text x="840" y="345" text-anchor="middle" class="stomp-story__code">CONNECTED</text>
+                <circle r="7" class="stomp-story__packet stomp-story__return" data-stomp-move="2" style="offset-path: path('M1457 362H233')"/>
+              </g>
+            </g>
+
+            <g data-show="3">
+              <path d="M233 428H1457" class="stomp-story__edge"/>
+              <path d="M633 445H1457" class="stomp-story__edge"/>
+              <text x="840" y="411" text-anchor="middle" class="stomp-story__code">SUBSCRIBE</text>
+              <text x="1260" y="411" text-anchor="middle" class="stomp-story__code">/user/queue/messages</text>
+              <circle r="7" class="stomp-story__packet" data-stomp-move="3" style="offset-path: path('M233 428H1457')"/>
+              <circle r="7" class="stomp-story__packet stomp-story__staggered" data-stomp-move="3" style="offset-path: path('M633 445H1457')"/>
+            </g>
+
+            <g data-show="4">
+              <path d="M233 510H1457" class="stomp-story__edge"/>
+              <text x="840" y="493" text-anchor="middle" class="stomp-story__code">SEND<tspan dx="11">/app/chat</tspan></text>
+              <text x="1260" y="493" text-anchor="middle" class="stomp-story__caption">Saves the message</text>
+              <circle r="7" class="stomp-story__packet" data-stomp-move="4" style="offset-path: path('M233 510H1457')"/>
+            </g>
+
+            <g data-show="5">
+              <path d="M1457 572H633" class="stomp-story__edge"/>
+              <path d="M1457 589H233" class="stomp-story__edge"/>
+              <text x="840" y="555" text-anchor="middle" class="stomp-story__code">MESSAGE</text>
+              <text x="1260" y="555" text-anchor="middle" class="stomp-story__caption">Per-user queues</text>
+              <circle r="7" class="stomp-story__packet" data-stomp-move="5" style="offset-path: path('M1457 572H633')"/>
+              <circle r="7" class="stomp-story__packet stomp-story__staggered" data-stomp-move="5" style="offset-path: path('M1457 589H233')"/>
+              <g class="stomp-story__arrival">
+                <rect x="447" y="617" width="356" height="62" rx="15" class="stomp-story__bubble"/>
+                <text x="625" y="657" text-anchor="middle" class="stomp-story__bubble-text">I’m on my way.</text>
+              </g>
+              <g class="stomp-story__arrival stomp-story__staggered">
+                <rect x="47" y="617" width="356" height="62" rx="15" class="stomp-story__bubble"/>
+                <text x="225" y="657" text-anchor="middle" class="stomp-story__bubble-text">I’m on my way.</text>
+              </g>
+            </g>
+          </g>
+
+          <g class="stomp-story__scene" data-show="6" data-show-until="6">
+            <text x="840" y="128" text-anchor="middle" class="stomp-story__layer-title">WebSocket</text>
+            <text x="840" y="176" text-anchor="middle" class="stomp-story__caption">A persistent, two-way connection</text>
+
+            <rect x="65" y="265" width="290" height="160" rx="24" class="stomp-story__panel"/>
+            <path d="M190 304h40v30h-40zM190 313h40" class="stomp-story__device"/>
+            <text x="210" y="382" text-anchor="middle" class="stomp-story__name">Browser</text>
+
+            <rect x="1325" y="265" width="290" height="160" rx="24" class="stomp-story__panel stomp-story__service"/>
+            <path d="M1451 300h38v13h-38zM1451 323h38v13h-38zM1458 306h2m-2 23h2" class="stomp-story__device"/>
+            <text x="1470" y="382" text-anchor="middle" class="stomp-story__name">Chat service</text>
+
+            <rect x="375" y="265" width="930" height="160" rx="24" class="stomp-story__connection"/>
+            <path d="M407 313H1273" class="stomp-story__edge"/>
+            <path d="M1273 377H407" class="stomp-story__edge"/>
+            <text x="840" y="475" text-anchor="middle" class="stomp-story__caption">Chat pushes new messages as they arrive</text>
+
+            <circle r="8" class="stomp-story__packet" data-stomp-move="6" style="offset-path: path('M407 313H1273')"/>
+            <circle r="8" class="stomp-story__packet stomp-story__staggered" data-stomp-move="6" style="offset-path: path('M1273 377H407')"/>
+          </g>
+
+          <g class="stomp-story__scene" data-show="7">
+            <text x="840" y="128" text-anchor="middle" class="stomp-story__layer-title">STOMP</text>
+            <text x="840" y="176" text-anchor="middle" class="stomp-story__caption">A messaging protocol carried over WebSocket</text>
+
+            <g class="stomp-story__frame">
+              <rect x="420" y="231" width="840" height="349" rx="24" class="stomp-story__panel"/>
+              <rect x="440" y="335" width="800" height="82" rx="12" class="stomp-story__service" data-show="8"/>
+              <path d="M456 322H1224M456 430H1224" class="stomp-story__divider"/>
+              <text x="460" y="289" class="stomp-story__caption">Command</text>
+              <text x="650" y="289" class="stomp-story__code">SEND</text>
+              <text x="460" y="385" class="stomp-story__caption">Header</text>
+              <text x="650" y="385" class="stomp-story__code">destination:/app/chat</text>
+              <text x="460" y="469" class="stomp-story__caption">Body</text>
+              <text x="460" y="514" class="stomp-story__code">{ "conversationId": "de08da00-2c44-499f-8dfd-384b8f465006",</text>
+              <text x="484" y="545" class="stomp-story__code">"text": "I’m on my way." }</text>
+            </g>
+
+            <g class="stomp-story__handler" data-show="8">
+              <path d="M925 376H1134" class="stomp-story__edge"/>
+              <rect x="1155" y="298" width="465" height="156" rx="24" class="stomp-story__panel stomp-story__service"/>
+              <text x="1387.5" y="363" text-anchor="middle" class="stomp-story__name">Chat service</text>
+              <text x="1387.5" y="407" text-anchor="middle" class="stomp-story__code">@MessageMapping("/chat")</text>
+              <circle r="7" class="stomp-story__packet" data-stomp-move="8" style="offset-path: path('M925 376H1134')"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+    </section>
     <section class="slide rating-slide" data-reveal-count="7" data-reveal-step="0" aria-labelledby="rating-title" inert aria-hidden="true">
       <h2 id="rating-title">How ratings work</h2>
       <svg class="rating-story" viewBox="0 0 1680 710" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="rating-diagram-title rating-diagram-desc">
@@ -3296,12 +3435,79 @@
         </svg>
       </div>
     </section>
+    <section class="slide closing-slide closing-summary" data-reveal-count="3" data-reveal-step="0" aria-labelledby="challenges-title" inert aria-hidden="true">
+      <h2 id="challenges-title">Challenges we faced</h2>
+      <table class="closing-challenges" aria-labelledby="challenges-title">
+        <thead>
+          <tr>
+            <th scope="col">Challenge</th>
+            <th scope="col">How we handled it</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-show="0">
+            <th scope="row">
+              <strong>Service startup</strong>
+              <span>Services could start before Kafka topics were ready.</span>
+            </th>
+            <td>
+              <strong>Wait for Kafka topics</strong>
+              <span>Check that the required topics exist before dependent services start.</span>
+            </td>
+          </tr>
+          <tr data-show="1">
+            <th scope="row">
+              <strong>Reliable Kafka events</strong>
+              <span>A database write can succeed before its event is published.</span>
+            </th>
+            <td>
+              <strong>Transactional outbox</strong>
+              <span>Save the change and its event in one transaction, then publish from the outbox.</span>
+            </td>
+          </tr>
+          <tr data-show="2">
+            <th scope="row">
+              <strong>Missed notifications</strong>
+              <span>A disconnected browser can miss a live update.</span>
+            </th>
+            <td>
+              <strong>Catch up on reconnect</strong>
+              <span>Store the alert and reload the inbox when the browser reconnects.</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+    <section class="slide closing-slide closing-summary" data-reveal-count="3" data-reveal-step="0" aria-labelledby="future-title" inert aria-hidden="true">
+      <h2 id="future-title">What we could add</h2>
+      <ul class="closing-features" role="list">
+        <li data-show="0">
+          <h3>Verified professionals</h3>
+          <p>Check identity and trade credentials, then show verified profiles in the directory.</p>
+        </li>
+        <li data-show="1">
+          <h3>Booking calendar</h3>
+          <p>Let clients and professionals agree on a time based on availability.</p>
+        </li>
+        <li data-show="2">
+          <h3>In-app payments</h3>
+          <p>Pay for completed jobs and get a receipt in 7irafi.</p>
+        </li>
+      </ul>
+    </section>
+    <section class="slide closing-slide closing-thanks" aria-labelledby="thanks-title" inert aria-hidden="true">
+      <div class="closing-thanks__content">
+        <img class="opening__logo" src="assets/7irafi.svg" width="2008" height="724" alt="7irafi">
+        <h2 id="thanks-title">Thank you for your time.</h2>
+        <p>We’re happy to take your questions.</p>
+      </div>
+    </section>
   </main>
   </div>
   <nav class="slide-controls" aria-label="Presentation navigation">
     <button type="button" id="previous-slide" aria-label="Previous slide" disabled>‹</button>
     <label class="slide-controls__picker">
-      <span id="slide-number" aria-hidden="true">1 / 37</span>
+      <span id="slide-number" aria-hidden="true">1 / 46</span>
       <select id="slide-picker" aria-label="Go to slide"></select>
     </label>
     <button type="button" id="next-slide" aria-label="Next slide">›</button>
