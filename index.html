@@ -131,10 +131,10 @@
         <h2 class="team__title" id="team-title">The team</h2>
         <p class="team__intro">Meet the team</p>
         <ul class="team__members" role="list">
-          <li class="team__member" style="--portrait-offset: -15px">
+          <li class="team__member" data-focus style="--portrait-offset: -15px">
             <div class="team__lineup-label">
               <h3>Youssef Rachidi</h3>
-              <p>Product Owner<br> &amp; Developer</p>
+              <p><span class="team__po team__role-lit">Product Owner</span><br> &amp; Developer</p>
             </div>
             <div class="team__portrait">
               <img src="assets/team/yrachidi.jpeg" width="1280" height="1280" alt="">
@@ -233,6 +233,81 @@
         </ol>
       </div>
     </section>
+    <!-- Handoff to the Tech Lead: the team grid again, then everyone fades except Hamza.
+         The next press flies "Tech Lead" onto the Technology stack slide. -->
+<section class="slide team team-handoff" data-team-mode="grid" data-reveal-count="2" data-reveal-step="0" aria-labelledby="team-handoff-title" inert aria-hidden="true">
+      <div class="team__content">
+        <h2 class="team__title" id="team-handoff-title">The team</h2>
+        <p class="team__intro">Meet the team</p>
+        <ul class="team__members" role="list">
+          <li class="team__member" data-team-state="tile" style="--portrait-offset: -15px">
+            <div class="team__lineup-label">
+              <h3>Youssef Rachidi</h3>
+              <p><span class="team__po-back">Product Owner</span><br> &amp; Developer</p>
+            </div>
+            <div class="team__portrait">
+              <img src="assets/team/yrachidi.jpeg" width="1280" height="1280" alt="">
+            </div>
+            <div class="team__spotlight">
+              <h3>Youssef Rachidi</h3>
+              <p>Product Owner &amp; Developer</p>
+            </div>
+          </li>
+          <li class="team__member" data-team-state="tile" style="--portrait-offset: -3px">
+            <div class="team__lineup-label">
+              <h3>Ayman Elfadl</h3>
+              <p>Developer</p>
+            </div>
+            <div class="team__portrait">
+              <img src="assets/team/aelfadl.jpg" width="1280" height="1280" alt="">
+            </div>
+            <div class="team__spotlight">
+              <h3>Ayman Elfadl</h3>
+              <p>Developer</p>
+            </div>
+          </li>
+          <li class="team__member" data-team-state="tile" data-focus style="--portrait-offset: -8px">
+            <div class="team__lineup-label">
+              <h3>Hamza Boutaleb</h3>
+              <p><span class="team__tl team__role-lit">Tech Lead</span><br> &amp; Developer</p>
+            </div>
+            <div class="team__portrait">
+              <img src="assets/team/hboutale.jpg" width="800" height="800" alt="">
+            </div>
+            <div class="team__spotlight">
+              <h3>Hamza Boutaleb</h3>
+              <p>Tech Lead &amp; Developer</p>
+            </div>
+          </li>
+          <li class="team__member" data-team-state="tile" style="--portrait-offset: -15px">
+            <div class="team__lineup-label">
+              <h3>Yasser Khoussi</h3>
+              <p>Developer</p>
+            </div>
+            <div class="team__portrait">
+              <img src="assets/team/ykhoussi.jpg" width="1280" height="1280" alt="">
+            </div>
+            <div class="team__spotlight">
+              <h3>Yasser Khoussi</h3>
+              <p>Developer</p>
+            </div>
+          </li>
+          <li class="team__member" data-team-state="tile" style="--portrait-offset: -18px">
+            <div class="team__lineup-label">
+              <h3>Ismail Taha</h3>
+              <p>Project Manager<br> &amp; Developer</p>
+            </div>
+            <div class="team__portrait">
+              <img src="assets/team/isallali.jpg" width="1280" height="1280" alt="">
+            </div>
+            <div class="team__spotlight">
+              <h3>Ismail Taha</h3>
+              <p>Project Manager &amp; Developer</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
     <section class="slide technology" data-reveal-step="0" aria-labelledby="technology-title" inert aria-hidden="true">
       <!-- Open with "Technologies we used." Then start each chapter with its mark alone.
            The next press raises it and reveals the first
@@ -244,7 +319,7 @@
            On the completed grid: "Now let's see how these pieces connect." -->
       <div class="technology__content">
         <h2 class="technology__title" id="technology-title">Technology stack</h2>
-        <p class="technology__intro">Technologies we used</p>
+        <p class="technology__intro"><span class="technology__lead">Tech Lead</span><span class="technology__intro-text">Technologies we used</span></p>
         <section class="technology__chapter" aria-label="Angular">
           <div class="technology__logo">
             <img src="assets/technology/angular.svg" width="272" height="272" alt="Angular">

@@ -38,7 +38,9 @@ const i18nPage = document.querySelector('.i18n-browser__page');
 const i18nSlide = i18nPage.closest('.slide');
 const teamSlide = document.querySelector('.team');
 const teamMembers = teamSlide.querySelectorAll('.team__member');
-teamSlide.dataset.revealCount = String(1 + 2 * teamMembers.length);
+// one spotlight + one grid step per member, then a last step that focuses on the Product Owner
+const teamFocusStep = 1 + 2 * teamMembers.length;
+teamSlide.dataset.revealCount = String(teamFocusStep + 1);
 const technologySlide = document.querySelector('.technology');
 const technologyChapters = [...technologySlide.querySelectorAll('.technology__chapter')].map(chapter => ({
   chapter,
@@ -90,6 +92,10 @@ function updateLanguageIllustration(slide, step) {
 
 function updateTeam(slide, step, animateReveal) {
   if (slide !== teamSlide) return;
+
+  // the last step keeps the full grid and fades everyone but the Product Owner
+  slide.toggleAttribute('data-team-focus', step === teamFocusStep);
+  if (step === teamFocusStep) step -= 1;
 
   const memberIndex = Math.floor((step - 1) / 2);
   const showGrid = step > 0 && step % 2 === 0;
@@ -191,6 +197,7 @@ function updateNavigation(animateReveal = false) {
   slidePicker.value = String(currentSlide);
   updatePreparationStory(slide, step);
   updateProblem(slide, step);
+  updateTeamHandoff(slide, step);
   updateShownParts(slide, step);
   updateLanguageIllustration(slide, step);
   updateTeam(slide, step, animateReveal);
@@ -221,10 +228,62 @@ function moveSlide(direction, skipReveals = false) {
   showSlide(currentSlide + direction, direction > 0 || skipReveals ? 'first' : 'last');
 }
 
+const teamHandoff = document.querySelector('.team-handoff');
+const technologyLead = technologySlide.querySelector('.technology__lead');
+
+// Role labels that fly from a team card into the next slide when you press → on the focus step.
+// slide 8 → 9 runs the other way: the PO title flies back down onto my card in the team grid.
+const roleFlights = [
+  { from: teamSlide, label: teamSlide.querySelector('.team__po'),
+    to: document.querySelector('.po-role'), target: document.querySelector('.po-role__title'), arriving: 'po-arriving',
+    ready: slide => slide.hasAttribute('data-team-focus') },
+  { from: document.querySelector('.po-role'), label: document.querySelector('.po-role__title'),
+    to: teamHandoff, target: teamHandoff.querySelector('.team__po-back'), arriving: 'po-returning',
+    ready: () => true },
+  { from: teamHandoff, label: teamHandoff.querySelector('.team__tl'),
+    to: technologySlide, target: technologyLead, arriving: 'tl-arriving',
+    ready: slide => slide.hasAttribute('data-team-focus') },
+];
+
+// slide 9: the full team, then everyone fades except the Tech Lead
+function updateTeamHandoff(slide, step) {
+  if (slide === teamHandoff) slide.toggleAttribute('data-team-focus', step === 1);
+}
+
+// move the target so it starts exactly on the label, then let it glide to its own place
+function flyRoleLabel(flight, from) {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const { label, target, to: slide, arriving } = flight;
+  const to = target.getBoundingClientRect();
+  const zoom = to.width / target.offsetWidth;
+  const scale = from.height / to.height;
+  const x = (from.left - to.left) / zoom;
+  const y = (from.top - to.top) / zoom;
+
+  slide.classList.add(arriving);
+  target.style.transition = 'none';
+  target.style.transformOrigin = '0 0';
+  target.style.transform = `translate(${x}px, ${y}px) scale(${scale})`;
+  target.getBoundingClientRect();
+  target.style.transition = 'transform 800ms cubic-bezier(.77, 0, .175, 1)';
+  target.style.transform = '';
+  setTimeout(() => {
+    slide.classList.remove(arriving);
+    target.style.transition = '';
+    target.style.transformOrigin = '';
+  }, 800);
+}
+
 // switch to another slide, starting at its first or last step
 function showSlide(destination, startAt) {
   const outgoing = slides[currentSlide];
   if (destination < 0 || destination >= slides.length || destination === currentSlide) return;
+
+  // measure the role label before the team slide hides
+  const flight = roleFlights.find(f =>
+    f.from === outgoing && f.to === slides[destination] && f.ready(outgoing));
+  const flightStart = flight?.label.getBoundingClientRect();
 
   if (outgoing.contains(document.activeElement)) {
     (destination === slides.length - 1 ? previous : next).focus();
@@ -241,6 +300,7 @@ function showSlide(destination, startAt) {
   incoming.inert = false;
   incoming.removeAttribute('aria-hidden');
   updateNavigation();
+  if (flight) flyRoleLabel(flight, flightStart);
 }
 
 // fill the slide picker with "number · title" for every slide

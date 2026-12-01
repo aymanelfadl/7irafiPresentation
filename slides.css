@@ -4573,3 +4573,85 @@ img.product__capture,
 .posting-slide.active :is(.product__copy, .product__capture) {
   animation: none;
 }
+
+/* Team slides, focus step: everyone fades back except one person, whose role lights up
+   (Product Owner on slide 7, Tech Lead on slide 9). */
+.team__member,
+.team__role-lit {
+  transition: opacity 500ms ease, color 500ms ease, background-color 500ms ease;
+}
+
+.team[data-team-focus] .team__member:not([data-focus]) {
+  opacity: .25;
+}
+
+.team[data-team-focus] .team__role-lit {
+  padding: 2px 10px;
+  border-radius: 8px;
+  background: #7fe0d9;
+  color: var(--deep-teal);
+  font-weight: 700;
+}
+
+/* Slide 8 arriving from the team spotlight: only the flying title shows, the rest fades in after. */
+.po-role__intro {
+  transition: opacity 400ms ease;
+}
+
+.po-role.po-arriving .po-role__intro {
+  opacity: 0;
+  transition: none;
+}
+
+/* Technology intro: the "Tech Lead" tag sits above "Technologies we used". */
+.technology .technology__intro {
+  align-content: center;
+  row-gap: var(--space-lg);
+}
+
+.technology__lead {
+  justify-self: center;
+  padding: 6px 22px;
+  border-radius: 12px;
+  background: #7fe0d9;
+  color: var(--deep-teal);
+  font-size: 40px;
+  font-weight: 700;
+  letter-spacing: -.01em;
+}
+
+.technology__intro-text {
+  transition: opacity 400ms ease;
+}
+
+.technology.tl-arriving .technology__intro-text {
+  opacity: 0;
+  transition: none;
+}
+
+/* during the flight the intro must be visible at once, or the label would start invisible */
+.technology.active.tl-arriving[data-stack-mode="intro"] .technology__intro {
+  visibility: visible;
+  opacity: 1;
+  transition: none;
+}
+
+/* Slide 9 arriving from the PO slide: my card first, then the rest of the team fades in around it. */
+.team-handoff .team__member:not([data-focus]) {
+  transition: opacity 500ms ease 0s;
+}
+
+.team-handoff.po-returning :is(.team__title, .team__member:not(:first-child)),
+.team-handoff.po-returning .team__member:first-child :is(.team__portrait, h3) {
+  opacity: 0;
+  transition: none;
+}
+
+.team-handoff :is(.team__title, .team__portrait, h3) {
+  transition: opacity 500ms ease;
+}
+
+/* the landing spot for the returning PO title must be a box, or it can't be moved */
+.team__po-back {
+  display: inline-block;
+}
