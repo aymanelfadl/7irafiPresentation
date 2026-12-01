@@ -4531,3 +4531,45 @@ img.product__capture,
     transition-delay: 400ms;
   }
 }
+
+/* Slide 3 steps 0-3: the client journey big in the centre, then it shrinks into the top bar. */
+.posting-slide .journey {
+  transform-origin: center top;
+  transition: transform 600ms cubic-bezier(.77, 0, .175, 1);
+}
+
+.posting-slide .journey li {
+  transition: opacity 400ms ease, background-color 400ms ease, color 400ms ease, border-color 400ms ease;
+}
+
+.posting-slide :is(.product__copy, .product__capture) {
+  transition: opacity 500ms ease 350ms, visibility 0s linear 350ms;
+}
+
+@media screen {
+  .posting-slide:is([data-reveal-step="0"], [data-reveal-step="1"], [data-reveal-step="2"], [data-reveal-step="3"]) .journey {
+    transform: translate(-50%, 420px) scale(2.6);
+  }
+
+  /* no stage is lit while the whole journey is shown */
+  .posting-slide:is([data-reveal-step="0"], [data-reveal-step="1"], [data-reveal-step="2"], [data-reveal-step="3"]) .journey li[aria-current] {
+    border-color: #ffffff33;
+    background: none;
+    color: var(--mint);
+  }
+
+  .posting-slide:is([data-reveal-step="0"], [data-reveal-step="1"], [data-reveal-step="2"], [data-reveal-step="3"]) .journey li {
+    color: var(--mint);
+  }
+
+  .posting-slide:is([data-reveal-step="0"], [data-reveal-step="1"], [data-reveal-step="2"], [data-reveal-step="3"]) :is(.product__copy, .product__capture) {
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 200ms ease, visibility 0s linear 200ms;
+  }
+}
+
+/* the usual entry animation would show the form during the journey intro */
+.posting-slide.active :is(.product__copy, .product__capture) {
+  animation: none;
+}

@@ -51,19 +51,20 @@
         </li>
       </ol>
     </section>
-    <section class="slide product" data-reveal-count="4" aria-labelledby="posting-title" inert aria-hidden="true">
-      <ol class="journey" aria-label="Client journey"><li aria-current="step">Post</li><li>Choose</li><li>Talk</li><li>Review</li></ol>
+    <section class="slide product posting-slide" data-reveal-count="8" aria-labelledby="posting-title" inert aria-hidden="true">
+      <!-- Steps 0-3: the journey appears big in the centre, one stage per arrow. Step 4: it shrinks to the top and "Post a job" arrives. -->
+      <ol class="journey" aria-label="Client journey"><li aria-current="step" data-show="0">Post</li><li data-show="1">Choose</li><li data-show="2">Talk</li><li data-show="3">Review</li></ol>
       <div class="product__copy">
         <h2 id="posting-title">Post a job.</h2>
         <p>Any job works the same way. Here, Nadia's power keeps cutting out.</p>
-        <p class="product__check" data-show="2">✓ Your budget</p>
+        <p class="product__check" data-show="6">✓ Your budget</p>
       </div>
       <div class="product__capture capture">
         <img src="assets/product/post-job.webp" width="1476" height="1308"
              alt="A 7irafi job form for an apartment power cut, with Electrician, 350 MAD, and Casablanca selected.">
-        <span class="capture__spot" data-show="1" data-show-until="1" style="left: 3.8%; top: 60.8%; width: 45.8%; height: 7.9%"></span>
-        <span class="capture__spot" data-show="2" data-show-until="2" style="left: 51.2%; top: 60.8%; width: 45.8%; height: 7.9%"></span>
-        <span class="capture__spot" data-show="3" data-show-until="3" style="left: 3.8%; top: 89.6%; width: 45.8%; height: 7.9%"></span>
+        <span class="capture__spot" data-show="5" data-show-until="5" style="left: 3.8%; top: 60.8%; width: 45.8%; height: 7.9%"></span>
+        <span class="capture__spot" data-show="6" data-show-until="6" style="left: 51.2%; top: 60.8%; width: 45.8%; height: 7.9%"></span>
+        <span class="capture__spot" data-show="7" data-show-until="7" style="left: 3.8%; top: 89.6%; width: 45.8%; height: 7.9%"></span>
       </div>
     </section>
     <section class="slide applicants" data-reveal-count="4" aria-labelledby="applicants-title" inert aria-hidden="true">
