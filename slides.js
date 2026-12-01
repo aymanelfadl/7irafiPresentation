@@ -146,9 +146,23 @@ function updateJwt(slide, step) {
   }
 }
 
+function updatePreparationStory(slide, step) {
+  if (!slide.hasAttribute('data-prep-slide')) return;
+
+  for (const part of slide.querySelectorAll('[data-prep-step]')) {
+    const first = Number(part.dataset.prepStep);
+    const last = Number(part.dataset.prepUntil ?? Infinity);
+    const visible = step >= first && step <= last;
+    part.toggleAttribute('data-prep-visible', visible);
+    part.setAttribute('aria-hidden', String(!visible));
+  }
+}
+
 function updateNavigation(animateReveal = false) {
   const slide = slides[currentSlide];
   const step = currentReveal(slide);
+  slideNumber.textContent = `${currentSlide + 1} / ${slides.length}`;
+  updatePreparationStory(slide, step);
   updateLanguageIllustration(slide, step);
   updateTeam(slide, step, animateReveal);
   updateTechnologyStack(slide, step, animateReveal);
@@ -191,7 +205,6 @@ function moveSlide(direction) {
   incoming.classList.add('active');
   incoming.inert = false;
   incoming.removeAttribute('aria-hidden');
-  slideNumber.textContent = `${currentSlide + 1} / ${slides.length}`;
   updateNavigation();
 }
 
@@ -206,3 +219,5 @@ document.addEventListener('keydown', event => {
     moveSlide(event.key === 'ArrowRight' ? 1 : -1);
   }
 });
+
+updateNavigation();

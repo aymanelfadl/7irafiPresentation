@@ -1925,11 +1925,12 @@ img.product__capture,
   }
 
   .lifecycle-slide.active[data-reveal-step="2"] .lifecycle-story__traveller--publish,
-  .lifecycle-slide.active[data-reveal-step="3"] .lifecycle-story__traveller--consume {
+  .lifecycle-slide.active[data-reveal-step="3"] .lifecycle-story__traveller--ack,
+  .lifecycle-slide.active[data-reveal-step="4"] .lifecycle-story__traveller--consume {
     animation: gateway-travel 630ms ease-in-out both;
   }
 
-  .lifecycle-slide.active[data-reveal-step="3"] .lifecycle-story__applied {
+  .lifecycle-slide.active[data-reveal-step="4"] .lifecycle-story__applied {
     animation: gateway-emerge 190ms 560ms ease-out both;
   }
 }
@@ -3680,4 +3681,90 @@ img.product__capture,
   .auth-slide.active[data-reveal-step="7"] [data-auth-sub="7"] .auth-story__runner {
     animation: gateway-travel 1500ms calc(350ms + var(--auth-delay, 0ms)) ease-in-out both;
   }
+}
+
+/* Job and application workflows reuse the existing technical slide theme. */
+.prep-story {
+  display: block;
+  width: 100%;
+  height: 100%;
+  place-self: center;
+}
+
+.prep-story text {
+  fill: var(--mint);
+  font-family: var(--deck-font);
+  font-size: var(--type-label);
+  font-weight: 600;
+}
+
+.prep-story .prep-story__title {
+  font-size: var(--type-body);
+  font-weight: 650;
+}
+
+.prep-story .prep-story__secondary { fill: var(--section-secondary); }
+.prep-story .prep-story__small { font-size: 22px; }
+.prep-story .prep-story__mono { font: 25px var(--deck-mono); }
+.prep-story .prep-story__event-text { fill: var(--technical-event); }
+
+.prep-story__panel {
+  fill: var(--section-panel);
+  stroke: var(--section-border);
+  stroke-width: 1.5;
+}
+
+.prep-story__focus {
+  fill: var(--technical-focus);
+  stroke: var(--section-border);
+  stroke-width: 2;
+}
+
+.prep-story__success { fill: #176c68; }
+.prep-story__neutral { fill: #0a4948; stroke: var(--section-border); stroke-width: 1.5; }
+.prep-story__event-panel { fill: #603e45; stroke: #a57880; stroke-width: 1.5; }
+.prep-story__edge { fill: none; stroke: var(--technical-link); stroke-width: 3; }
+.prep-story__rule { fill: none; stroke: var(--technical-link); stroke-width: 2; }
+.prep-story__event-rule { stroke: var(--technical-event); stroke-dasharray: 8 7; }
+.prep-story__check { fill: var(--section-secondary); }
+.prep-story .prep-story__check-text { fill: var(--deep-teal); font-size: 24px; }
+
+.prep-story__traveller {
+  fill: var(--technical-link);
+  opacity: 0;
+  offset-rotate: 0deg;
+}
+
+.lifecycle-story .prep-lifecycle__small { font-size: 23px; }
+.lifecycle-story .prep-lifecycle__topic { fill: var(--technical-event); font: 26px var(--deck-mono); }
+
+@media screen {
+  [data-prep-slide] [data-prep-step] {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  [data-prep-slide] [data-prep-step][data-prep-visible] {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  [data-prep-slide] [data-prep-step] {
+    transition: opacity 350ms ease, visibility 350ms;
+  }
+
+  .prep-slide.active[data-reveal-step="1"] [data-prep-step="1"] .prep-story__traveller,
+  .prep-slide.active[data-reveal-step="2"] [data-prep-step="2"] .prep-story__traveller,
+  .prep-slide.active[data-reveal-step="3"] [data-prep-step="3"] .prep-story__traveller,
+  .prep-slide.active[data-reveal-step="4"] [data-prep-step="4"] .prep-story__traveller {
+    animation: gateway-travel 850ms var(--technical-opening-wait, 0ms) ease-in-out both;
+  }
+}
+
+@media print {
+  [data-prep-slide] [data-prep-until] { display: none; }
+  .prep-slide .technical-story__cue { display: none; }
+  .prep-slide .technical-story__cue:last-child { display: block; }
 }
