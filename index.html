@@ -1149,6 +1149,71 @@
         </svg>
       </div>
     </section>
+    <section class="slide technical-story ownership-slide prep-slide creation-slide" data-prep-slide data-reveal-count="5" data-reveal-step="0" aria-labelledby="creation-title" inert aria-hidden="true">
+      <!-- JobService.create and OutboxEventWriter.recordJobEvent commit the job and two
+           destination snapshots in one transaction. The relay runs independently.
+           Sources: backend/job-service/.../service/JobService.java and OutboxEventWriter.java. -->
+      <h2 id="creation-title">Creating a job</h2>
+      <div class="technical-story__content">
+        <div class="technical-story__cues">
+          <p data-story-cue="1" class="technical-story__cue">Angular checks the form before sending the job request.</p>
+          <p data-story-cue="2" class="technical-story__cue">Jobs validates the request and checks that the skill and city are active.</p>
+          <p data-story-cue="3" class="technical-story__cue">One database transaction saves the Open job and both event snapshots.</p>
+          <p data-story-cue="4" class="technical-story__cue">The response returns the job ID. Photo uploads can now use that ID.</p>
+        </div>
+        <svg class="prep-story" viewBox="0 0 1680 700" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="creation-diagram-title creation-diagram-desc">
+          <title id="creation-diagram-title">Job creation, validation, and the transactional outbox</title>
+          <desc id="creation-diagram-desc">The Angular form sends a request through the gateway. Jobs checks the request, skill, and city. It commits the Open job with two outbox snapshots for jobs.lifecycle and analytics.events. The browser receives the job ID before uploading photos. Kafka consumers run independently of the HTTP response.</desc>
+          <defs>
+            <marker id="creation-request-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 10 5 0 10z" fill="var(--technical-link)"/></marker>
+          </defs>
+          <g data-prep-step="1">
+            <rect x="30" y="208" width="390" height="300" rx="16" class="prep-story__panel"/>
+            <text x="64" y="262" class="prep-story__title">Angular form</text>
+            <text x="64" y="313">Power keeps cutting out</text>
+            <text x="64" y="352" class="prep-story__secondary">Electrician, Casablanca</text>
+            <text x="64" y="391" class="prep-story__secondary">Budget: 350 MAD</text>
+            <rect x="64" y="430" width="220" height="48" rx="10" class="prep-story__success"/>
+            <text x="174" y="462" text-anchor="middle">Form valid</text>
+          </g>
+          <g data-prep-step="2">
+            <path d="M428 339H663" class="prep-story__edge" marker-end="url(#creation-request-arrow)"/>
+            <circle r="8" class="prep-story__traveller" style="offset-path:path('M428 339H663')"/>
+            <text x="546" y="309" text-anchor="middle" class="prep-story__small">POST /jobs</text>
+            <text x="546" y="376" text-anchor="middle" class="prep-story__small prep-story__secondary">via Gateway</text>
+            <rect x="671" y="229" width="310" height="245" rx="16" class="prep-story__focus"/>
+            <text x="826" y="286" text-anchor="middle" class="prep-story__title">Jobs service</text>
+            <text x="826" y="344" text-anchor="middle">Request validation</text>
+            <text x="826" y="385" text-anchor="middle">Active skill and city</text>
+            <text x="826" y="428" text-anchor="middle" class="prep-story__small prep-story__secondary">Trusted client ID</text>
+          </g>
+          <g data-prep-step="3">
+            <path d="M989 339H1212" class="prep-story__edge" marker-end="url(#creation-request-arrow)"/>
+            <circle r="8" class="prep-story__traveller" style="offset-path:path('M989 339H1212')"/>
+            <text x="1101" y="309" text-anchor="middle" class="prep-story__small">Save and flush</text>
+            <rect x="1220" y="108" width="430" height="464" rx="16" class="prep-story__panel"/>
+            <text x="1252" y="162" class="prep-story__title">PostgreSQL</text>
+            <rect x="1252" y="188" width="366" height="80" rx="12" class="prep-story__success"/>
+            <text x="1276" y="216" class="prep-story__small">Job record</text>
+            <text x="1276" y="255" class="prep-story__title">Open</text>
+            <rect x="1252" y="287" width="366" height="80" rx="12" class="prep-story__event-panel"/>
+            <text x="1276" y="319" class="prep-story__small">Outbox snapshot</text>
+            <text x="1276" y="350" class="prep-story__mono">jobs.lifecycle</text>
+            <rect x="1252" y="386" width="366" height="80" rx="12" class="prep-story__event-panel"/>
+            <text x="1276" y="418" class="prep-story__small">Outbox snapshot</text>
+            <text x="1276" y="449" class="prep-story__mono">analytics.events</text>
+            <path d="M1252 488v10q0 8 8 8h350q8 0 8-8v-10" class="prep-story__rule"/>
+            <text x="1435" y="546" text-anchor="middle">Commit together</text>
+          </g>
+          <g data-prep-step="4">
+            <path d="M826 482V618H224V516" class="prep-story__edge" marker-end="url(#creation-request-arrow)"/>
+            <circle r="8" class="prep-story__traveller" style="offset-path:path('M826 482V618H224V516')"/>
+            <text x="556" y="593" text-anchor="middle">201 Created with job ID</text>
+            <text x="556" y="659" text-anchor="middle" class="prep-story__secondary">Photo uploads follow the confirmed creation</text>
+          </g>
+        </svg>
+      </div>
+    </section>
     <section class="slide technical-story photo-slide" data-reveal-count="5" data-reveal-step="0" aria-labelledby="photo-title" inert aria-hidden="true">
       <h2 id="photo-title">How job photos are stored and served</h2>
       <div class="technical-story__content">
@@ -1239,6 +1304,62 @@
             <use href="#photo-record" x="-22" y="-27" class="photo-story__traveller photo-story__traveller--record" style="offset-path:path('M414 306H1083V200H1213')"/>
             <use href="#photo-thumbnail" x="-54" y="-37" class="photo-story__traveller photo-story__traveller--upload" style="offset-path:path('M414 390H1083V470H1213')"/>
             <use href="#photo-thumbnail" x="-54" y="-37" class="photo-story__traveller photo-story__traveller--download" style="offset-path:path('M1405 570V635H224V509')"/>
+          </g>
+        </svg>
+      </div>
+    </section>
+    <section class="slide technical-story ownership-slide prep-slide application-rules-slide" data-prep-slide data-reveal-count="5" data-reveal-step="0" aria-labelledby="application-rules-title" inert aria-hidden="true">
+      <!-- The eligibility check uses the professional profile's ACTIVE state.
+           ApplicationSubmissionService also locks the local job state and enforces
+           UNIQUE(job_id, applicant_id). Browser checks do not replace backend checks. -->
+      <h2 id="application-rules-title">Who can apply for a job</h2>
+      <div class="technical-story__content">
+        <div class="technical-story__cues">
+          <p data-story-cue="1" class="technical-story__cue">The applicant needs an active professional profile.</p>
+          <p data-story-cue="2" class="technical-story__cue">Applications confirms that the job is still Open.</p>
+          <p data-story-cue="3" class="technical-story__cue">The job owner cannot apply to their own job.</p>
+          <p data-story-cue="4" class="technical-story__cue">A database constraint allows only one application per applicant and job.</p>
+        </div>
+        <svg class="prep-story" viewBox="0 0 1680 700" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="application-rules-diagram-title application-rules-diagram-desc">
+          <title id="application-rules-diagram-title">Four backend rules for application submission</title>
+          <desc id="application-rules-diagram-desc">Applications checks the professional profile through User service, confirms the job is Open, rejects the owner applying to their own job, and prevents duplicate applications with a unique job and applicant pair. The local job-state lock also checks for a closure already processed by the lifecycle consumer.</desc>
+          <defs><marker id="application-rules-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 10 5 0 10z" fill="var(--technical-link)"/></marker></defs>
+          <rect x="30" y="247" width="390" height="228" rx="16" class="prep-story__panel"/>
+          <use href="#assignment-person" x="66" y="287"/>
+          <text x="146" y="321" class="prep-story__title">Professional</text>
+          <text x="66" y="384" class="prep-story__secondary">Apply for this job</text>
+          <path d="M428 361H663" class="prep-story__edge" marker-end="url(#application-rules-arrow)"/>
+          <rect x="671" y="247" width="310" height="228" rx="16" class="prep-story__focus"/>
+          <text x="826" y="324" text-anchor="middle" class="prep-story__title">Applications</text>
+          <text x="826" y="379" text-anchor="middle">Backend checks</text>
+          <path d="M989 361H1078V115H1126M1078 361V575H1126M1078 270H1126M1078 420H1126" class="prep-story__rule"/>
+          <g data-prep-step="1">
+            <rect x="1134" y="60" width="516" height="110" rx="14" class="prep-story__panel"/>
+            <circle cx="1176" cy="114" r="20" class="prep-story__check"/>
+            <text x="1176" y="122" text-anchor="middle" class="prep-story__check-text">✓</text>
+            <text x="1214" y="107" class="prep-story__title">Active profile</text>
+            <text x="1214" y="144" class="prep-story__small prep-story__secondary">Verified with User service</text>
+          </g>
+          <g data-prep-step="2">
+            <rect x="1134" y="215" width="516" height="110" rx="14" class="prep-story__panel"/>
+            <circle cx="1176" cy="269" r="20" class="prep-story__check"/>
+            <text x="1176" y="277" text-anchor="middle" class="prep-story__check-text">✓</text>
+            <text x="1214" y="262" class="prep-story__title">Open job</text>
+            <text x="1214" y="299" class="prep-story__small prep-story__secondary">Remote summary and local state check</text>
+          </g>
+          <g data-prep-step="3">
+            <rect x="1134" y="370" width="516" height="110" rx="14" class="prep-story__panel"/>
+            <circle cx="1176" cy="424" r="20" class="prep-story__check"/>
+            <text x="1176" y="432" text-anchor="middle" class="prep-story__check-text">✓</text>
+            <text x="1214" y="417" class="prep-story__title">Another client's job</text>
+            <text x="1214" y="454" class="prep-story__small prep-story__secondary">Applicant ID differs from client ID</text>
+          </g>
+          <g data-prep-step="4">
+            <rect x="1134" y="525" width="516" height="110" rx="14" class="prep-story__panel"/>
+            <circle cx="1176" cy="579" r="20" class="prep-story__check"/>
+            <text x="1176" y="587" text-anchor="middle" class="prep-story__check-text">✓</text>
+            <text x="1214" y="572" class="prep-story__title">No duplicate</text>
+            <text x="1214" y="609" class="prep-story__small prep-story__secondary">Unique job and applicant pair</text>
           </g>
         </svg>
       </div>
@@ -1334,17 +1455,104 @@
         </svg>
       </div>
     </section>
-    <section class="slide technical-story lifecycle-slide" data-reveal-count="4" data-reveal-step="0" aria-labelledby="lifecycle-title" inert aria-hidden="true">
-      <h2 id="lifecycle-title">How job updates reach Applications</h2>
+    <section class="slide technical-story ownership-slide prep-slide outcomes-slide" data-prep-slide data-reveal-count="5" data-reveal-step="0" aria-labelledby="outcomes-title" inert aria-hidden="true">
+      <!-- Frontend status comes from JobApplicationService.getStatus via REST.
+           JobLifecycleEventHandler separately resolves analytics_status through Kafka:
+           selected applicant ACCEPTED, other pending applications REJECTED.
+           The application record does not persist a frontend status column. -->
+      <h2 id="outcomes-title">After one applicant is accepted</h2>
       <div class="technical-story__content">
         <div class="technical-story__cues">
-          <p data-story-cue="1" class="technical-story__cue">Jobs saves the assignment and its outbox event together.</p>
-          <p data-story-cue="2" class="technical-story__cue">The publisher sends the saved event to Kafka and retries failed sends.</p>
-          <p data-story-cue="3" class="technical-story__cue">Applications uses the event to update its local view of the job.</p>
+          <p data-story-cue="1" class="technical-story__cue">Both professionals have applied to the same Open job.</p>
+          <p data-story-cue="2" class="technical-story__cue">The owner selects Youssef. Jobs assigns the job to his account.</p>
+          <p data-story-cue="3" class="technical-story__cue">REST responses show Omar as Not selected. The job stops accepting new applications.</p>
+          <p data-story-cue="4" class="technical-story__cue">Applications consumes the Kafka event and records Accepted and Rejected for analytics.</p>
+        </div>
+        <svg class="prep-story" viewBox="0 0 1680 700" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="outcomes-diagram-title outcomes-diagram-desc">
+          <title id="outcomes-diagram-title">One selected worker, two application outcomes</title>
+          <desc id="outcomes-diagram-desc">Youssef and Omar apply to the same job. Selecting Youssef changes the job to Assigned. The frontend shows Youssef as Accepted and Omar as Not selected, based on job-service information fetched by REST. New submissions are refused. Kafka processing updates analytics_status to Accepted for Youssef and Rejected for Omar.</desc>
+          <text x="70" y="96" class="prep-story__title">Power keeps cutting out</text>
+          <g data-prep-step="1" data-prep-until="1"><rect x="1310" y="53" width="300" height="62" rx="12" class="prep-story__event-panel"/><text x="1460" y="94" text-anchor="middle" class="prep-story__title">Open</text></g>
+          <g data-prep-step="2"><rect x="1310" y="53" width="300" height="62" rx="12" class="prep-story__success"/><text x="1460" y="94" text-anchor="middle" class="prep-story__title">Assigned</text></g>
+          <path d="M70 146H1610" class="prep-story__rule"/>
+          <text x="70" y="185" class="prep-story__small prep-story__secondary">Frontend status from REST</text>
+          <rect x="70" y="206" width="670" height="263" rx="16" class="prep-story__panel"/>
+          <rect x="940" y="206" width="670" height="263" rx="16" class="prep-story__panel"/>
+          <use href="#assignment-person" x="107" y="246"/>
+          <use href="#assignment-person" x="977" y="246"/>
+          <text x="184" y="281" class="prep-story__title">Youssef Amrani</text>
+          <text x="1054" y="281" class="prep-story__title">Omar Bennani</text>
+          <text x="108" y="330" class="prep-story__secondary">Electrician in Casablanca</text>
+          <text x="978" y="330" class="prep-story__secondary">Electrician in Casablanca</text>
+          <g data-prep-step="1" data-prep-until="1"><rect x="108" y="371" width="231" height="58" rx="12" class="prep-story__event-panel"/><text x="223" y="409" text-anchor="middle">Pending</text></g>
+          <g data-prep-step="2"><rect x="108" y="371" width="231" height="58" rx="12" class="prep-story__success"/><text x="223" y="409" text-anchor="middle" class="prep-story__title">Accepted</text><text x="379" y="409" class="prep-story__secondary">Selected worker</text></g>
+          <g data-prep-step="1" data-prep-until="2"><rect x="978" y="371" width="231" height="58" rx="12" class="prep-story__event-panel"/><text x="1093" y="409" text-anchor="middle">Pending</text></g>
+          <g data-prep-step="3"><rect x="978" y="371" width="231" height="58" rx="12" class="prep-story__neutral"/><text x="1093" y="409" text-anchor="middle" class="prep-story__title">Not selected</text></g>
+          <g data-prep-step="3"><text x="840" y="96" text-anchor="middle" class="prep-story__secondary">New applications refused</text></g>
+          <g data-prep-step="4">
+            <path d="M70 536H1610" class="prep-story__rule prep-story__event-rule"/>
+            <text x="70" y="584" class="prep-story__small prep-story__event-text">Stored analytics outcomes</text>
+            <text x="70" y="633" class="prep-story__secondary">Youssef</text><text x="266" y="633" class="prep-story__mono">ACCEPTED</text>
+            <text x="940" y="633" class="prep-story__secondary">Omar</text><text x="1123" y="633" class="prep-story__mono prep-story__event-text">REJECTED</text>
+          </g>
+        </svg>
+      </div>
+    </section>
+    <section class="slide technical-story ownership-slide prep-slide job-rules-slide" data-prep-slide data-reveal-count="5" data-reveal-step="0" aria-labelledby="job-rules-title" inert aria-hidden="true">
+      <!-- JobService.complete requires ASSIGNED and ownership. cancelJob requires OPEN.
+           deleteJob preserves status, sets deleted=true, and refuses ASSIGNED jobs.
+           JobApplicationService maps cancelled or confirmed missing jobs to CLOSED.
+           JobLifecycleEventHandler does not change application analytics outcomes on JOB_DELETED. -->
+      <h2 id="job-rules-title">Job lifecycle rules</h2>
+      <div class="technical-story__content">
+        <div class="technical-story__cues">
+          <p data-story-cue="1" class="technical-story__cue">An Open job can receive applications.</p>
+          <p data-story-cue="2" class="technical-story__cue">The owner selects one worker. Only an Assigned job can become Completed.</p>
+          <p data-story-cue="3" class="technical-story__cue">Only an Open job can be Cancelled. Its applications then appear Closed.</p>
+          <p data-story-cue="4" class="technical-story__cue">Deletion hides the job. An Assigned job cannot be deleted.</p>
+        </div>
+        <svg class="prep-story" viewBox="0 0 1680 700" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="job-rules-diagram-title job-rules-diagram-desc">
+          <title id="job-rules-diagram-title">Allowed job transitions and soft deletion</title>
+          <desc id="job-rules-diagram-desc">An Open job can be Assigned or Cancelled. An Assigned job can become Completed. The selected worker remains recorded. Owners or administrators can soft-delete Open, Cancelled, or Completed jobs, but Assigned jobs are protected. A deleted job appears Closed to application-list callers, while stored application analytics outcomes remain unchanged.</desc>
+          <defs><marker id="job-rules-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 10 5 0 10z" fill="var(--technical-link)"/></marker></defs>
+          <rect x="60" y="130" width="390" height="150" rx="16" class="prep-story__panel"/>
+          <text x="255" y="191" text-anchor="middle" class="prep-story__title">Open</text>
+          <text x="255" y="237" text-anchor="middle" class="prep-story__secondary">Applications welcome</text>
+          <g data-prep-step="2">
+            <path d="M458 205H637" class="prep-story__edge" marker-end="url(#job-rules-arrow)"/><text x="548" y="173" text-anchor="middle" class="prep-story__small">Select worker</text>
+            <rect x="645" y="130" width="390" height="150" rx="16" class="prep-story__focus"/><text x="840" y="191" text-anchor="middle" class="prep-story__title">Assigned</text><text x="840" y="237" text-anchor="middle" class="prep-story__secondary">One selected worker</text>
+            <path d="M1043 205H1222" class="prep-story__edge" marker-end="url(#job-rules-arrow)"/><text x="1133" y="173" text-anchor="middle" class="prep-story__small">Owner completes</text>
+            <rect x="1230" y="130" width="390" height="150" rx="16" class="prep-story__panel"/><text x="1425" y="191" text-anchor="middle" class="prep-story__title">Completed</text><text x="1425" y="237" text-anchor="middle" class="prep-story__secondary">Same selected worker</text>
+          </g>
+          <g data-prep-step="3">
+            <path d="M255 288V377" class="prep-story__edge" marker-end="url(#job-rules-arrow)"/>
+            <text x="289" y="339" class="prep-story__small">Owner cancels</text>
+            <rect x="60" y="385" width="390" height="142" rx="16" class="prep-story__event-panel"/><text x="255" y="447" text-anchor="middle" class="prep-story__title">Cancelled</text><text x="255" y="493" text-anchor="middle" class="prep-story__secondary">Frontend: Closed</text>
+            <text x="645" y="434" class="prep-story__secondary">Pending analytics outcomes</text><text x="645" y="483" class="prep-story__event-text prep-story__title">Rejected after the lifecycle event</text>
+          </g>
+          <g data-prep-step="4">
+            <path d="M60 578H1620" class="prep-story__rule"/>
+            <text x="60" y="624" class="prep-story__title">Soft deletion</text>
+            <text x="420" y="624">Open, Cancelled, or Completed only</text>
+            <text x="60" y="671" class="prep-story__small prep-story__secondary">The job is hidden and appears Closed in application lists</text>
+            <text x="1030" y="671" class="prep-story__small prep-story__secondary">Stored application analytics stays unchanged</text>
+          </g>
+        </svg>
+      </div>
+    </section>
+    <section class="slide technical-story lifecycle-slide" data-prep-slide data-reveal-count="6" data-reveal-step="0" aria-labelledby="lifecycle-title" inert aria-hidden="true">
+      <h2 id="lifecycle-title">Outbox pattern and Kafka</h2>
+      <div class="technical-story__content">
+        <div class="technical-story__cues">
+          <p data-story-cue="1" class="technical-story__cue">The job change and its event commit together. The outbox starts with publishedAt = null.</p>
+          <p data-story-cue="2" class="technical-story__cue">The publisher polls pending rows and sends an event to Kafka.</p>
+          <p data-story-cue="3" class="technical-story__cue">After Kafka acknowledges the send, the publisher sets publishedAt and commits. Later polls skip this row.</p>
+          <p data-story-cue="4" class="technical-story__cue">Application-service consumes the event separately. Kafka acknowledgment does not mean it has been processed.</p>
+          <p data-story-cue="5" class="technical-story__cue">Failure case: if the send fails, publishedAt stays null and the publisher schedules a retry.</p>
         </div>
         <svg class="lifecycle-story" viewBox="0 0 1680 710" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="lifecycle-diagram-title lifecycle-diagram-desc">
-          <title id="lifecycle-diagram-title">How Jobs and Applications stay in sync</title>
-          <desc id="lifecycle-diagram-desc">Jobs commits the assignment and its outbox event together. A background publisher sends the event to jobs.lifecycle in Kafka, keeping the pending event for retry if publishing fails. Applications consumes the event and records the updated job lifecycle information.</desc>
+          <title id="lifecycle-diagram-title">The outbox pattern connects a database transaction to Kafka</title>
+          <desc id="lifecycle-diagram-desc">Saving a job and sending a message separately can leave the job saved without its event being sent. Job-service instead saves the job change and a pending outbox event in the same PostgreSQL transaction. A scheduled publisher selects pending events where publishedAt is null and sends them to Kafka. After Kafka acknowledges the send, the publisher sets publishedAt to a timestamp and commits the delivery update. Subsequent polls skip the published row. A Kafka acknowledgment does not mean that application-service has processed the event. Kafka stores the events in the jobs.lifecycle topic for application-service to consume asynchronously. Failed sends remain pending for retry. Delivery can repeat, so consumers must handle duplicates.</desc>
           <defs>
             <marker id="lifecycle-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="11" markerHeight="11" orient="auto" markerUnits="userSpaceOnUse">
               <path d="M0 0 10 5 0 10z" fill="var(--technical-event)"/>
@@ -1358,25 +1566,44 @@
           <rect x="30" y="218" width="500" height="282" rx="16" class="lifecycle-story__panel"/>
           <ellipse cx="88" cy="272" rx="22" ry="8" fill="#126663" stroke="var(--technical-link)" stroke-width="2"/>
           <path d="M66 272v24c0 11 44 11 44 0v-24m-44 12c0 11 44 11 44 0" fill="none" stroke="var(--technical-link)" stroke-width="2"/>
-          <text x="128" y="283" class="lifecycle-story__title">Jobs database</text>
+          <text x="128" y="283" class="lifecycle-story__title">Job-service database</text>
 
           <g class="lifecycle-story__commit">
             <rect x="62" y="321" width="203" height="89" rx="13" fill="#126663"/>
             <text x="84" y="351" class="lifecycle-story__detail">Job record</text>
             <text x="84" y="386" class="lifecycle-story__name">Assigned</text>
-
             <rect x="277" y="321" width="221" height="89" rx="13" fill="#603e45" stroke="#a57880" stroke-width="1.5"/>
-            <use href="#lifecycle-envelope" x="296" y="346"/>
-            <text x="364" y="374" class="lifecycle-story__name">Outbox</text>
-
+            <text x="300" y="357" class="lifecycle-story__name">Outbox</text>
+            <g data-prep-step="1" data-prep-until="2">
+              <text x="300" y="391" class="prep-lifecycle__small">Pending event</text>
+            </g>
+            <g data-prep-step="3" data-prep-until="4">
+              <text x="300" y="391" class="prep-lifecycle__small">Published</text>
+            </g>
             <path d="M62 429v8q0 7 7 7h422q7 0 7-7v-8" class="lifecycle-story__bracket"/>
-            <text x="280" y="475" text-anchor="middle" class="lifecycle-story__detail">Same transaction</text>
+            <text x="280" y="475" text-anchor="middle" class="lifecycle-story__detail">One database transaction</text>
           </g>
 
-          <g data-lifecycle-reveal="1">
-            <path d="M500 366H726" class="lifecycle-story__edge"/>
-            <text x="613" y="343" text-anchor="middle" class="lifecycle-story__topic">jobs.lifecycle</text>
+          <g data-prep-step="1" data-prep-until="2">
+            <text x="62" y="535" class="prep-lifecycle__topic">publishedAt = null</text>
+          </g>
+          <g data-prep-step="3" data-prep-until="4">
+            <text x="62" y="535" class="prep-lifecycle__topic">publishedAt = timestamp</text>
+            <path d="M726 421H536" class="lifecycle-story__edge"/>
+            <text x="632" y="455" text-anchor="middle" class="lifecycle-story__detail">Kafka ACK</text>
+            <text x="632" y="488" text-anchor="middle" class="lifecycle-story__detail">Mark published</text>
+            <use href="#lifecycle-envelope" x="-26" y="-18" class="lifecycle-story__traveller lifecycle-story__traveller--ack" style="offset-path:path('M726 421H536')"/>
+          </g>
 
+          <g data-prep-step="5">
+            <text x="300" y="391" class="prep-lifecycle__small">Pending event</text>
+            <text x="62" y="535" class="prep-lifecycle__topic">publishedAt = null</text>
+          </g>
+
+          <g data-prep-step="2">
+            <text x="632" y="307" text-anchor="middle" class="prep-lifecycle__small">Outbox publisher</text>
+            <text x="632" y="340" text-anchor="middle" class="lifecycle-story__detail">Poll → send</text>
+            <path d="M536 366H726" class="lifecycle-story__edge"/>
             <rect x="734" y="249" width="262" height="221" rx="16" fill="var(--technical-focus)" class="technical-story__focus"/>
             <g class="lifecycle-story__kafka-icon">
               <path d="M850 285v78m0-40 42-26m-42 26 42 26"/>
@@ -1386,26 +1613,29 @@
               <circle cx="892" cy="297" r="9"/>
               <circle cx="892" cy="349" r="9"/>
             </g>
-            <text x="865" y="421" text-anchor="middle" class="lifecycle-story__title lifecycle-story__inverse">Kafka</text>
-            <use href="#lifecycle-envelope" x="-26" y="-18" class="lifecycle-story__traveller lifecycle-story__traveller--publish" style="offset-path:path('M505 366H726')"/>
+            <text x="865" y="413" text-anchor="middle" class="lifecycle-story__title">Kafka</text>
+            <text x="865" y="451" text-anchor="middle" class="prep-lifecycle__topic">jobs.lifecycle</text>
+            <use href="#lifecycle-envelope" x="-26" y="-18" class="lifecycle-story__traveller lifecycle-story__traveller--publish" style="offset-path:path('M536 366H726')"/>
           </g>
 
-          <g data-lifecycle-reveal="2">
+          <g data-prep-step="4" data-prep-until="4">
             <path d="M1004 366H1222" class="lifecycle-story__edge"/>
+            <text x="1113" y="340" text-anchor="middle" class="lifecycle-story__detail">Consume</text>
             <rect x="1230" y="218" width="420" height="282" rx="16" class="lifecycle-story__panel"/>
-            <g fill="none" stroke="var(--technical-link)" stroke-width="2.4" stroke-linecap="round">
-              <rect x="1263" y="251" width="38" height="46" rx="6"/>
-              <path d="M1273 264h18m-18 9h18m-18 9h13"/>
-            </g>
-            <text x="1320" y="283" class="lifecycle-story__title">Applications</text>
-
-            <rect x="1262" y="321" width="356" height="89" rx="13" fill="#126663"/>
-            <text x="1285" y="373" class="lifecycle-story__detail">Local job view</text>
-            <g class="lifecycle-story__applied">
-              <rect x="1468" y="343" width="131" height="44" rx="10" fill="#176c68"/>
-              <text x="1534" y="372" text-anchor="middle">Assigned</text>
-            </g>
+            <text x="1440" y="283" text-anchor="middle" class="lifecycle-story__title">Application service</text>
+            <text x="1440" y="369" text-anchor="middle">Consumes events</text>
+            <text x="1440" y="411" text-anchor="middle" class="prep-lifecycle__small lifecycle-story__applied">Updates applications</text>
             <use href="#lifecycle-envelope" x="-26" y="-18" class="lifecycle-story__traveller lifecycle-story__traveller--consume" style="offset-path:path('M1004 366H1222')"/>
+          </g>
+
+          <g data-prep-step="5">
+            <rect x="30" y="550" width="1620" height="120" rx="16" class="lifecycle-story__panel"/>
+            <text x="62" y="596" class="lifecycle-story__name prep-lifecycle__topic">Send fails</text>
+            <path d="M425 588H532" class="lifecycle-story__edge"/>
+            <text x="570" y="596">publishedAt stays null</text>
+            <path d="M970 588H1077" class="lifecycle-story__edge"/>
+            <text x="1115" y="596">Retry later</text>
+            <text x="62" y="643" class="prep-lifecycle__small">Delivery can repeat; consumers must handle duplicates.</text>
           </g>
         </svg>
       </div>
@@ -2412,7 +2642,7 @@
   </div>
   <nav class="slide-controls" aria-label="Presentation navigation">
     <button type="button" id="previous-slide" aria-label="Previous slide" disabled>‹</button>
-    <span id="slide-number" role="status">1 / 30</span>
+    <span id="slide-number" role="status">1 / 36</span>
     <button type="button" id="next-slide" aria-label="Next slide">›</button>
   </nav>
 </body>
