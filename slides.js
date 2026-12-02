@@ -237,11 +237,13 @@ const roleFlights = [
     ready: slide => slide.hasAttribute('data-team-focus') },
   ...[['.team-hamza', '.team__hamza', '.chat-slide'],
       ['.team-yasser', '.team__yasser', '.analytics-slide'],
-      ['.team-ismail', '.team__ismail', '.devops-role-slide']].map(([team, label, next]) => {
+      ['.team-ismail', '.team__ismail', '.deployment-slide']].flatMap(([team, label, next]) => {
     const from = document.querySelector(team);
     const to = document.querySelector(next);
-    return { from, label: from.querySelector(label), to, target: to.querySelector('.dev-tag'),
-      arriving: 'dev-arriving', ready: slide => slide.hasAttribute('data-team-focus') };
+    // a removed slide just loses its flying label instead of stopping the whole deck
+    if (!from || !to) return [];
+    return [{ from, label: from.querySelector(label), to, target: to.querySelector('.dev-tag'),
+      arriving: 'dev-arriving', ready: slide => slide.hasAttribute('data-team-focus') }];
   }),
   { from: teamAyman, label: teamAyman.querySelector('.team__ayman'),
     to: migrationSlide, target: migrationSlide.querySelector('.dev-tag'), arriving: 'dev-arriving',

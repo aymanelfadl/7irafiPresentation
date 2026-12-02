@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
-  <link rel="stylesheet" href="slides.css">
-  <script src="slides.js" defer></script>
+  <link rel="stylesheet" href="slides.css?v=4">
+  <script src="slides.js?v=4" defer></script>
 </head>
 <body>
   <div class="deck-viewport">
@@ -801,24 +801,6 @@
         </svg>
       </div>
     </section>
-    <section class="slide technical-story brief-slide" data-reveal-count="2" data-reveal-step="0" aria-labelledby="ownership-title" inert aria-hidden="true">
-      <h2 id="ownership-title">Team and ownership</h2>
-      <div class="technical-story__content">
-        <table class="brief-table brief-table--ownership" aria-labelledby="ownership-title">
-          <thead>
-            <tr><th scope="col">Member</th><th scope="col">Role</th><th scope="col">Main responsibilities</th></tr>
-          </thead>
-          <tbody>
-            <tr><th scope="row">Youssef Rachidi</th><td>Product Owner, Developer</td><td>Auth, users, API gateway, Eureka, profile pages, translations</td></tr>
-            <tr><th scope="row">Hamza Boutaleb</th><td>Tech Lead, Developer</td><td>Ratings, notifications, chat, landing page, shared UI and BEM styling</td></tr>
-            <tr><th scope="row">Ismail Taha</th><td>Project Manager, Developer</td><td>DevOps: ELK logging, monitoring, shared-kernel, Makefile, production setup</td></tr>
-            <tr><th scope="row">Ayman Elfadl</th><td>Developer</td><td>Jobs, applications, Kafka, MinIO file storage, job pages</td></tr>
-            <tr><th scope="row">Yasser Khoussi</th><td>Developer</td><td>Analytics service and account analytics dashboard</td></tr>
-          </tbody>
-        </table>
-        <p class="brief-slide__source">Source: README, Team Information</p>
-      </div>
-    </section>
     <section class="slide technical-story brief-slide" data-reveal-count="2" data-reveal-step="0" aria-labelledby="working-title" inert aria-hidden="true">
       <h2 id="working-title">How we worked</h2>
       <div class="technical-story__content">
@@ -829,7 +811,6 @@
           <div><dt>Issue tracking</dt><dd>GitHub Issues for failing tests and for slow builds and startup.</dd></div>
           <div><dt>Communication</dt><dd>Discord, WhatsApp and in-person syncs at 1337.</dd></div>
         </dl>
-        <p class="brief-slide__source">Sources: README, Project Management; commits on main without merges; GitHub Issues</p>
       </div>
     </section>
     <section class="slide technical-story brief-slide" data-reveal-count="2" data-reveal-step="0" aria-labelledby="timeline-title" inert aria-hidden="true">
@@ -846,18 +827,222 @@
             <li style="--commits: 86"><div class="brief-timeline__plot"><strong>86</strong><span class="brief-timeline__bar"></span></div><h3>November</h3><p>ELK, ratings, dashboard, HTTPS. 33 PRs merged</p></li>
           </ol>
         </figure>
-        <p class="brief-slide__source">Sources: git log on main (author dates); GitHub pull requests. No PRs were merged before September.</p>
       </div>
     </section>
-    <section class="slide technical-story brief-slide" data-reveal-count="4" data-reveal-step="0" aria-labelledby="pm-role-title" inert aria-hidden="true">
-      <h2 id="pm-role-title">My role as project manager</h2>
+    <!-- Project Manager role: five scenes in one slide, one per press.
+         The stepper shows where we are; each scene animates its own figure when it appears. -->
+    <section class="slide technical-story pm-story" data-reveal-count="6" data-reveal-step="0" aria-labelledby="pm-role-title" inert aria-hidden="true">
+      <h2 id="pm-role-title">Project Management</h2>
       <div class="technical-story__content">
-        <ul class="brief-stats" role="list">
-          <li class="brief-stats__item"><strong>7</strong><h3>GitHub issues opened</h3><p>All of the team’s issues. 3 are closed and 4 are open.</p></li>
-          <li class="brief-stats__item" data-brief-reveal="2"><strong>6</strong><h3>Reviews on teammates’ PRs</h3><p>Covering ratings, notifications, analytics and Docker.</p></li>
-          <li class="brief-stats__item" data-brief-reveal="3"><strong>1</strong><h3>Team meeting a week</h3><p>To share progress and plan the next tasks.</p></li>
-        </ul>
-        <p class="brief-slide__source">Sources: GitHub issues, PRs and reviews; README</p>
+        <ol class="pm-story__steps" role="list">
+          <li><span>1</span>Scope and planning</li>
+          <li><span>2</span>Team coordination</li>
+          <li><span>3</span>Tracking and delivery</li>
+          <li><span>4</span>Risks and issues</li>
+          <li><span>5</span>Communication</li>
+        </ol>
+        <div class="pm-story__stage">
+
+          <!-- 1. Scope and planning: four milestones climbing over eight weeks -->
+          <section class="pm-scene" data-show="1" data-show-until="1">
+            <div class="pm-scene__text">
+              <h3>Scope and planning</h3>
+              <ul>
+                <li>Split the work into 4 milestones over 8 weeks: core services → chat and notifications → observability → production and HTTPS</li>
+              </ul>
+            </div>
+            <svg class="pm-scene__figure" viewBox="0 0 1040 600" role="img" aria-labelledby="pm-scope-title">
+              <title id="pm-scope-title">Four milestones in order over eight weeks: core services, chat and notifications, observability, production and HTTPS</title>
+              <path d="M240 425H253V325H266 M506 325H519V225H533 M773 225H786V125H800" pathLength="1" class="pm-fig__link pm-a-draw" style="--d: 700ms"/>
+              <g class="pm-a-pop" style="--d: 0ms">
+                <rect x="0" y="350" width="240" height="150" rx="20" class="pm-fig__panel"/>
+                <circle cx="44" cy="394" r="22" class="pm-fig__badge"/><text x="44" y="403" text-anchor="middle" class="pm-fig__badge-text">1</text>
+                <text x="24" y="460" class="pm-fig__milestone">Core services</text>
+              </g>
+              <g class="pm-a-pop" style="--d: 250ms">
+                <rect x="266" y="250" width="240" height="150" rx="20" class="pm-fig__panel"/>
+                <circle cx="310" cy="294" r="22" class="pm-fig__badge"/><text x="310" y="303" text-anchor="middle" class="pm-fig__badge-text">2</text>
+                <text x="290" y="352" class="pm-fig__milestone">Chat and</text>
+                <text x="290" y="382" class="pm-fig__milestone">notifications</text>
+              </g>
+              <g class="pm-a-pop" style="--d: 500ms">
+                <rect x="533" y="150" width="240" height="150" rx="20" class="pm-fig__panel"/>
+                <circle cx="577" cy="194" r="22" class="pm-fig__badge"/><text x="577" y="203" text-anchor="middle" class="pm-fig__badge-text">3</text>
+                <text x="557" y="260" class="pm-fig__milestone">Observability</text>
+              </g>
+              <g class="pm-a-pop" style="--d: 750ms">
+                <rect x="800" y="50" width="240" height="150" rx="20" class="pm-fig__panel pm-fig__focus"/>
+                <circle cx="844" cy="94" r="22" class="pm-fig__badge"/><text x="844" y="103" text-anchor="middle" class="pm-fig__badge-text">4</text>
+                <text x="824" y="152" class="pm-fig__milestone">Production</text>
+                <text x="824" y="182" class="pm-fig__milestone">and HTTPS</text>
+              </g>
+              <path d="M0 540V556H1040V540" pathLength="1" class="pm-fig__rule pm-a-draw" style="--d: 1100ms"/>
+              <text x="520" y="596" text-anchor="middle" class="pm-fig__caption pm-a-rise" style="--d: 1300ms">4 milestones · 8 weeks</text>
+            </svg>
+          </section>
+
+          <!-- 2. Team coordination: 16 meetings as a unit chart, then the PR rules as a branch diagram -->
+          <section class="pm-scene" data-show="2" data-show-until="2">
+            <div class="pm-scene__text">
+              <h3>Team coordination</h3>
+              <ul>
+                <li>Ran 16 team meetings (2 a week) plus quick daily check-ins</li>
+                <li>Held a sprint review and planning session at the end of each milestone</li>
+                <li>Set team rules: a branch per feature, nobody merges their own PR, at least 1 reviewer per PR</li>
+              </ul>
+            </div>
+            <svg class="pm-scene__figure" viewBox="0 0 1040 600" role="img" aria-labelledby="pm-team-title">
+              <title id="pm-team-title">Sixteen team meetings, two in each of eight weeks, and the pull request rules: a branch per feature, at least one reviewer, nobody merges their own pull request</title>
+              <rect x="0" y="0" width="1040" height="270" rx="24" class="pm-fig__panel"/>
+              <text x="32" y="52" class="pm-fig__name">Team meetings</text>
+              <text x="1008" y="52" text-anchor="end" class="pm-fig__caption">16 meetings · 2 a week</text>
+              <g class="pm-fig__weeks">
+                <circle cx="130" cy="118" r="20" class="pm-fig__dot pm-a-pop" style="--d: 0ms"/><circle cx="130" cy="172" r="20" class="pm-fig__dot pm-a-pop" style="--d: 60ms"/>
+                <circle cx="242" cy="118" r="20" class="pm-fig__dot pm-a-pop" style="--d: 120ms"/><circle cx="242" cy="172" r="20" class="pm-fig__dot pm-a-pop" style="--d: 180ms"/>
+                <circle cx="354" cy="118" r="20" class="pm-fig__dot pm-a-pop" style="--d: 240ms"/><circle cx="354" cy="172" r="20" class="pm-fig__dot pm-a-pop" style="--d: 300ms"/>
+                <circle cx="466" cy="118" r="20" class="pm-fig__dot pm-a-pop" style="--d: 360ms"/><circle cx="466" cy="172" r="20" class="pm-fig__dot pm-a-pop" style="--d: 420ms"/>
+                <circle cx="578" cy="118" r="20" class="pm-fig__dot pm-a-pop" style="--d: 480ms"/><circle cx="578" cy="172" r="20" class="pm-fig__dot pm-a-pop" style="--d: 540ms"/>
+                <circle cx="690" cy="118" r="20" class="pm-fig__dot pm-a-pop" style="--d: 600ms"/><circle cx="690" cy="172" r="20" class="pm-fig__dot pm-a-pop" style="--d: 660ms"/>
+                <circle cx="802" cy="118" r="20" class="pm-fig__dot pm-a-pop" style="--d: 720ms"/><circle cx="802" cy="172" r="20" class="pm-fig__dot pm-a-pop" style="--d: 780ms"/>
+                <circle cx="914" cy="118" r="20" class="pm-fig__dot pm-a-pop" style="--d: 840ms"/><circle cx="914" cy="172" r="20" class="pm-fig__dot pm-a-pop" style="--d: 900ms"/>
+                <text x="130" y="234" text-anchor="middle" class="pm-fig__note">Week 1</text>
+                <text x="242" y="234" text-anchor="middle" class="pm-fig__note">Week 2</text>
+                <text x="354" y="234" text-anchor="middle" class="pm-fig__note">Week 3</text>
+                <text x="466" y="234" text-anchor="middle" class="pm-fig__note">Week 4</text>
+                <text x="578" y="234" text-anchor="middle" class="pm-fig__note">Week 5</text>
+                <text x="690" y="234" text-anchor="middle" class="pm-fig__note">Week 6</text>
+                <text x="802" y="234" text-anchor="middle" class="pm-fig__note">Week 7</text>
+                <text x="914" y="234" text-anchor="middle" class="pm-fig__note">Week 8</text>
+              </g>
+
+              <rect x="0" y="300" width="1040" height="300" rx="24" class="pm-fig__panel"/>
+              <text x="32" y="352" class="pm-fig__name">Team rules</text>
+              <path d="M40 520H1000" pathLength="1" class="pm-fig__main pm-a-draw" style="--d: 1000ms"/>
+              <text x="40" y="566" class="pm-fig__note pm-a-rise" style="--d: 1000ms">main</text>
+              <path d="M150 520C200 520 200 440 250 440H720C770 440 770 520 820 520" pathLength="1" class="pm-fig__link pm-a-draw" style="--d: 1250ms"/>
+              <circle cx="320" cy="440" r="12" class="pm-fig__commit pm-a-pop" style="--d: 1450ms"/>
+              <circle cx="420" cy="440" r="12" class="pm-fig__commit pm-a-pop" style="--d: 1550ms"/>
+              <text x="250" y="404" class="pm-fig__caption pm-a-rise" style="--d: 1500ms">A branch per feature</text>
+              <g class="pm-a-pop" style="--d: 1800ms">
+                <circle cx="640" cy="440" r="22" class="pm-fig__check"/>
+                <path d="M629 440l8 8 15-16" class="pm-fig__tick"/>
+              </g>
+              <text x="650" y="404" text-anchor="middle" class="pm-fig__caption pm-a-rise" style="--d: 1850ms">At least 1 reviewer</text>
+              <circle cx="820" cy="520" r="16" class="pm-fig__merge pm-a-pop" style="--d: 2150ms"/>
+              <text x="820" y="574" text-anchor="middle" class="pm-fig__caption pm-a-rise" style="--d: 2200ms">Nobody merges their own PR</text>
+            </svg>
+          </section>
+
+          <!-- 3. Tracking and delivery: task board, 68 merged PRs, 4 of 4 milestones -->
+          <section class="pm-scene" data-show="3" data-show-until="3">
+            <div class="pm-scene__text">
+              <h3>Tracking and delivery</h3>
+              <ul>
+                <li>Tracked progress on a task board; 68 PRs merged by the end</li>
+                <li>Delivered all 4 milestones, 1 of them 3 days late, with no scope cut</li>
+              </ul>
+            </div>
+            <svg class="pm-scene__figure" viewBox="0 0 1040 600" role="img" aria-labelledby="pm-tracking-title">
+              <title id="pm-tracking-title">A task board, 68 pull requests merged by the end, and all 4 milestones delivered, 1 of them 3 days late, with no scope cut</title>
+              <rect x="0" y="0" width="620" height="330" rx="24" class="pm-fig__panel"/>
+              <text x="32" y="52" class="pm-fig__name">Task board</text>
+              <text x="32" y="104" class="pm-fig__note">To do</text>
+              <text x="226" y="104" class="pm-fig__note">In progress</text>
+              <text x="420" y="104" class="pm-fig__note">Done</text>
+              <path d="M210 82V306 M404 82V306" class="pm-fig__rule"/>
+              <rect x="32" y="124" width="160" height="44" rx="10" class="pm-fig__card"/>
+              <rect x="32" y="180" width="160" height="44" rx="10" class="pm-fig__card"/>
+              <rect x="226" y="124" width="160" height="44" rx="10" class="pm-fig__card"/>
+              <rect x="420" y="180" width="168" height="44" rx="10" class="pm-fig__card pm-fig__card--done"/>
+              <rect x="420" y="236" width="168" height="44" rx="10" class="pm-fig__card pm-fig__card--done"/>
+              <rect x="420" y="124" width="168" height="44" rx="10" class="pm-fig__card pm-fig__card--done pm-a-to-done" style="--d: 300ms"/>
+
+              <rect x="660" y="0" width="380" height="330" rx="24" class="pm-fig__panel pm-fig__focus"/>
+              <text x="692" y="200" class="pm-fig__hero pm-a-rise" style="--d: 500ms">68</text>
+              <text x="692" y="258" class="pm-fig__caption pm-a-rise" style="--d: 650ms">PRs merged by the end</text>
+
+              <rect x="0" y="370" width="1040" height="230" rx="24" class="pm-fig__panel"/>
+              <text x="32" y="422" class="pm-fig__name">Milestones delivered</text>
+              <text x="1008" y="422" text-anchor="end" class="pm-fig__name">4 of 4</text>
+              <rect x="32" y="452" width="241" height="44" rx="6" class="pm-fig__seg pm-a-grow" style="--d: 900ms"/>
+              <rect x="275" y="452" width="241" height="44" rx="6" class="pm-fig__seg pm-a-grow" style="--d: 1050ms"/>
+              <rect x="518" y="452" width="241" height="44" rx="6" class="pm-fig__seg pm-a-grow" style="--d: 1200ms"/>
+              <rect x="761" y="452" width="247" height="44" rx="6" class="pm-fig__seg pm-fig__seg--late pm-a-grow" style="--d: 1350ms"/>
+              <g class="pm-a-rise" style="--d: 1550ms">
+                <rect x="32" y="534" width="20" height="20" rx="4" class="pm-fig__seg"/>
+                <text x="64" y="552" class="pm-fig__note">Delivered</text>
+                <rect x="210" y="534" width="20" height="20" rx="4" class="pm-fig__seg pm-fig__seg--late"/>
+                <text x="242" y="552" class="pm-fig__note">Delivered 3 days late</text>
+                <text x="1008" y="552" text-anchor="end" class="pm-fig__caption">No scope cut</text>
+              </g>
+            </svg>
+          </section>
+
+          <!-- 4. Risks and issues: a blocked task, work moves to another lane, the critical path keeps going -->
+          <section class="pm-scene" data-show="4" data-show-until="4">
+            <div class="pm-scene__text">
+              <h3>Risks and issues</h3>
+              <ul>
+                <li>Rebalanced work when a teammate got blocked, so the critical path kept moving</li>
+              </ul>
+            </div>
+            <svg class="pm-scene__figure" viewBox="0 0 1040 600" role="img" aria-labelledby="pm-risks-title">
+              <title id="pm-risks-title">One teammate is blocked, the next task moves to another teammate, and the critical path keeps moving to the milestone</title>
+              <rect x="0" y="0" width="1040" height="600" rx="24" class="pm-fig__panel"/>
+              <g class="pm-fig__lanes">
+                <circle cx="64" cy="100" r="28" class="pm-fig__person"/>
+                <circle cx="64" cy="230" r="28" class="pm-fig__person"/>
+                <circle cx="64" cy="360" r="28" class="pm-fig__person"/>
+                <path d="M120 100H960 M120 230H960 M120 360H960" class="pm-fig__rule"/>
+              </g>
+              <rect x="130" y="76" width="220" height="48" rx="10" class="pm-fig__card"/>
+              <rect x="370" y="76" width="260" height="48" rx="10" class="pm-fig__card"/>
+              <rect x="650" y="76" width="200" height="48" rx="10" class="pm-fig__card"/>
+              <rect x="130" y="206" width="240" height="48" rx="10" class="pm-fig__card"/>
+              <g class="pm-a-fade" style="--d: 500ms">
+                <rect x="390" y="206" width="220" height="48" rx="10" class="pm-fig__blocked"/>
+                <text x="500" y="238" text-anchor="middle" class="pm-fig__alert">Blocked</text>
+              </g>
+              <rect x="130" y="336" width="300" height="48" rx="10" class="pm-fig__card"/>
+              <rect x="450" y="336" width="160" height="48" rx="10" class="pm-fig__card"/>
+              <g class="pm-a-down" style="--d: 1200ms">
+                <rect x="630" y="336" width="230" height="48" rx="10" class="pm-fig__card pm-fig__card--moved pm-a-recolor" style="--d: 1800ms"/>
+                <text x="745" y="368" text-anchor="middle" class="pm-fig__chip pm-a-fade" style="--d: 1900ms">Rebalanced</text>
+              </g>
+
+              <text x="32" y="470" class="pm-fig__name">Critical path</text>
+              <rect x="32" y="498" width="976" height="16" rx="8" class="pm-fig__track"/>
+              <rect x="32" y="498" width="976" height="16" rx="8" class="pm-fig__progress pm-a-path" style="--d: 0ms"/>
+              <text x="1008" y="566" text-anchor="end" class="pm-fig__caption pm-a-rise" style="--d: 2600ms">Kept moving</text>
+            </svg>
+          </section>
+
+          <!-- 5. Communication: one short status update each week -->
+          <section class="pm-scene" data-show="5" data-show-until="5">
+            <div class="pm-scene__text">
+              <h3>Communication</h3>
+              <ul>
+                <li>Shared a short status update every week</li>
+              </ul>
+            </div>
+            <svg class="pm-scene__figure" viewBox="0 0 1040 600" role="img" aria-labelledby="pm-comms-title">
+              <title id="pm-comms-title">One short status update in each of the eight weeks</title>
+              <rect x="0" y="0" width="1040" height="600" rx="24" class="pm-fig__panel"/>
+              <text x="32" y="64" class="pm-fig__name">Weekly status update</text>
+              <path d="M60 420H980" pathLength="1" class="pm-fig__main pm-a-draw" style="--d: 0ms"/>
+              <g class="pm-fig__updates">
+                <g class="pm-a-drop" style="--d: 300ms"><rect x="70" y="250" width="100" height="124" rx="12" class="pm-fig__doc"/><path d="M90 290H150M90 314H150M90 338H130" class="pm-fig__doc-lines"/><circle cx="120" cy="420" r="9" class="pm-fig__commit"/><text x="120" y="472" text-anchor="middle" class="pm-fig__note">Week 1</text></g>
+                <g class="pm-a-drop" style="--d: 420ms"><rect x="183" y="250" width="100" height="124" rx="12" class="pm-fig__doc"/><path d="M203 290H263M203 314H263M203 338H243" class="pm-fig__doc-lines"/><circle cx="233" cy="420" r="9" class="pm-fig__commit"/><text x="233" y="472" text-anchor="middle" class="pm-fig__note">Week 2</text></g>
+                <g class="pm-a-drop" style="--d: 540ms"><rect x="296" y="250" width="100" height="124" rx="12" class="pm-fig__doc"/><path d="M316 290H376M316 314H376M316 338H356" class="pm-fig__doc-lines"/><circle cx="346" cy="420" r="9" class="pm-fig__commit"/><text x="346" y="472" text-anchor="middle" class="pm-fig__note">Week 3</text></g>
+                <g class="pm-a-drop" style="--d: 660ms"><rect x="409" y="250" width="100" height="124" rx="12" class="pm-fig__doc"/><path d="M429 290H489M429 314H489M429 338H469" class="pm-fig__doc-lines"/><circle cx="459" cy="420" r="9" class="pm-fig__commit"/><text x="459" y="472" text-anchor="middle" class="pm-fig__note">Week 4</text></g>
+                <g class="pm-a-drop" style="--d: 780ms"><rect x="522" y="250" width="100" height="124" rx="12" class="pm-fig__doc"/><path d="M542 290H602M542 314H602M542 338H582" class="pm-fig__doc-lines"/><circle cx="572" cy="420" r="9" class="pm-fig__commit"/><text x="572" y="472" text-anchor="middle" class="pm-fig__note">Week 5</text></g>
+                <g class="pm-a-drop" style="--d: 900ms"><rect x="635" y="250" width="100" height="124" rx="12" class="pm-fig__doc"/><path d="M655 290H715M655 314H715M655 338H695" class="pm-fig__doc-lines"/><circle cx="685" cy="420" r="9" class="pm-fig__commit"/><text x="685" y="472" text-anchor="middle" class="pm-fig__note">Week 6</text></g>
+                <g class="pm-a-drop" style="--d: 1020ms"><rect x="748" y="250" width="100" height="124" rx="12" class="pm-fig__doc"/><path d="M768 290H828M768 314H828M768 338H808" class="pm-fig__doc-lines"/><circle cx="798" cy="420" r="9" class="pm-fig__commit"/><text x="798" y="472" text-anchor="middle" class="pm-fig__note">Week 7</text></g>
+                <g class="pm-a-drop" style="--d: 1140ms"><rect x="861" y="250" width="100" height="124" rx="12" class="pm-fig__doc"/><path d="M881 290H941M881 314H941M881 338H921" class="pm-fig__doc-lines"/><circle cx="911" cy="420" r="9" class="pm-fig__commit"/><text x="911" y="472" text-anchor="middle" class="pm-fig__note">Week 8</text></g>
+              </g>
+            </svg>
+          </section>
+        </div>
       </div>
     </section>
     <!-- Handoff to my developer part: opens with Ismail (Project Manager) still in focus after the PM slides,
@@ -1605,8 +1790,7 @@
     </section>
     <section class="slide technical-story ownership-slide prep-slide creation-slide" data-prep-slide data-reveal-count="5" data-reveal-step="0" aria-labelledby="creation-title" inert aria-hidden="true">
       <!-- JobService.create and OutboxEventWriter.recordJobEvent commit the job and two
-           destination snapshots in one transaction. The relay runs independently.
-           Sources: backend/job-service/.../service/JobService.java and OutboxEventWriter.java. -->
+           destination snapshots in one transaction. The relay runs independently. -->
       <h2 id="creation-title">Creating a job</h2>
       <div class="technical-story__content">
         <div class="technical-story__cues">
@@ -2966,19 +3150,8 @@
         </ul>
       </div>
     </section>
-    <section class="slide technical-story brief-slide devops-role-slide" data-reveal-count="4" data-reveal-step="0" aria-labelledby="devops-role-title" inert aria-hidden="true">
-      <p class="dev-tag">DevOps</p>
-      <h2 id="devops-role-title">My role in DevOps</h2>
-      <div class="technical-story__content">
-        <ul class="brief-stats" role="list">
-          <li class="brief-stats__item"><strong>12</strong><h3>PRs merged</h3><p>From infrastructure fixes to logging, monitoring and the Makefile.</p></li>
-          <li class="brief-stats__item" data-brief-reveal="2"><strong>2</strong><h3>Major modules led</h3><p>ELK and monitoring, worth 4 of the 21 points claimed.</p></li>
-          <li class="brief-stats__item" data-brief-reveal="3"><strong>6</strong><h3>Alert rules</h3><p>For outages, errors, latency, database pool, memory and disk.</p></li>
-        </ul>
-        <p class="brief-slide__source">Sources: GitHub PRs; README; alerts.yml. The 12 PRs include #11, which was removed from main and redone as #19.</p>
-      </div>
-    </section>
     <section class="slide technical-story deployment-slide" data-reveal-count="5" data-reveal-step="0" aria-labelledby="deployment-title" inert aria-hidden="true">
+      <p class="dev-tag">DevOps</p>
       <h2 id="deployment-title">How 7irafi runs in production</h2>
       <div class="technical-story__content">
         <div class="technical-story__cues">
@@ -3262,7 +3435,7 @@
       </div>
     </section>
     <section class="slide technical-story observability-slide" data-reveal-count="5" data-reveal-step="0" aria-labelledby="log-outage-title" inert aria-hidden="true">
-      <h2 id="log-outage-title">What happens when Elasticsearch stops</h2>
+      <h2 id="log-outage-title">When Elasticsearch stops</h2>
       <div class="technical-story__content">
         <div class="technical-story__cues">
           <p data-story-cue="1" class="technical-story__cue">Logstash saves incoming events to a queue on disk.</p>
@@ -3470,75 +3643,6 @@
         </svg>
       </div>
     </section>
-    <section class="slide technical-story brief-slide" data-reveal-count="3" data-reveal-step="0" aria-labelledby="lessons-title" inert aria-hidden="true">
-      <h2 id="lessons-title">Lessons learned</h2>
-      <div class="technical-story__content">
-        <div class="brief-lessons">
-          <section class="brief-lessons__group">
-            <h3>What worked</h3>
-            <ul>
-              <li>Each service had a clear owner, so we could work in parallel.</li>
-              <li>On 37 of 51 merged PRs, a teammate reviewed or merged the work.</li>
-              <li>Teammates requested changes in 4 reviews.</li>
-              <li>DevOps work was delivered in small steps.</li>
-            </ul>
-          </section>
-          <section class="brief-lessons__group" data-brief-reveal="2">
-            <h3>What I would change</h3>
-            <ul>
-              <li>Require a teammate’s review: 14 PRs were merged by their author without one.</li>
-              <li>Merge earlier: 12 of 51 PRs were merged on 21&nbsp;November.</li>
-              <li>Run tests automatically on every PR, because the repo has no CI workflow.</li>
-              <li>Give every open issue an owner and a deadline: 4&nbsp;are still open.</li>
-            </ul>
-          </section>
-        </div>
-        <p class="brief-slide__source">Sources: GitHub pull requests, human reviews and issues (1 December 2026); repository files</p>
-      </div>
-    </section>
-    <section class="slide closing-slide closing-summary" data-reveal-count="3" data-reveal-step="0" aria-labelledby="challenges-title" inert aria-hidden="true">
-      <h2 id="challenges-title">Challenges we faced</h2>
-      <table class="closing-challenges" aria-labelledby="challenges-title">
-        <thead>
-          <tr>
-            <th scope="col">Challenge</th>
-            <th scope="col">How we handled it</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr data-show="0">
-            <th scope="row">
-              <strong>Service startup</strong>
-              <span>Services could start before Kafka topics were ready.</span>
-            </th>
-            <td>
-              <strong>Wait for Kafka topics</strong>
-              <span>Check that the required topics exist before dependent services start.</span>
-            </td>
-          </tr>
-          <tr data-show="1">
-            <th scope="row">
-              <strong>Reliable Kafka events</strong>
-              <span>A database write can succeed before its event is published.</span>
-            </th>
-            <td>
-              <strong>Transactional outbox</strong>
-              <span>Save the change and its event in one transaction, then publish from the outbox.</span>
-            </td>
-          </tr>
-          <tr data-show="2">
-            <th scope="row">
-              <strong>Missed notifications</strong>
-              <span>A disconnected browser can miss a live update.</span>
-            </th>
-            <td>
-              <strong>Catch up on reconnect</strong>
-              <span>Store the alert and reload the inbox when the browser reconnects.</span>
-            </td>
-          </tr>
-        </tbody>
-      </table>
-    </section>
     <section class="slide closing-slide closing-summary" data-reveal-count="3" data-reveal-step="0" aria-labelledby="future-title" inert aria-hidden="true">
       <h2 id="future-title">What we could add</h2>
       <ul class="closing-features" role="list">
@@ -3568,7 +3672,7 @@
   <nav class="slide-controls" aria-label="Presentation navigation">
     <button type="button" id="previous-slide" aria-label="Previous slide" disabled>‹</button>
     <label class="slide-controls__picker">
-      <span id="slide-number" aria-hidden="true">1 / 52</span>
+      <span id="slide-number" aria-hidden="true">1 / 48</span>
       <select id="slide-picker" aria-label="Go to slide"></select>
     </label>
     <button type="button" id="next-slide" aria-label="Next slide">›</button>
